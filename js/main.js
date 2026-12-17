@@ -107,7 +107,7 @@
             const eased = 1 - Math.pow(1 - progress, 3);
             const current = Math.round(target * eased);
 
-            element.textContent = current.toString().padStart(2, "0") + suffix;
+            element.textContent = current.toString() + suffix;
 
             if (progress < 1) {
                 requestAnimationFrame(update);
