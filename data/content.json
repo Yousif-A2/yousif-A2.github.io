@@ -92,7 +92,7 @@
         "description": "I'm Yousif Al-Nasser, an AI Engineer and Computer Engineering graduate from King Faisal University with 8+ years of hands-on experience building intelligent systems. I specialise in large language models, generative AI, multi-agent architectures, and full-stack development — turning cutting-edge research into production-ready solutions. From designing custom LLM pipelines and real-time voice AI agents to training deep learning models and deploying scalable APIs, I bring end-to-end AI engineering expertise to every project. Bilingual in Arabic and English, I'm passionate about building AI that understands culture, context, and real human needs.",
         "stats": [
             {
-                "value": "08+",
+                "value": "8+",
                 "label": "Years experience"
             },
             {
@@ -100,7 +100,7 @@
                 "label": "AI & software projects"
             },
             {
-                "value": "04+",
+                "value": "4+",
                 "label": "Companies worked"
             }
         ],
@@ -392,7 +392,12 @@
                         "href": "https://globeguard.yai.sa/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Computer Vision", "DINOv2", "Medical AI", "Python"]
+                    "tags": [
+                        "Computer Vision",
+                        "DINOv2",
+                        "Medical AI",
+                        "Python"
+                    ]
                 },
                 {
                     "title": "\"Najmah\" Multi-Agent AI Platform",
@@ -408,7 +413,12 @@
                         "href": "https://star.yousif.engineer/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "FastAPI", "LLMs", "LangChain"]
+                    "tags": [
+                        "Python",
+                        "FastAPI",
+                        "LLMs",
+                        "LangChain"
+                    ]
                 },
                 {
                     "title": "Email Auto-Reply System",
@@ -424,7 +434,11 @@
                         "href": "https://yousif22-email-auto-reply-system.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "Gradio", "SmolLM2-360M"]
+                    "tags": [
+                        "Python",
+                        "Gradio",
+                        "SmolLM2-360M"
+                    ]
                 },
                 {
                     "title": "Arabic LSTM Language Model",
@@ -440,7 +454,12 @@
                         "href": "https://yousif22-arabic-lstm-demo.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["PyTorch", "LSTM", "NLP", "Gradio"]
+                    "tags": [
+                        "PyTorch",
+                        "LSTM",
+                        "NLP",
+                        "Gradio"
+                    ]
                 },
                 {
                     "title": "Object Tracking Video Model",
@@ -494,12 +513,16 @@
                         {
                             "src": "Assets/projects-img/malicious_phish.png",
                             "alt": "Secure Link app mobile screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         },
                         {
                             "src": "Assets/projects-img/malicious_phish2.png",
                             "alt": "Secure Link app results screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         }
                     ],
                     "cta": {
@@ -657,13 +680,34 @@
         "title": "Yousif Al-Nasser",
         "subtitle": "AI Engineer",
         "links": [
-            { "href": "#home", "label": "Home" },
-            { "href": "#about", "label": "About" },
-            { "href": "#skills", "label": "Skills" },
-            { "href": "#qualification", "label": "Qualification" },
-            { "href": "#service", "label": "Services" },
-            { "href": "#projects", "label": "Projects" },
-            { "href": "#contact", "label": "Contact" }
+            {
+                "href": "#home",
+                "label": "Home"
+            },
+            {
+                "href": "#about",
+                "label": "About"
+            },
+            {
+                "href": "#skills",
+                "label": "Skills"
+            },
+            {
+                "href": "#qualification",
+                "label": "Qualification"
+            },
+            {
+                "href": "#service",
+                "label": "Services"
+            },
+            {
+                "href": "#projects",
+                "label": "Projects"
+            },
+            {
+                "href": "#contact",
+                "label": "Contact"
+            }
         ],
         "socials": [
             {
@@ -694,6 +738,10 @@
     },
     "voiceAgent": {
         "fabLabel": "Talk to My AI",
-        "ctaLabel": "Talk to My AI"
+        "ctaLabel": "Talk to My AI",
+        "cardTitle": "Talk to my AI",
+        "cardMeta": "Voice agent · online",
+        "cardHint": "Ask about my projects, my stack or how I work, in Arabic or English",
+        "cardButton": "Start a call"
     }
 }
