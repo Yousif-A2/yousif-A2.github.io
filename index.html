@@ -7,7 +7,7 @@
 
         <!-- SEO Meta -->
         <meta name="description" content="Yousif Al-Nasser — AI Engineer, Computer Engineer & Freelance Developer. Building intelligent solutions with Machine Learning, Deep Learning, and modern web technologies." />
-        <meta name="theme-color" content="#0a0a0f" />
+        <meta name="theme-color" content="#0b0d14" />
         <meta property="og:title" content="Yousif Al-Nasser — AI Engineer Portfolio" />
         <meta property="og:description" content="Experience the power of innovation with an AI engineer passionate about creating seamless, intelligent solutions." />
         <meta property="og:type" content="website" />
@@ -17,16 +17,18 @@
         <link rel="shortcut icon" type="image/png" href="Assets/img/ai.png" />
 
         <!-- Icons -->
-        <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@iconscout/unicons@4.0.8/css/line.css" />
 
         <!-- CSS -->
         <link rel="stylesheet" href="css/swiper-bundle.min.css" />
         <link rel="stylesheet" href="css/style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+        <link rel="stylesheet" href="css/unslop.css" />
 
         <!-- EmailJS -->
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
         <script src="js/config.js"></script>
-        <script src="https://cdn.lordicon.com/lordicon.js"></script>
         <script type="text/javascript">
             (function () {
                 const publicKey = "EHbwHNOepI3FFk_7e";
@@ -103,24 +105,24 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="home__img reveal-scale">
-                            <svg class="home__blod" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                <mask id="mask0" mask-type="alpha">
-                                    <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-                                    130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-                                    97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-                                    0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                </mask>
-                                <g mask="url(#mask0)">
-                                    <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-                                    165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-                                    129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-                                    -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                    <image class="home__blod-img" x="0" y="-10" xlink:href="" id="home-image" />
-                                </g>
-                            </svg>
+                        <div class="home__visual reveal-scale">
+                            <img class="home__portrait" id="home-portrait" src="" alt="" />
+                            <a href="voice-agent.html" class="call-card" id="call-card">
+                                <div class="call-card__head">
+                                    <span class="call-card__dot" aria-hidden="true"></span>
+                                    <span class="call-card__meta" id="call-card-meta">Voice agent · online</span>
+                                </div>
+                                <div class="call-card__title" id="call-card-title">Talk to my AI</div>
+                                <svg class="call-card__wave" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+                                <p class="call-card__hint" id="call-card-hint">Ask about my projects, my stack or how I work, in Arabic or English</p>
+                                <span class="call-card__button">
+                                    <i class="uil uil-microphone"></i>
+                                    <span id="call-card-button">Start a call</span>
+                                </span>
+                            </a>
                         </div>
                     </div>
+                    <canvas class="voice-line" id="voice-line" aria-hidden="true"></canvas>
                     <div class="home__scroll">
                         <a href="#" class="home__scroll-button button--flex" id="home-scroll">
                             <i class="home__scroll-mouse" id="home-scroll-mouse"></i>
@@ -185,6 +187,7 @@
                                 <i class="project__icon button__icon" id="cta-button-icon"></i>
                             </a>
                         </div>
+                        <div class="new-project__figure" data-figure="dish" aria-hidden="true"></div>
                     </div>
                 </div>
             </section>
@@ -270,5 +273,6 @@
         <script src="js/main.js"></script>
         <script src="js/content-loader.js"></script>
         <script src="js/emailjs.js"></script>
+        <script type="module" src="js/craft.js"></script>
     </body>
 </html>
