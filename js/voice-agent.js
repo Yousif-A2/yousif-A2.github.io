@@ -71,11 +71,11 @@
         const body = document.createElement("div");
         body.className = "va-msg__text";
         body.innerHTML = `
-            <strong style="color:var(--text-primary)">👋 Welcome! I'm Yousif's AI Assistant</strong><br>
+            <strong style="color:var(--text-primary)">I'm Yousif's AI assistant</strong><br>
             I can answer anything about Yousif — his experience, projects, skills, and more.
-            <br><br><span style="color:var(--accent-cyan);font-weight:600;">To get started:</span>
+            <br><br><span style="color:var(--text-primary);font-weight:500;">To get started</span>
             <div class="va-msg__step"><span class="va-msg__step-num">1</span> Click <strong style="color:var(--text-primary)">Connect</strong> to establish a session</div>
-            <div class="va-msg__step"><span class="va-msg__step-num">2</span> Press the <strong style="color:var(--text-primary)">🎤 Mic</strong> button to speak</div>
+            <div class="va-msg__step"><span class="va-msg__step-num">2</span> Press the <strong style="color:var(--text-primary)">mic</strong> button to speak</div>
             <div class="va-msg__step"><span class="va-msg__step-num">3</span> Or type your message in the box below</div>
         `;
 
@@ -261,7 +261,7 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
                 console.log("WebSocket closed:", event.code, event.reason);
                 // Only show error if we never successfully connected
                 if (!isConnected) {
-                    addMessage("ai", "⚠️ Could not connect. Make sure the server is running, then click Connect.");
+                    addMessage("ai", "Could not connect. Make sure the server is running, then click Connect.");
                 }
                 disconnect();
             };
@@ -682,7 +682,31 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
         window.addEventListener("resize", () => {
             canvas.width = container.offsetWidth || 240;
             canvas.height = container.offsetHeight || 240;
+            if (!waveformAnimId) drawIdleDial();
         });
+        drawIdleDial();
+    }
+
+    // the dial at rest: a scale of ticks, so the page shows an instrument before any voice arrives
+    function drawIdleDial() {
+        const canvas = el.waveformCanvas;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = Math.min(cx, cy) * 0.6;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--va-ink").trim() || "rgba(238,240,245,0.35)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 72; i++) {
+            const a = (i / 72) * Math.PI * 2;
+            const len = i % 6 === 0 ? 8 : 4;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            ctx.lineTo(cx + Math.cos(a) * (r + len), cy + Math.sin(a) * (r + len));
+            ctx.stroke();
+        }
     }
 
     function startWaveformAnimation() {
@@ -702,11 +726,19 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
 
             if (!analyserNode) {
                 // Draw idle circle
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.strokeStyle = "rgba(0, 212, 255, 0.1)";
-                ctx.lineWidth = 2;
-                ctx.stroke();
+                // idle: a quiet scale of ticks, like an instrument waiting for signal
+                const ticks = 72;
+                const css = getComputedStyle(document.body);
+                ctx.strokeStyle = css.getPropertyValue("--va-ink").trim() || "rgba(238,240,245,0.35)";
+                ctx.lineWidth = 1;
+                for (let i = 0; i < ticks; i++) {
+                    const a = (i / ticks) * Math.PI * 2;
+                    const len = i % 6 === 0 ? 8 : 4;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+                    ctx.lineTo(cx + Math.cos(a) * (r + len), cy + Math.sin(a) * (r + len));
+                    ctx.stroke();
+                }
                 return;
             }
 
@@ -742,21 +774,12 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
 
             ctx.closePath();
 
-            const gradient = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r + 20);
-            if (isSpeaking) {
-                gradient.addColorStop(0, "rgba(124, 58, 237, 0.05)");
-                gradient.addColorStop(1, "rgba(124, 58, 237, 0.15)");
-                ctx.strokeStyle = `rgba(124, 58, 237, ${0.3 + avg * 0.5})`;
-            } else {
-                gradient.addColorStop(0, "rgba(0, 212, 255, 0.05)");
-                gradient.addColorStop(1, "rgba(0, 212, 255, 0.15)");
-                ctx.strokeStyle = `rgba(0, 212, 255, ${0.3 + avg * 0.5})`;
-            }
-
-            ctx.fillStyle = gradient;
-            ctx.fill();
-            ctx.lineWidth = 2;
+            // the AI's voice draws in amber, yours in the ink of the page
+            ctx.globalAlpha = 0.5 + avg * 0.5;
+            ctx.strokeStyle = isSpeaking ? "#f0b45a" : (getComputedStyle(document.body).getPropertyValue("--va-voice").trim() || "#eef0f5");
+            ctx.lineWidth = 1.5;
             ctx.stroke();
+            ctx.globalAlpha = 1;
         }
 
         draw();
@@ -772,6 +795,7 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
         const canvas = el.waveformCanvas;
         const ctx = canvas.getContext("2d");
         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawIdleDial();
     }
 
     /* ── Utility Functions ── */
