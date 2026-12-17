@@ -1,0 +1,229 @@
+/* ===================================================================
+   Analytics dashboard, in the portfolio's system: graphite surfaces,
+   one amber accent for the number that matters.
+   Redesign made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   =================================================================== */
+
+:root,
+body {
+    --bg: #141415;
+    --bg2: #0f0f10;
+    --bg3: #19191b;
+    --glass: #19191b;
+    --glass-b: #232325;
+    --border: rgba(237, 237, 237, 0.08);
+    --cyan: #ededed;
+    --violet: #a1a1a6;
+    --pink: #a1a1a6;
+    --green: #4cc38a;
+    --amber: #f0b45a;
+    --text: #ededed;
+    --text2: #a1a1a6;
+    --text3: #85858b;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --font: "IBM Plex Sans", -apple-system, sans-serif;
+    --font-h: "IBM Plex Sans", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body:not(.dark-theme) {
+    --bg: #fafafa;
+    --bg2: #f4f4f5;
+    --bg3: #ffffff;
+    --glass: #ffffff;
+    --glass-b: #f4f4f5;
+    --border: rgba(23, 23, 23, 0.08);
+    --cyan: #171717;
+    --violet: #525252;
+    --pink: #525252;
+    --text: #171717;
+    --text2: #525252;
+    --text3: #737373;
+}
+
+body::before,
+body:not(.dark-theme)::before {
+    content: none !important;
+}
+
+.login-card,
+.stat-card,
+.chart-card,
+.sessions-card,
+.modal,
+body:not(.dark-theme) .login-card,
+body:not(.dark-theme) .stat-card,
+body:not(.dark-theme) .chart-card,
+body:not(.dark-theme) .sessions-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.modal,
+body:not(.dark-theme) .modal {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.login-logo,
+.dash-logo {
+    font-family: var(--font-h);
+    font-weight: 500;
+    color: var(--text);
+}
+
+.login-logo span,
+.dash-logo span {
+    color: var(--text3);
+}
+
+.login-btn {
+    background: var(--text);
+    color: var(--bg);
+    border: 0;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+    transform: none;
+}
+
+.dash-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: none;
+}
+
+/* stat cards are numbers: label, figure, what it means */
+.stat-icon {
+    display: none;
+}
+
+.stat-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+    color: var(--text3);
+}
+
+.stat-value {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.stat-card.cyan .stat-value {
+    color: var(--amber);
+}
+
+.stat-sub {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text3);
+}
+
+.chart-title,
+.sessions-toolbar-title {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.chart-title i,
+.sessions-toolbar-title i {
+    color: var(--text3);
+}
+
+.sessions-table th {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text3);
+}
+
+.sessions-table td {
+    font-variant-numeric: tabular-nums;
+}
+
+.type-badge.voice,
+.type-badge.chat {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+}
+
+.type-badge.voice {
+    color: var(--amber);
+}
+
+.type-badge.chat {
+    color: var(--text2);
+}
+
+.filter-btn.active,
+.filter-btn.active-voice,
+.filter-btn.active-chat,
+.filter-btn:hover {
+    border-color: rgba(237, 237, 237, 0.2);
+    color: var(--text);
+    background: var(--glass-b);
+}
+
+.msg-avatar.model {
+    background: var(--amber);
+    color: #1a1206;
+}
+
+.msg-avatar.user {
+    background: var(--glass-b);
+    color: var(--text2);
+}
+
+.spinner,
+body:not(.dark-theme) .spinner {
+    border-top-color: var(--amber);
+}
+
+.modal-audio__label {
+    color: var(--text3);
+    font-family: var(--mono);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.modal-audio audio {
+    accent-color: var(--amber);
+}
+
+.rec-btn:hover,
+.rec-btn.playing,
+.dl-btn:hover,
+.modal-audio__dl:hover,
+.page-btn:hover,
+.dash-refresh-btn:hover {
+    background: var(--glass-b);
+    border-color: rgba(237, 237, 237, 0.2);
+    color: var(--text);
+}
+
+.login-card input:focus,
+.sessions-search:focus {
+    border-color: rgba(237, 237, 237, 0.24);
+    box-shadow: 0 0 0 3px rgba(240, 180, 90, 0.16);
+}
+
+* {
+    transition-property: color, background-color, border-color, opacity, transform;
+}
