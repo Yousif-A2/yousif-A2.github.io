@@ -1,0 +1,342 @@
+/* ===================================================================
+   Voice agent page, in the same system as the portfolio:
+   ink neutrals, one amber accent that belongs to the AI's voice.
+   Redesign made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   =================================================================== */
+
+:root,
+body {
+    --bg-primary: #0b0d14;
+    --bg-secondary: #07080d;
+    --bg-glass: #11141c;
+    --bg-glass-h: #1a1e28;
+    --accent: #f0b45a;
+    --accent-cyan: #eef0f5;
+    --accent-violet: #f0b45a;
+    --accent-pink: #f0b45a;
+    --accent-grad: #eef0f5;
+    --text-primary: #eef0f5;
+    --text-secondary: #a3a9b8;
+    --text-muted: #7a8296;
+    --border: rgba(238, 240, 245, 0.08);
+    --border-glow: rgba(238, 240, 245, 0.14);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 10px;
+    --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, sans-serif;
+    --font-heading: "IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --va-ink: rgba(238, 240, 245, 0.35);
+    --va-voice: #eef0f5;
+}
+
+body:not(.dark-theme) {
+    --bg-primary: #f5f7fa;
+    --bg-secondary: #eceff4;
+    --bg-glass: #ffffff;
+    --bg-glass-h: #eceff4;
+    --accent-cyan: #111827;
+    --accent-grad: #111827;
+    --text-primary: #111827;
+    --text-secondary: #4b5565;
+    --text-muted: #6b7487;
+    --border: rgba(17, 24, 39, 0.08);
+    --border-glow: rgba(17, 24, 39, 0.14);
+    --va-ink: rgba(17, 24, 39, 0.3);
+    --va-voice: #111827;
+}
+
+html,
+body {
+    background: var(--bg-primary);
+    font-family: var(--font-body);
+}
+
+/* no washes, no pulsing background */
+.va-bg,
+body:not(.dark-theme) .va-bg {
+    background: none;
+    animation: none;
+}
+
+.va-bg::after,
+body:not(.dark-theme) .va-bg::after {
+    content: none;
+}
+
+/* ── Top bar ── */
+.va-topbar,
+body:not(.dark-theme) .va-topbar {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+.va-topbar__title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--text-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.va-topbar__back,
+.va-theme-toggle {
+    color: var(--text-secondary);
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.va-topbar__back:hover,
+.va-theme-toggle:hover {
+    color: var(--text-primary);
+    background: none;
+}
+
+.va-topbar__status {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.va-status-dot {
+    background: var(--text-muted);
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+.va-status-dot--active {
+    background: #4cc38a;
+}
+
+.va-status-dot--listening {
+    background: var(--text-primary);
+}
+
+.va-status-dot--speaking {
+    background: var(--accent);
+}
+
+/* ── The instrument: a dial that waits for a voice ── */
+.va-orb-container {
+    width: 220px;
+    height: 220px;
+}
+
+.va-orb,
+body:not(.dark-theme) .va-orb {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glow);
+    box-shadow: inset 0 0 0 12px var(--bg-primary), inset 0 0 0 13px var(--border);
+    animation: none !important;
+    transform: none !important;
+    transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.va-orb::before,
+.va-orb::after,
+body:not(.dark-theme) .va-orb::before,
+body:not(.dark-theme) .va-orb::after {
+    content: none;
+}
+
+.va-orb--listening {
+    border-color: var(--text-secondary);
+}
+
+.va-orb--speaking {
+    border-color: var(--accent);
+}
+
+.va-orb--connecting {
+    border-style: dashed;
+}
+
+.va-orb-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-muted);
+}
+
+/* ── Controls ── */
+.va-btn {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    box-shadow: none !important;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.va-btn:hover {
+    transform: none;
+}
+
+.va-btn:active {
+    transform: scale(0.97);
+}
+
+.va-btn--secondary:hover,
+.va-btn--mute:hover,
+body:not(.dark-theme) .va-btn--secondary:hover,
+body:not(.dark-theme) .va-btn--mute:hover {
+    color: var(--text-primary);
+    border-color: var(--border-glow);
+    background: var(--bg-glass-h);
+}
+
+.va-btn--mic {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #1a1206;
+    border-color: transparent;
+}
+
+.va-btn--mic:hover {
+    transform: none;
+    background: #f5c374;
+}
+
+.va-btn--mic.active {
+    animation: none;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.va-btn--connect {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: transparent;
+    font-weight: 500;
+}
+
+.va-btn--connect:hover {
+    background: #d9dde6;
+    transform: none;
+}
+
+body:not(.dark-theme) .va-btn--connect:hover {
+    background: #262f40;
+}
+
+.va-btn--connect.connected {
+    background: transparent;
+    color: #e5484d;
+    border-color: rgba(229, 72, 77, 0.4);
+}
+
+.va-btn--mute.muted {
+    color: #e5484d;
+    border-color: rgba(229, 72, 77, 0.4);
+    background: transparent;
+}
+
+.va-btn:focus-visible,
+.va-btn-send:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ── Transcript ── */
+.va-transcript,
+body:not(.dark-theme) .va-transcript {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+.va-msg__avatar {
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+.va-msg__avatar--ai {
+    background: var(--accent);
+    color: #1a1206;
+}
+
+.va-msg__avatar--user,
+body:not(.dark-theme) .va-msg__avatar--user {
+    background: var(--bg-glass-h);
+    color: var(--text-secondary);
+}
+
+.va-msg__text {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.va-msg__text a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(240, 180, 90, 0.6);
+    text-underline-offset: 3px;
+}
+
+.va-msg--welcome .va-msg__step-num {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-glow);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    box-shadow: none;
+}
+
+/* ── Input ── */
+.va-chat-input-wrapper {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.va-chat-input-wrapper:focus-within {
+    border-color: var(--border-glow);
+    box-shadow: 0 0 0 3px rgba(240, 180, 90, 0.16);
+}
+
+.va-chat-input {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+.va-chat-input::placeholder {
+    color: var(--text-muted);
+}
+
+.va-btn-send {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.va-btn-send:hover:not(:disabled) {
+    transform: none;
+}
+
+.va-btn-send:disabled {
+    background: var(--bg-glass-h);
+    color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition-duration: 0ms !important;
+    }
+}
