@@ -1,45 +1,45 @@
 /* ===================================================================
-   Analytics dashboard, in the portfolio's system: graphite surfaces,
-   one amber accent for the number that matters.
+   Analytics dashboard, in the portfolio's system: well-water surfaces,
+   one saffron accent for the number that matters.
    Redesign made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
    =================================================================== */
 
 :root,
 body {
-    --bg: #141415;
-    --bg2: #0f0f10;
-    --bg3: #19191b;
-    --glass: #19191b;
-    --glass-b: #232325;
-    --border: rgba(237, 237, 237, 0.08);
-    --cyan: #ededed;
-    --violet: #a1a1a6;
-    --pink: #a1a1a6;
+    --bg: #082228;
+    --bg2: #061a1f;
+    --bg3: #0c2c33;
+    --glass: #0c2c33;
+    --glass-b: #113740;
+    --border: rgba(239, 231, 214, 0.08);
+    --cyan: #efe7d6;
+    --violet: #a8bfba;
+    --pink: #a8bfba;
     --green: #4cc38a;
-    --amber: #f0b45a;
-    --text: #ededed;
-    --text2: #a1a1a6;
-    --text3: #85858b;
+    --amber: #f2b632;
+    --text: #efe7d6;
+    --text2: #a8bfba;
+    --text3: #7d9893;
     --radius: 10px;
     --radius-lg: 14px;
-    --font: "IBM Plex Sans", -apple-system, sans-serif;
-    --font-h: "IBM Plex Sans", -apple-system, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --font: "Readex Pro", -apple-system, sans-serif;
+    --font-h: "Bricolage Grotesque", "Readex Pro", sans-serif;
+    --mono: "Readex Pro", ui-monospace, monospace;
 }
 
 body:not(.dark-theme) {
-    --bg: #fafafa;
-    --bg2: #f4f4f5;
+    --bg: #eef2ee;
+    --bg2: #e3eae6;
     --bg3: #ffffff;
     --glass: #ffffff;
-    --glass-b: #f4f4f5;
-    --border: rgba(23, 23, 23, 0.08);
-    --cyan: #171717;
-    --violet: #525252;
-    --pink: #525252;
-    --text: #171717;
-    --text2: #525252;
-    --text3: #737373;
+    --glass-b: #e3eae6;
+    --border: rgba(8, 38, 45, 0.08);
+    --cyan: #08262d;
+    --violet: #3f5c5a;
+    --pink: #3f5c5a;
+    --text: #08262d;
+    --text2: #3f5c5a;
+    --text3: #5d7774;
 }
 
 body::before,
@@ -176,7 +176,7 @@ body:not(.dark-theme) .modal {
 .filter-btn.active-voice,
 .filter-btn.active-chat,
 .filter-btn:hover {
-    border-color: rgba(237, 237, 237, 0.2);
+    border-color: rgba(239, 231, 214, 0.2);
     color: var(--text);
     background: var(--glass-b);
 }
@@ -214,14 +214,14 @@ body:not(.dark-theme) .spinner {
 .page-btn:hover,
 .dash-refresh-btn:hover {
     background: var(--glass-b);
-    border-color: rgba(237, 237, 237, 0.2);
+    border-color: rgba(239, 231, 214, 0.2);
     color: var(--text);
 }
 
 .login-card input:focus,
 .sessions-search:focus {
-    border-color: rgba(237, 237, 237, 0.24);
-    box-shadow: 0 0 0 3px rgba(240, 180, 90, 0.16);
+    border-color: rgba(239, 231, 214, 0.24);
+    box-shadow: 0 0 0 3px rgba(242, 182, 50, 0.16);
 }
 
 * {
