@@ -7,7 +7,7 @@
 
         <!-- SEO Meta -->
         <meta name="description" content="Yousif Al-Nasser — AI Engineer, Computer Engineer & Freelance Developer. Building intelligent solutions with Machine Learning, Deep Learning, and modern web technologies." />
-        <meta name="theme-color" content="#0b0d14" />
+        <meta name="theme-color" content="#0a2a32" />
         <meta property="og:title" content="Yousif Al-Nasser — AI Engineer Portfolio" />
         <meta property="og:description" content="Experience the power of innovation with an AI engineer passionate about creating seamless, intelligent solutions." />
         <meta property="og:type" content="website" />
@@ -23,8 +23,9 @@
         <link rel="stylesheet" href="css/swiper-bundle.min.css" />
         <link rel="stylesheet" href="css/style.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" />
         <link rel="stylesheet" href="css/unslop.css" />
+        <link rel="stylesheet" href="css/wellspring.css" />
 
         <!-- EmailJS -->
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -89,30 +90,28 @@
             <section class="home section" id="home">
                 <div class="home__container container grid">
                     <div class="home__content container grid">
-                        <div class="home__data reveal">
-                            <h3 class="home__subtitle" id="home-subtitle"></h3>
-                            <h1 class="home__title" id="home-title"></h1>
+                        <h1 class="home__title" id="home-name" data-name-en="Yousif|Alnasser" data-name-ar="يوسف"><span class="home__line">Yousif</span><span class="home__line">Alnasser</span></h1>
+                        <div class="home__data">
+                            <p class="home__subtitle" id="home-subtitle"></p>
                             <p class="home__description" id="home-description"></p>
-                            <div class="home__social" id="home-social"></div>
                             <div class="home__buttons">
                                 <a href="#" class="button button--primary" id="home-cta">
                                     <span id="home-cta-label"></span>
                                     <i class="button__icon" id="home-cta-icon"></i>
                                 </a>
-                                <a href="voice-agent.html" class="button button--ghost" id="voice-agent-cta">
-                                    <i class="uil uil-microphone"></i>
-                                    <span>Talk to My AI</span>
-                                </a>
+                                <div class="home__social" id="home-social"></div>
                             </div>
                         </div>
-                        <div class="home__visual reveal-scale">
-                            <img class="home__portrait" id="home-portrait" src="" alt="" />
+                        <div class="home__visual">
                             <a href="voice-agent.html" class="call-card" id="call-card">
                                 <div class="call-card__head">
+                                    <img class="call-card__avatar" id="home-portrait" src="" alt="" />
+                                    <div>
+                                        <div class="call-card__title" id="call-card-title">Talk to my AI</div>
+                                        <span class="call-card__meta" id="call-card-meta">Voice agent, online</span>
+                                    </div>
                                     <span class="call-card__dot" aria-hidden="true"></span>
-                                    <span class="call-card__meta" id="call-card-meta">Voice agent · online</span>
                                 </div>
-                                <div class="call-card__title" id="call-card-title">Talk to my AI</div>
                                 <svg class="call-card__wave" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"></svg>
                                 <p class="call-card__hint" id="call-card-hint">Ask about my projects, my stack or how I work, in Arabic or English</p>
                                 <span class="call-card__button">
@@ -122,7 +121,8 @@
                             </a>
                         </div>
                     </div>
-                    <canvas class="voice-line" id="voice-line" aria-hidden="true"></canvas>
+                    <canvas class="water" id="water" aria-hidden="true"></canvas>
+                    <p class="water__hint" id="water-hint" data-en="Touch the water" data-ar="المس الماء">Touch the water</p>
                     <div class="home__scroll">
                         <a href="#" class="home__scroll-button button--flex" id="home-scroll">
                             <i class="home__scroll-mouse" id="home-scroll-mouse"></i>
@@ -274,5 +274,7 @@
         <script src="js/content-loader.js"></script>
         <script src="js/emailjs.js"></script>
         <script type="module" src="js/craft.js"></script>
+        <script src="js/hero-name.js"></script>
+        <script type="module" src="js/water.js"></script>
     </body>
 </html>
