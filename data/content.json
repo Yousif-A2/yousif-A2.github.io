@@ -545,6 +545,148 @@
                         "href": "https://github.com/Yousif-A2/Emotion_detection_with_CNN-main",
                         "icon": "uil uil-arrow-right"
                     }
+                },
+                {
+                    "title": "Multimodal RAG: Image Search and Q&A",
+                    "description": "Search a collection of images by describing them in plain words, in English or Arabic, then ask questions about the image it finds. Cohere embed-v4.0 turns images and queries into vectors for similarity search, and Google Gemini answers questions about the picture.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/multimodal-rag.svg",
+                            "alt": "Multimodal RAG image search preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Multimodal_RAG_Systems_Image_Search_and_Q-A_with_Cohere_and_Gemini",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Cohere",
+                        "Gemini",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "Automated Job Applications with n8n",
+                    "description": "An n8n workflow that applies for jobs from a Google Sheet. It reads each application, pulls the CV from Google Drive, has Gemini write a tailored message, sends it with Gmail and updates the sheet row.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/job-automation.svg",
+                            "alt": "n8n job application workflow preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Automated-Job-Applications-n8n",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "n8n",
+                        "Gemini",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "Stadium Fight Detection",
+                    "description": "A web app that watches stadium video in short clips and flags fights. Each frame is turned into ResNet152 features, and a sequence model decides whether the clip shows a fight above a set threshold.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/fight-detection.svg",
+                            "alt": "Stadium fight detection preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/FightDetectionStadium",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "Computer Vision",
+                        "ResNet152",
+                        "Flask"
+                    ]
+                },
+                {
+                    "title": "Flight Delay and Cancellation Prediction",
+                    "description": "Predicts delays and cancellations across five years of U.S. flight data (2019–2023). GPU training with NVIDIA RAPIDS cuML and XGBoost on a Tesla T4 was about 3× faster than CPU, and the best model, XGBoost, reached 88.3% accuracy.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/flight-delay.svg",
+                            "alt": "Flight delay prediction preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Flight-Delay-Cancellation-Prediction",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "XGBoost",
+                        "cuML",
+                        "GPU",
+                        "Pandas"
+                    ]
+                },
+                {
+                    "title": "Emotion Detection in Text",
+                    "description": "A Streamlit app that reads a sentence and names the emotion behind it, such as joy, sadness, anger or fear, with a confidence score for each. Built with scikit-learn and NLTK.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/emotion-text.svg",
+                            "alt": "Emotion detection in text preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Emotion-Detection-in-Text",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "NLP",
+                        "scikit-learn",
+                        "Streamlit"
+                    ]
+                },
+                {
+                    "title": "Neural Machine Translation with Attention",
+                    "description": "A sequence-to-sequence translator with a GRU encoder and decoder and Bahdanau attention, trained with teacher forcing and scored with BLEU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nmt-attention.svg",
+                            "alt": "Neural machine translation preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/NMT_Using_RNN_with_Attention",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "TensorFlow",
+                        "Seq2Seq",
+                        "Attention"
+                    ]
+                },
+                {
+                    "title": "Image Compression with Autoencoders",
+                    "description": "Convolutional autoencoders in PyTorch that squeeze images into a small latent space and rebuild them, trained on MNIST digits and CelebA faces in about 8 minutes on a GPU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/autoencoder.svg",
+                            "alt": "Convolutional autoencoder preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Conv_AutoEncoder_Pytorch",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "PyTorch",
+                        "Autoencoders",
+                        "GPU"
+                    ]
                 }
             ],
             "web": [
@@ -620,6 +762,36 @@
                     "cta": {
                         "label": "Try It",
                         "href": "http://yousif-A2.github.io/SamVally-header-footer/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Restaurant Reviews, Offline Ready",
+                    "description": "A restaurant reviews site rebuilt to work on any screen size, read well with a screen reader and keep working offline with a service worker.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/restaurant-reviews.svg",
+                            "alt": "Restaurant reviews site preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/mws-restaurant-stage-1-master",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Feed Reader Test Suite",
+                    "description": "A news feed reader covered by a Jasmine test suite: it checks every feed has a name and a link, the menu opens and closes, and new content actually loads.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/feed-reader.svg",
+                            "alt": "Feed reader tests preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/frontend-nanodegree-feedreader",
                         "icon": "uil uil-arrow-right"
                     }
                 }
