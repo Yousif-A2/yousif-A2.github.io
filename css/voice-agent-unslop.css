@@ -1,50 +1,50 @@
 /* ===================================================================
    Voice agent page, in the same system as the portfolio:
-   black surfaces, one electric blue accent that belongs to the AI's voice.
+   ink neutrals, one amber accent that belongs to the AI's voice.
    Redesign made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
    =================================================================== */
 
 :root,
 body {
-    --bg-primary: #07090d;
-    --bg-secondary: #0b0e14;
-    --bg-glass: #0f131b;
-    --bg-glass-h: #151a24;
-    --accent: #5b8cff;
-    --accent-cyan: #e6edf3;
-    --accent-violet: #5b8cff;
-    --accent-pink: #5b8cff;
-    --accent-grad: #e6edf3;
-    --text-primary: #e6edf3;
-    --text-secondary: #9aa4b2;
-    --text-muted: #6b7480;
-    --border: rgba(230, 237, 243, 0.08);
-    --border-glow: rgba(230, 237, 243, 0.14);
+    --bg-primary: #0b0d14;
+    --bg-secondary: #07080d;
+    --bg-glass: #11141c;
+    --bg-glass-h: #1a1e28;
+    --accent: #f0b45a;
+    --accent-cyan: #eef0f5;
+    --accent-violet: #f0b45a;
+    --accent-pink: #f0b45a;
+    --accent-grad: #eef0f5;
+    --text-primary: #eef0f5;
+    --text-secondary: #a3a9b8;
+    --text-muted: #7a8296;
+    --border: rgba(238, 240, 245, 0.08);
+    --border-glow: rgba(238, 240, 245, 0.14);
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius-full: 10px;
-    --font-body: "Geist", -apple-system, sans-serif;
-    --font-heading: "Unbounded", "Geist", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    --va-ink: rgba(230, 237, 243, 0.35);
-    --va-voice: #e6edf3;
+    --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, sans-serif;
+    --font-heading: "IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --va-ink: rgba(238, 240, 245, 0.35);
+    --va-voice: #eef0f5;
 }
 
 body:not(.dark-theme) {
-    --bg-primary: #f6f7f9;
-    --bg-secondary: #eceef2;
+    --bg-primary: #f5f7fa;
+    --bg-secondary: #eceff4;
     --bg-glass: #ffffff;
-    --bg-glass-h: #eceef2;
-    --accent-cyan: #0b0f17;
-    --accent-grad: #0b0f17;
-    --text-primary: #0b0f17;
-    --text-secondary: #485160;
-    --text-muted: #687180;
-    --border: rgba(11, 15, 23, 0.08);
-    --border-glow: rgba(11, 15, 23, 0.14);
-    --va-ink: rgba(11, 15, 23, 0.3);
-    --va-voice: #0b0f17;
+    --bg-glass-h: #eceff4;
+    --accent-cyan: #111827;
+    --accent-grad: #111827;
+    --text-primary: #111827;
+    --text-secondary: #4b5565;
+    --text-muted: #6b7487;
+    --border: rgba(17, 24, 39, 0.08);
+    --border-glow: rgba(17, 24, 39, 0.14);
+    --va-ink: rgba(17, 24, 39, 0.3);
+    --va-voice: #111827;
 }
 
 html,
@@ -198,13 +198,13 @@ body:not(.dark-theme) .va-btn--mute:hover {
     height: 64px;
     border-radius: 50%;
     background: var(--accent);
-    color: #040a1c;
+    color: #1a1206;
     border-color: transparent;
 }
 
 .va-btn--mic:hover {
     transform: none;
-    background: #7aa2ff;
+    background: #f5c374;
 }
 
 .va-btn--mic.active {
@@ -221,12 +221,12 @@ body:not(.dark-theme) .va-btn--mute:hover {
 }
 
 .va-btn--connect:hover {
-    background: #ffffff;
+    background: #d9dde6;
     transform: none;
 }
 
 body:not(.dark-theme) .va-btn--connect:hover {
-    background: #1c2433;
+    background: #262f40;
 }
 
 .va-btn--connect.connected {
@@ -266,7 +266,7 @@ body:not(.dark-theme) .va-transcript {
 
 .va-msg__avatar--ai {
     background: var(--accent);
-    color: #040a1c;
+    color: #1a1206;
 }
 
 .va-msg__avatar--user,
@@ -283,7 +283,7 @@ body:not(.dark-theme) .va-msg__avatar--user {
 .va-msg__text a {
     color: var(--text-primary);
     text-decoration: underline;
-    text-decoration-color: rgba(91, 140, 255, 0.6);
+    text-decoration-color: rgba(240, 180, 90, 0.6);
     text-underline-offset: 3px;
 }
 
@@ -306,7 +306,7 @@ body:not(.dark-theme) .va-msg__avatar--user {
 
 .va-chat-input-wrapper:focus-within {
     border-color: var(--border-glow);
-    box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.16);
+    box-shadow: 0 0 0 3px rgba(240, 180, 90, 0.16);
 }
 
 .va-chat-input {
