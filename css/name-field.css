@@ -109,36 +109,21 @@ body.rtl .home__title {
     width: fit-content;
 }
 
-/* the portrait stands beside the name: no frame, it fades into the page.
-   It runs a little past its column, so it fills the space beside the name
-   without reaching the letters */
+/* the portrait stands beside the name with its studio backdrop, the same
+   in both themes: rounded at the top, fading out at the waist */
 .home__photo {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
     align-self: end;
-    width: clamp(280px, calc(var(--name-height) * 1.9), 424px);
-    max-width: none;
-    aspect-ratio: 1 / 1;
-    margin-bottom: -24px;
-    object-fit: cover;
-    object-position: 50% 14%;
-    filter: saturate(0.8) contrast(1.06);
-    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
-    mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
-}
-
-/* on a light page the portrait is the cut-out: no studio behind it,
-   just the person standing on the page, fading out at the waist */
-body:not(.dark-theme) .home__photo--cut {
     width: clamp(260px, calc(var(--name-height) * 1.55), 360px);
-    aspect-ratio: 494 / 520;
+    aspect-ratio: 4 / 5;
     margin-bottom: 0;
-    object-fit: contain;
-    object-position: 50% 100%;
-    filter: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 96%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 96%);
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
 }
 
 /* once the dots draw the name, the heading stays for readers and selection */
@@ -336,11 +321,6 @@ body:not(.dark-theme) .home__photo--cut {
         grid-row: auto;
         justify-self: start;
         align-self: start;
-        width: 220px;
-        margin: 0 0 0 -24px;
-    }
-
-    body:not(.dark-theme) .home__photo--cut {
         width: 180px;
         margin: 0 0 16px;
     }
