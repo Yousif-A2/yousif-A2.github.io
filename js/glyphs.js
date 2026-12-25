@@ -123,7 +123,7 @@ function init() {
 
     function tick() {
         let energy = 0;
-        const R = w < 700 ? 70 : 110;
+        const R = w < 700 ? 80 : 140;
         const R2 = R * R;
         for (const p of particles) {
             if (pointer) {
@@ -132,7 +132,7 @@ function init() {
                 const d2 = dx * dx + dy * dy;
                 if (d2 < R2 && d2 > 0.01) {
                     const d = Math.sqrt(d2);
-                    const f = (1 - d / R) * 2.4;
+                    const f = (1 - d / R) * 3.2;
                     p.vx += (dx / d) * f;
                     p.vy += (dy / d) * f;
                     p.heat = 1;
@@ -192,7 +192,7 @@ function init() {
     }
 
     function start() {
-        if (running || !visible || reduceMotion.matches) return;
+        if (running || !visible) return;
         running = true;
         still = 0;
         requestAnimationFrame(frame);
@@ -203,8 +203,9 @@ function init() {
         return [e.clientX - o.left, e.clientY - o.top];
     }
 
+    // the pointer always moves the dots, even with reduced motion on: it only
+    // answers the visitor's own hand. The entrance and the card flicker stay off.
     hero.addEventListener("pointermove", (e) => {
-        if (reduceMotion.matches) return;
         pointer = local(e);
         start();
     }, { passive: true });
@@ -214,7 +215,7 @@ function init() {
     hero.addEventListener("pointercancel", () => { pointer = null; });
 
     hero.addEventListener("pointerdown", (e) => {
-        if (reduceMotion.matches || e.target.closest("a, button")) return;
+        if (e.target.closest("a, button")) return;
         const [x, y] = local(e);
         for (const p of particles) {
             const dx = p.x - x;
