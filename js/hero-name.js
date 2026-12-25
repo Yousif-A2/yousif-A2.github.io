@@ -22,28 +22,37 @@
         if (hint && hint.dataset[lang]) hint.textContent = hint.dataset[lang];
     }
 
-    // the portrait is a cut-out WebP stored as base64 text, so it can be
-    // committed like any other text file; if it can't load, show the full photo
-    function loadPortrait() {
-        const photo = document.querySelector(".home__photo[data-cutout]");
-        if (!photo || photo.dataset.loaded) return;
-        photo.dataset.loaded = "true";
-        const plain = () => {
-            photo.src = photo.dataset.fallback;
-            photo.classList.add("home__photo--plain");
-        };
-        fetch(photo.dataset.cutout)
+    // on a dark page the full photo fades into the background; on a light
+    // page its dark studio can't fade away, so the portrait switches to the
+    // cut-out (stored as base64 text, since it's committed like a text file)
+    let cutout = null;
+
+    function syncPortrait() {
+        const photo = document.querySelector(".home__photo");
+        if (!photo) return;
+        if (!photo.dataset.full) photo.dataset.full = photo.getAttribute("src");
+        const light = !document.body.classList.contains("dark-theme");
+        const useCut = light && cutout;
+        const src = useCut ? cutout : photo.dataset.full;
+        if (photo.getAttribute("src") !== src) photo.setAttribute("src", src);
+        photo.classList.toggle("home__photo--cut", Boolean(useCut));
+    }
+
+    function loadCutout() {
+        fetch("Assets/img/portrait-cutout.txt")
             .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
             .then((text) => {
-                photo.onerror = plain;
-                photo.src = `data:image/webp;base64,${text.replace(/\s+/g, "")}`;
+                cutout = `data:image/webp;base64,${text.replace(/\s+/g, "")}`;
+                syncPortrait();
             })
-            .catch(plain);
+            .catch(() => {});
+        new MutationObserver(syncPortrait).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        syncPortrait();
     }
 
     document.addEventListener("content:rendered", render);
     document.addEventListener("DOMContentLoaded", () => {
         render();
-        loadPortrait();
+        loadCutout();
     });
 })();
