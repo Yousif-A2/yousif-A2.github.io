@@ -1,50 +1,50 @@
 /* ===================================================================
    Voice agent page, in the same system as the portfolio:
-   well-water surfaces, one saffron accent that belongs to the AI's voice.
+   black surfaces, one electric blue accent that belongs to the AI's voice.
    Redesign made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
    =================================================================== */
 
 :root,
 body {
-    --bg-primary: #082228;
-    --bg-secondary: #061a1f;
-    --bg-glass: #0c2c33;
-    --bg-glass-h: #113740;
-    --accent: #f2b632;
-    --accent-cyan: #efe7d6;
-    --accent-violet: #f2b632;
-    --accent-pink: #f2b632;
-    --accent-grad: #efe7d6;
-    --text-primary: #efe7d6;
-    --text-secondary: #a8bfba;
-    --text-muted: #7d9893;
-    --border: rgba(239, 231, 214, 0.08);
-    --border-glow: rgba(239, 231, 214, 0.14);
+    --bg-primary: #07090d;
+    --bg-secondary: #0b0e14;
+    --bg-glass: #0f131b;
+    --bg-glass-h: #151a24;
+    --accent: #5b8cff;
+    --accent-cyan: #e6edf3;
+    --accent-violet: #5b8cff;
+    --accent-pink: #5b8cff;
+    --accent-grad: #e6edf3;
+    --text-primary: #e6edf3;
+    --text-secondary: #9aa4b2;
+    --text-muted: #6b7480;
+    --border: rgba(230, 237, 243, 0.08);
+    --border-glow: rgba(230, 237, 243, 0.14);
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius-full: 10px;
-    --font-body: "Readex Pro", -apple-system, sans-serif;
-    --font-heading: "Bricolage Grotesque", "Readex Pro", sans-serif;
-    --font-mono: "Readex Pro", ui-monospace, monospace;
-    --va-ink: rgba(239, 231, 214, 0.35);
-    --va-voice: #efe7d6;
+    --font-body: "Geist", -apple-system, sans-serif;
+    --font-heading: "Unbounded", "Geist", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --va-ink: rgba(230, 237, 243, 0.35);
+    --va-voice: #e6edf3;
 }
 
 body:not(.dark-theme) {
-    --bg-primary: #eef2ee;
-    --bg-secondary: #e3eae6;
+    --bg-primary: #f6f7f9;
+    --bg-secondary: #eceef2;
     --bg-glass: #ffffff;
-    --bg-glass-h: #e3eae6;
-    --accent-cyan: #08262d;
-    --accent-grad: #08262d;
-    --text-primary: #08262d;
-    --text-secondary: #3f5c5a;
-    --text-muted: #5d7774;
-    --border: rgba(8, 38, 45, 0.08);
-    --border-glow: rgba(8, 38, 45, 0.14);
-    --va-ink: rgba(8, 38, 45, 0.3);
-    --va-voice: #08262d;
+    --bg-glass-h: #eceef2;
+    --accent-cyan: #0b0f17;
+    --accent-grad: #0b0f17;
+    --text-primary: #0b0f17;
+    --text-secondary: #485160;
+    --text-muted: #687180;
+    --border: rgba(11, 15, 23, 0.08);
+    --border-glow: rgba(11, 15, 23, 0.14);
+    --va-ink: rgba(11, 15, 23, 0.3);
+    --va-voice: #0b0f17;
 }
 
 html,
@@ -198,13 +198,13 @@ body:not(.dark-theme) .va-btn--mute:hover {
     height: 64px;
     border-radius: 50%;
     background: var(--accent);
-    color: #1a1206;
+    color: #040a1c;
     border-color: transparent;
 }
 
 .va-btn--mic:hover {
     transform: none;
-    background: #f5c374;
+    background: #7aa2ff;
 }
 
 .va-btn--mic.active {
@@ -226,7 +226,7 @@ body:not(.dark-theme) .va-btn--mute:hover {
 }
 
 body:not(.dark-theme) .va-btn--connect:hover {
-    background: #12404a;
+    background: #1c2433;
 }
 
 .va-btn--connect.connected {
@@ -266,7 +266,7 @@ body:not(.dark-theme) .va-transcript {
 
 .va-msg__avatar--ai {
     background: var(--accent);
-    color: #1a1206;
+    color: #040a1c;
 }
 
 .va-msg__avatar--user,
@@ -283,7 +283,7 @@ body:not(.dark-theme) .va-msg__avatar--user {
 .va-msg__text a {
     color: var(--text-primary);
     text-decoration: underline;
-    text-decoration-color: rgba(242, 182, 50, 0.6);
+    text-decoration-color: rgba(91, 140, 255, 0.6);
     text-underline-offset: 3px;
 }
 
@@ -306,7 +306,7 @@ body:not(.dark-theme) .va-msg__avatar--user {
 
 .va-chat-input-wrapper:focus-within {
     border-color: var(--border-glow);
-    box-shadow: 0 0 0 3px rgba(242, 182, 50, 0.16);
+    box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.16);
 }
 
 .va-chat-input {
