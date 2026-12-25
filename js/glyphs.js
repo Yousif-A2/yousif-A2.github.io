@@ -159,7 +159,7 @@ function init() {
         for (const p of particles) {
             const off = Math.hypot(p.x - p.hx, p.y - p.hy);
             const row = p.heat > 0.3 ? 1 : off > step * 1.5 || p.heat > 0.06 ? 2 : 0;
-            ctx.drawImage(atlas, p.c * cell, row * cell, cell, cell, p.x * dpr - half, p.y * dpr - half, cell, cell);
+            ctx.drawImage(atlas, p.c * cell, row * cell, cell, cell, Math.round(p.x * dpr - half), Math.round(p.y * dpr - half), cell, cell);
         }
     }
 
@@ -167,8 +167,17 @@ function init() {
         if (!running) return;
         const e = tick();
         draw();
-        still = e < 0.02 && !pointer ? still + 1 : 0;
+        still = e < 0.05 && !pointer ? still + 1 : 0;
         if (still > 20 || !visible) {
+            // land every dot exactly on its home so the matrix rests crisp
+            for (const p of particles) {
+                p.x = p.hx;
+                p.y = p.hy;
+                p.vx = 0;
+                p.vy = 0;
+                p.heat = 0;
+            }
+            draw();
             running = false;
             return;
         }
@@ -247,7 +256,10 @@ function init() {
         if (visible) start();
     }).observe(hero);
 
-    document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
+    document.addEventListener("visibilitychange", () => {
+        visible = !document.hidden;
+        if (visible) start();
+    });
 
     let resizeTimer = 0;
     new ResizeObserver(() => {
