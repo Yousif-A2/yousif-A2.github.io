@@ -740,7 +740,12 @@
                             "src": "Assets/projects-img/vibecoding-course.webp",
                             "alt": "موقع دورة Vibe Coding"
                         }
-                    ]
+                    ],
+                    "cta": {
+                        "label": "زيارة الموقع",
+                        "href": "https://vibecoding.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    }
                 },
                 {
                     "title": "امتداد تسجيل KFU",

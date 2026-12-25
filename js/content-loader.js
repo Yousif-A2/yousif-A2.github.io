@@ -801,23 +801,42 @@
         14: [[9, 14], [30, 20], [51, 13], [72, 19], [92, 14], [19, 50], [41, 54], [62, 47], [83, 52], [9, 84], [30, 80], [51, 86], [72, 81], [92, 85]]
     };
 
+    // Height of the board in viewBox units for three rows; more rows make the board taller
+    const MAP_ROW_HEIGHT = 560 / 3;
+
+    // Beyond the fixed layouts, keep the same hand-placed look: rows alternate between
+    // a long and a short row, offset by half a step, and every node sits a little high or low
     function mapLayout(count) {
-        if (MAP_LAYOUTS[count]) return MAP_LAYOUTS[count];
-        const cols = Math.ceil(Math.sqrt(count * 1.6));
-        const rows = Math.ceil(count / cols);
-        return Array.from({ length: count }, (_, i) => {
-            const c = i % cols;
-            const r = Math.floor(i / cols);
-            return [((c + 0.5) / cols) * 100, ((r + 0.5) / rows) * 100];
+        if (MAP_LAYOUTS[count]) return { points: MAP_LAYOUTS[count], rows: 3 };
+        const long = count > 20 ? 6 : 5;
+        const rowSizes = [];
+        for (let left = count, k = 0; left > 0; k++) {
+            const size = Math.min(left, k % 2 === 0 ? long : long - 1);
+            rowSizes.push(size);
+            left -= size;
+        }
+        const rows = rowSizes.length;
+        const step = 84 / (long - 1);
+        const wobble = [0, 5, -1, 4, 0, 5];
+        const points = [];
+        rowSizes.forEach((size, r) => {
+            const y = rows === 1 ? 50 : 12 + (r * 76) / (rows - 1);
+            const start = 50 - ((size - 1) * step) / 2;
+            for (let c = 0; c < size; c++) {
+                const lift = (wobble[c % wobble.length] - 2) * (3 / rows);
+                points.push([start + c * step, y + lift]);
+            }
         });
+        return { points, rows };
     }
 
-    function mapEdges(points) {
+    // join each node to its two nearest neighbours, measured in board units
+    function mapEdges(points, w = 1000, h = 560) {
         const seen = new Set();
         const edges = [];
         points.forEach((p, i) => {
             points
-                .map((q, j) => ({ j, d: Math.hypot((p[0] - q[0]) * 1.6, p[1] - q[1]) }))
+                .map((q, j) => ({ j, d: Math.hypot(((p[0] - q[0]) * w) / 100, ((p[1] - q[1]) * h) / 100) }))
                 .filter((o) => o.j !== i)
                 .sort((a, b) => a.d - b.d)
                 .slice(0, 2)
@@ -834,13 +853,14 @@
     function createProjectMap(groupProjects) {
         const SVG_NS = "http://www.w3.org/2000/svg";
         const W = 1000;
-        const H = 560;
+        const { points, rows } = mapLayout(groupProjects.length);
+        const H = Math.round(MAP_ROW_HEIGHT * Math.max(3, rows));
 
         const board = document.createElement("div");
         board.className = "project-map";
+        board.style.aspectRatio = `${W} / ${H}`;
 
-        const points = mapLayout(groupProjects.length);
-        const edges = mapEdges(points);
+        const edges = mapEdges(points, W, H);
 
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("class", "project-map__lines");

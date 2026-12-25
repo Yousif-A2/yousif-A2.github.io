@@ -758,7 +758,12 @@
                             "src": "Assets/projects-img/vibecoding-course.webp",
                             "alt": "Vibe Coding course website"
                         }
-                    ]
+                    ],
+                    "cta": {
+                        "label": "Visit",
+                        "href": "https://vibecoding.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    }
                 },
                 {
                     "title": "KFU Registration Automation",
