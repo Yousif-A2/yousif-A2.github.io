@@ -400,6 +400,66 @@
                     ]
                 },
                 {
+                    "title": "Mizan: AI for Government Procurement",
+                    "description": "Built for SDAIA's Zaizoom challenge. Mizan writes the terms and specifications booklet from a short description of the need, then checks it before release: missing sections, weights that don't add up to 100, and brand names that shut out competition. It scores supplier proposals against the booklet's own criteria, backs every score with a quote from the proposal, and the code confirms that quote really appears in it. It also catches text that tries to steer the AI grader. The committee keeps the final decision.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/mizan.webp",
+                            "alt": "Mizan comparison matrix of supplier proposals"
+                        }
+                    ],
+                    "tags": [
+                        "Claude",
+                        "Python",
+                        "Structured Outputs"
+                    ]
+                },
+                {
+                    "title": "Nashr: Social Media on Autopilot",
+                    "description": "A self-hosted platform that finds trending topics from Google Trends, Google News, Reddit and Hacker News, writes posts with Claude in English and Arabic in each platform's style, adds images or video, and schedules and publishes them to X, LinkedIn and Instagram. Posts can wait in an approval queue, and likes, replies and impressions come back into the dashboard.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nashr.webp",
+                            "alt": "Nashr dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Claude",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "StockSignal: AI Stock Analysis",
+                    "description": "A personal platform for US stocks with live quotes, charts and technical indicators such as RSI, MACD and Bollinger Bands. Four AI specialists analyse a stock in parallel and a coordinator writes the final verdict. It also backtests the signal strategy over two years against buy-and-hold, keeps a trade journal with FIFO profit tracking, and sends a morning market brief to Telegram.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/stock-signal.webp",
+                            "alt": "StockSignal market dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Multi-Agent",
+                        "Telegram"
+                    ]
+                },
+                {
+                    "title": "Google Health MCP for Claude",
+                    "description": "An MCP server that connects Claude to Google Health (Fitbit) data. It exposes 26 read tools and adds two write tools for logging water and food. The same code runs locally with Claude Desktop or on a server as a Claude connector, protected by a secret URL and a rate limit.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/health-mcp.svg",
+                            "alt": "Google Health MCP server preview"
+                        }
+                    ],
+                    "tags": [
+                        "MCP",
+                        "Node.js",
+                        "Claude"
+                    ]
+                },
+                {
                     "title": "\"Najmah\" Multi-Agent AI Platform",
                     "description": "Najmah is a multilingual multi-agent AI platform tailored for the Saudi market. It understands user intent beyond scripted replies and spins up specialized agents for customer care, admin supervisors, academic advising, creative Arabic poetry, and government service guidance — proving AI can overcome language and cultural barriers.",
                     "images": [
@@ -690,6 +750,16 @@
                 }
             ],
             "web": [
+                {
+                    "title": "Vibe Coding Course Website",
+                    "description": "The website for the Vibe Coding workshop I lead with SDAIA Academy: five days and 30 hours that take technical beginners from an idea to a working app built with AI. It shows the course path, the trainer, and a gallery of projects the students built. Available in Arabic and English.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/vibecoding-course.webp",
+                            "alt": "Vibe Coding course website"
+                        }
+                    ]
+                },
                 {
                     "title": "KFU Registration Automation",
                     "description": "Chrome extension that automates KFU course registration — input your CRNs and let the extension enroll you in seconds, eliminating the manual registration race.",
