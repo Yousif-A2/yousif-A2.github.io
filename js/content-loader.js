@@ -721,43 +721,30 @@
         tabsContainer.innerHTML = "";
         sectionContainer.innerHTML = "";
 
-        (projects.tabs ?? []).forEach((tab, index) => {
-            if (!tab?.id || !tab?.label) return;
+        // all projects on one map: the work reads as one body, so there are no tabs
+        tabsContainer.hidden = true;
+        tabsContainer.style.display = "none";
 
-            const button = document.createElement("div");
-            button.className = "projects__button button-flex";
-            if (index === 0) {
-                button.classList.add("projects__active");
-            }
-            button.dataset.targetP = `#${tab.id}`;
-            const icon = document.createElement("i");
-            icon.className = `${tab.icon ?? ""} projects__icon`.trim();
-            button.appendChild(icon);
-            button.append(tab.label);
-            tabsContainer.appendChild(button);
+        const allProjects = (projects.tabs ?? [])
+            .flatMap((tab) => projects.groups?.[tab.id] ?? [])
+            .filter((p) => p?.title);
 
-            const content = document.createElement("div");
-            content.className = "projects__content";
-            if (index === 0) {
-                content.classList.add("projects__active");
-            }
-            content.dataset.contentP = "";
-            content.id = tab.id;
+        const content = document.createElement("div");
+        content.className = "projects__content projects__active";
+        content.dataset.contentP = "";
+        content.id = "all-projects";
 
-            const groupProjects = (projects.groups?.[tab.id] ?? []).filter((p) => p?.title);
+        // wide screens: a fixed map of the work; small screens: the same projects as a list
+        content.appendChild(createProjectMap(allProjects));
 
-            // wide screens: a fixed map of the work; small screens: the same projects as a list
-            content.appendChild(createProjectMap(groupProjects));
-
-            const list = document.createElement("div");
-            list.className = "project-list";
-            groupProjects.forEach((project) => {
-                const row = createProjectRow(project);
-                if (row) list.appendChild(row);
-            });
-            content.appendChild(list);
-            sectionContainer.appendChild(content);
+        const list = document.createElement("div");
+        list.className = "project-list";
+        allProjects.forEach((project) => {
+            const row = createProjectRow(project);
+            if (row) list.appendChild(row);
         });
+        content.appendChild(list);
+        sectionContainer.appendChild(content);
 
         // Clean up Option 1 cursor tracker
         const previewCursor = document.getElementById("cursor-preview");
@@ -809,7 +796,9 @@
         6: [[12, 26], [34, 66], [50, 22], [66, 64], [86, 24], [88, 78]],
         7: [[12, 22], [30, 62], [48, 20], [62, 70], [80, 24], [90, 72], [12, 84]],
         8: [[12, 20], [32, 54], [50, 18], [68, 52], [88, 20], [14, 84], [50, 86], [86, 84]],
-        9: [[12, 18], [44, 14], [80, 20], [26, 50], [60, 48], [88, 54], [12, 84], [44, 86], [76, 84]]
+        9: [[12, 18], [44, 14], [80, 20], [26, 50], [60, 48], [88, 54], [12, 84], [44, 86], [76, 84]],
+        13: [[9, 14], [30, 20], [51, 13], [72, 19], [92, 14], [19, 50], [41, 54], [62, 47], [83, 52], [9, 84], [30, 80], [51, 86], [72, 81]],
+        14: [[9, 14], [30, 20], [51, 13], [72, 19], [92, 14], [19, 50], [41, 54], [62, 47], [83, 52], [9, 84], [30, 80], [51, 86], [72, 81], [92, 85]]
     };
 
     function mapLayout(count) {
