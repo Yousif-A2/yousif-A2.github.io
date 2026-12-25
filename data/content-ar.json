@@ -527,6 +527,148 @@
                         "href": "https://github.com/Yousif-A2/Emotion_detection_with_CNN-main",
                         "icon": "uil uil-arrow-right"
                     }
+                },
+                {
+                    "title": "RAG متعدد الوسائط: بحث في الصور وأسئلة عنها",
+                    "description": "ابحث في مجموعة صور بوصفها بكلمات عادية، بالعربي أو الإنجليزي، ثم اسأل عن الصورة اللي يلقاها. نموذج Cohere embed-v4.0 يحوّل الصور والأسئلة إلى متجهات للبحث، وGoogle Gemini يجاوب عن محتوى الصورة.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/multimodal-rag.svg",
+                            "alt": "معاينة نظام البحث في الصور"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Multimodal_RAG_Systems_Image_Search_and_Q-A_with_Cohere_and_Gemini",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Cohere",
+                        "Gemini",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "التقديم الآلي على الوظائف باستخدام n8n",
+                    "description": "سير عمل في n8n يقدّم على الوظائف من جدول Google Sheets: يقرأ كل طلب، يجيب السيرة الذاتية من Google Drive، يكتب Gemini رسالة مخصصة، يرسلها عبر Gmail ويحدّث الصف في الجدول.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/job-automation.svg",
+                            "alt": "معاينة سير عمل التقديم على الوظائف"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Automated-Job-Applications-n8n",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "n8n",
+                        "Gemini",
+                        "أتمتة"
+                    ]
+                },
+                {
+                    "title": "كشف المشاجرات في الملاعب",
+                    "description": "تطبيق ويب يحلل فيديو الملعب على مقاطع قصيرة وينبّه عند وجود مشاجرة. كل إطار يتحول إلى خصائص عبر ResNet152، ونموذج تسلسلي يقرر إذا المقطع فيه مشاجرة فوق حد معيّن.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/fight-detection.svg",
+                            "alt": "معاينة كشف المشاجرات"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/FightDetectionStadium",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "رؤية حاسوبية",
+                        "ResNet152",
+                        "Flask"
+                    ]
+                },
+                {
+                    "title": "توقع تأخير وإلغاء الرحلات",
+                    "description": "يتوقع تأخير الرحلات وإلغاءها على بيانات خمس سنوات من رحلات أمريكا (2019–2023). التدريب على GPU باستخدام NVIDIA RAPIDS cuML وXGBoost كان أسرع بحوالي 3 مرات من المعالج، وأفضل نموذج XGBoost وصل دقة 88.3%.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/flight-delay.svg",
+                            "alt": "معاينة توقع تأخير الرحلات"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Flight-Delay-Cancellation-Prediction",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "XGBoost",
+                        "cuML",
+                        "GPU",
+                        "Pandas"
+                    ]
+                },
+                {
+                    "title": "كشف المشاعر في النصوص",
+                    "description": "تطبيق Streamlit يقرأ الجملة ويحدد المشاعر اللي وراها مثل الفرح والحزن والغضب والخوف، مع نسبة ثقة لكل وحدة. مبني باستخدام scikit-learn وNLTK.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/emotion-text.svg",
+                            "alt": "معاينة كشف المشاعر في النصوص"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Emotion-Detection-in-Text",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "معالجة اللغة",
+                        "scikit-learn",
+                        "Streamlit"
+                    ]
+                },
+                {
+                    "title": "الترجمة الآلية العصبية مع الانتباه",
+                    "description": "مترجم تسلسل إلى تسلسل بمشفّر ومفكّك GRU وآلية انتباه Bahdanau، مدرّب بطريقة teacher forcing ومقيّم بمقياس BLEU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nmt-attention.svg",
+                            "alt": "معاينة الترجمة الآلية"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/NMT_Using_RNN_with_Attention",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "TensorFlow",
+                        "Seq2Seq",
+                        "Attention"
+                    ]
+                },
+                {
+                    "title": "ضغط الصور باستخدام Autoencoders",
+                    "description": "نماذج Autoencoder التفافية في PyTorch تضغط الصور في مساحة صغيرة ثم تعيد بناءها، مدرّبة على أرقام MNIST ووجوه CelebA في حوالي 8 دقائق على GPU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/autoencoder.svg",
+                            "alt": "معاينة نموذج Autoencoder"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Conv_AutoEncoder_Pytorch",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "PyTorch",
+                        "Autoencoders",
+                        "GPU"
+                    ]
                 }
             ],
             "web": [
@@ -602,6 +744,36 @@
                     "cta": {
                         "label": "تجربة",
                         "href": "http://yousif-A2.github.io/SamVally-header-footer/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "موقع تقييم المطاعم يعمل بدون إنترنت",
+                    "description": "موقع لتقييم المطاعم أعيد بناؤه ليناسب كل أحجام الشاشات، ويقرأه قارئ الشاشة بسهولة، ويشتغل بدون إنترنت عبر Service Worker.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/restaurant-reviews.svg",
+                            "alt": "معاينة موقع تقييم المطاعم"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/mws-restaurant-stage-1-master",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "اختبارات قارئ الأخبار",
+                    "description": "قارئ أخبار مغطّى باختبارات Jasmine: تتأكد أن لكل مصدر اسم ورابط، وأن القائمة تفتح وتقفل، وأن المحتوى الجديد ينحمّل فعلاً.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/feed-reader.svg",
+                            "alt": "معاينة اختبارات قارئ الأخبار"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/frontend-nanodegree-feedreader",
                         "icon": "uil uil-arrow-right"
                     }
                 }
