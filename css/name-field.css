@@ -109,19 +109,32 @@ body.rtl .home__title {
     width: fit-content;
 }
 
-/* the portrait stands beside the name, as tall as its two lines */
+/* the portrait stands beside the name: no frame, it fades into the page */
 .home__photo {
     grid-column: 2;
     grid-row: 1;
-    justify-self: start;
+    justify-self: center;
     align-self: end;
-    height: var(--name-height);
-    margin-bottom: 40px;
-    aspect-ratio: 4 / 5;
+    width: min(100%, calc(var(--name-height) * 1.45));
+    aspect-ratio: 1 / 1;
+    margin-bottom: 8px;
     object-fit: cover;
-    object-position: 50% 18%;
+    object-position: 50% 14%;
+    filter: saturate(0.8) contrast(1.06);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+    mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+}
+
+/* on a light page the dark photo can't fade away, so it stands as a clean print */
+body:not(.dark-theme) .home__photo {
+    width: min(100%, calc(var(--name-height) * 1.1));
+    aspect-ratio: 4 / 5;
+    margin-bottom: 40px;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
     border-radius: var(--radius-xl);
-    border: 1px solid var(--hairline);
+    box-shadow: 0 12px 32px rgba(17, 24, 39, 0.14);
 }
 
 /* once the dots draw the name, the heading stays for readers and selection */
@@ -317,9 +330,10 @@ body.rtl .home__title {
     .home__photo {
         grid-column: 1;
         grid-row: auto;
+        justify-self: start;
         align-self: start;
-        height: 128px;
-        margin-bottom: 24px;
+        width: 168px;
+        margin: 0 0 8px -16px;
     }
 
     .field__hint {
