@@ -109,18 +109,33 @@ body.rtl .home__title {
     width: fit-content;
 }
 
-/* the portrait stands beside the name with its studio backdrop, the same
-   in both themes: rounded at the top, fading out at the waist */
+/* the portrait stands beside the name: no frame, it fades into the page.
+   It runs a little past its column, so it fills the space beside the name
+   without reaching the letters */
 .home__photo {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
     align-self: end;
+    width: clamp(280px, calc(var(--name-height) * 1.9), 424px);
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    margin-bottom: -24px;
+    object-fit: cover;
+    object-position: 50% 14%;
+    filter: saturate(0.8) contrast(1.06);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+    mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+}
+
+/* on a light page the dark studio can't fade into white, so the photo keeps
+   its backdrop as a print, rounded at the top and fading out at the waist */
+body:not(.dark-theme) .home__photo {
     width: clamp(260px, calc(var(--name-height) * 1.55), 360px);
     aspect-ratio: 4 / 5;
     margin-bottom: 0;
-    object-fit: cover;
     object-position: 50% 12%;
+    filter: none;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
     mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
@@ -321,6 +336,11 @@ body.rtl .home__title {
         grid-row: auto;
         justify-self: start;
         align-self: start;
+        width: 220px;
+        margin: 0 0 0 -24px;
+    }
+
+    body:not(.dark-theme) .home__photo {
         width: 180px;
         margin: 0 0 16px;
     }
