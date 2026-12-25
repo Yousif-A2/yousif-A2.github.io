@@ -594,6 +594,21 @@
                     }
                 },
                 {
+                    "title": "Arcade Games Platform",
+                    "description": "A set of browser games built with HTML, CSS and JavaScript, made for smooth and fun play.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/frontend-nanodegree-arcade-game.png",
+                            "alt": "Arcade games"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Play",
+                        "href": "https://yousif-A2.github.io/frontend-nanodegree-arcade-game/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
                     "title": "SamValley Shopping Frontend",
                     "description": "Modern e-commerce frontend built with Tailwind CSS — clean product displays, smooth navigation, and a seamless shopping experience.",
                     "images": [
