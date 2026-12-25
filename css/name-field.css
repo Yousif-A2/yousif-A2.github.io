@@ -23,7 +23,7 @@ body:not(.dark-theme) {
 }
 
 body {
-    --name-size: clamp(3.25rem, 8.5vw, 9rem);
+    --name-size: clamp(3.25rem, 8.5vw, 8rem);
     --name-height: calc(var(--name-size) * 1.84);
 }
 
@@ -109,15 +109,18 @@ body.rtl .home__title {
     width: fit-content;
 }
 
-/* the portrait stands beside the name: no frame, it fades into the page */
+/* the portrait stands beside the name: no frame, it fades into the page.
+   It runs a little past its column, so it fills the space beside the name
+   without reaching the letters */
 .home__photo {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
     align-self: end;
-    width: min(100%, calc(var(--name-height) * 1.45));
+    width: clamp(280px, calc(var(--name-height) * 1.9), 424px);
+    max-width: none;
     aspect-ratio: 1 / 1;
-    margin-bottom: 8px;
+    margin-bottom: -24px;
     object-fit: cover;
     object-position: 50% 14%;
     filter: saturate(0.8) contrast(1.06);
@@ -125,16 +128,12 @@ body.rtl .home__title {
     mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
 }
 
-/* on a light page the dark photo can't fade away, so it stands as a clean print */
+/* on a light page the photo's dark studio fades out sooner, so only the
+   person and a soft shadow of the backdrop remain */
 body:not(.dark-theme) .home__photo {
-    width: min(100%, calc(var(--name-height) * 1.1));
-    aspect-ratio: 4 / 5;
-    margin-bottom: 40px;
-    filter: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-    border-radius: var(--radius-xl);
-    box-shadow: 0 12px 32px rgba(17, 24, 39, 0.14);
+    filter: saturate(0.85) contrast(1.04);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 34%, transparent 88%);
+    mask-image: radial-gradient(closest-side at 50% 46%, #000 34%, transparent 88%);
 }
 
 /* once the dots draw the name, the heading stays for readers and selection */
@@ -332,8 +331,8 @@ body:not(.dark-theme) .home__photo {
         grid-row: auto;
         justify-self: start;
         align-self: start;
-        width: 168px;
-        margin: 0 0 8px -16px;
+        width: 220px;
+        margin: 0 0 0 -24px;
     }
 
     .field__hint {
