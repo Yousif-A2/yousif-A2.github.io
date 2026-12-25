@@ -163,11 +163,17 @@ function init() {
         }
     }
 
-    function frame() {
+    // physics runs in fixed 60 Hz steps, so a throttled or slow tab
+    // still settles on time instead of freezing mid-flight
+    let last = 0;
+    function frame(now) {
         if (!running) return;
-        const e = tick();
+        const steps = last ? Math.min(30, Math.max(1, Math.round((now - last) / 16.7))) : 1;
+        last = now;
+        let e = 0;
+        for (let k = 0; k < steps; k++) e = tick();
         draw();
-        still = e < 0.05 && !pointer ? still + 1 : 0;
+        still = e < 0.05 && !pointer ? still + steps : 0;
         if (still > 20 || !visible) {
             // land every dot exactly on its home so the matrix rests crisp
             for (const p of particles) {
@@ -179,6 +185,7 @@ function init() {
             }
             draw();
             running = false;
+            last = 0;
             return;
         }
         requestAnimationFrame(frame);
