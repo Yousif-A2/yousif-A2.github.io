@@ -128,12 +128,17 @@ body.rtl .home__title {
     mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
 }
 
-/* on a light page the photo's dark studio fades out sooner, so only the
-   person and a soft shadow of the backdrop remain */
-body:not(.dark-theme) .home__photo {
-    filter: saturate(0.85) contrast(1.04);
-    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 34%, transparent 88%);
-    mask-image: radial-gradient(closest-side at 50% 46%, #000 34%, transparent 88%);
+/* on a light page the portrait is the cut-out: no studio behind it,
+   just the person standing on the page, fading out at the waist */
+body:not(.dark-theme) .home__photo--cut {
+    width: clamp(260px, calc(var(--name-height) * 1.55), 360px);
+    aspect-ratio: 494 / 520;
+    margin-bottom: 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 96%);
 }
 
 /* once the dots draw the name, the heading stays for readers and selection */
@@ -333,6 +338,11 @@ body:not(.dark-theme) .home__photo {
         align-self: start;
         width: 220px;
         margin: 0 0 0 -24px;
+    }
+
+    body:not(.dark-theme) .home__photo--cut {
+        width: 180px;
+        margin: 0 0 16px;
     }
 
     .field__hint {
