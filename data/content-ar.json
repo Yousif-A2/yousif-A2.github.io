@@ -92,7 +92,7 @@
         "description": "مرحباً بك في موقعي الشخصي! أنا مطوّر حر أستثمر التقنية لصناعة حلول مبتكرة. أمتلك خبرة واسعة في تنفيذ مشاريع الذكاء الاصطناعي، وتطوير البرمجيات، والمواقع، وتطبيقات الأجهزة الذكية. أستمتع بالتحديات وأبحث دائماً عن حلول أنيقة للمشكلات المعقدة. رحلتي في عالم التقنية منحتني فهماً عميقاً للغات وأطر العمل المختلفة، وأحرص باستمرار على متابعة أحدث التوجهات لضمان تقديم أفضل النتائج. لنحوّل أفكارك إلى منتجات رقمية مميزة.",
         "stats": [
             {
-                "value": "08+",
+                "value": "8+",
                 "label": "سنوات الخبرة"
             },
             {
@@ -100,7 +100,7 @@
                 "label": "مشاريع منجزة"
             },
             {
-                "value": "04+",
+                "value": "4+",
                 "label": "شركات تعاونت معها"
             }
         ],
@@ -253,7 +253,7 @@
             "work": [
                 {
                     "title": "المؤسس",
-                    "subtitle": "Muqallam || مُقلَّم",
+                    "subtitle": "Muqallam || مُقلَّم",
                     "period": "أغسطس 2024 - حتى الآن",
                     "alignment": "left"
                 },
@@ -391,7 +391,72 @@
                         "href": "https://globeguard.yai.sa/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Computer Vision", "DINOv2", "Medical AI", "Python"]
+                    "tags": [
+                        "Computer Vision",
+                        "DINOv2",
+                        "Medical AI",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "ميزان: ذكاء اصطناعي للمشتريات الحكومية",
+                    "description": "مبني لتحدي زيزوم من سدايا. ميزان يكتب كراسة الشروط والمواصفات من وصف مختصر للاحتياج، ثم يفحصها قبل الطرح: أقسام ناقصة، أوزان مجموعها لا يساوي 100، وعلامات تجارية تحصر المنافسة. يقيّم عروض الموردين على معايير الكراسة نفسها، ويدعم كل درجة باقتباس من العرض، والكود يتحقق أن الاقتباس موجود فعلًا فيه. ويكشف النصوص اللي تحاول توجيه المقيّم الآلي. والقرار النهائي يبقى للجنة.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/mizan.webp",
+                            "alt": "مصفوفة مقارنة عروض الموردين في ميزان"
+                        }
+                    ],
+                    "tags": [
+                        "Claude",
+                        "Python",
+                        "Structured Outputs"
+                    ]
+                },
+                {
+                    "title": "نشر: إدارة السوشال ميديا تلقائيًا",
+                    "description": "منصة تستضيفها بنفسك، تلقط المواضيع الرائجة من Google Trends وGoogle News وReddit وHacker News، ويكتب Claude المنشورات بالعربي والإنجليزي بأسلوب كل منصة، وتضيف صور أو فيديو، ثم تجدول وتنشر على X وLinkedIn وInstagram. المنشورات تقدر تنتظر موافقتك قبل النشر، والإعجابات والردود والمشاهدات ترجع للوحة التحكم.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nashr.webp",
+                            "alt": "لوحة تحكم نشر"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Claude",
+                        "أتمتة"
+                    ]
+                },
+                {
+                    "title": "StockSignal: تحليل الأسهم بالذكاء الاصطناعي",
+                    "description": "منصة شخصية للأسهم الأمريكية فيها أسعار لحظية ورسوم بيانية ومؤشرات فنية مثل RSI وMACD وBollinger Bands. أربعة وكلاء أذكياء يحللون السهم بالتوازي، ووكيل منسّق يكتب الحكم النهائي. وفيها اختبار للاستراتيجية على سنتين مقارنة بالشراء والاحتفاظ، وسجل صفقات يحسب الربح بطريقة FIFO، وموجز صباحي للسوق يوصل على Telegram.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/stock-signal.webp",
+                            "alt": "لوحة السوق في StockSignal"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "وكلاء متعددون",
+                        "Telegram"
+                    ]
+                },
+                {
+                    "title": "خادم Google Health MCP لـ Claude",
+                    "description": "خادم MCP يربط Claude ببيانات Google Health (Fitbit). فيه 26 أداة للقراءة، وأضفت له أداتين للكتابة لتسجيل الماء والأكل. نفس الكود يشتغل على الجهاز مع Claude Desktop أو على سيرفر كموصّل لـ Claude، ومحمي برابط سري وحد لعدد الطلبات.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/health-mcp.svg",
+                            "alt": "معاينة خادم Google Health MCP"
+                        }
+                    ],
+                    "tags": [
+                        "MCP",
+                        "Node.js",
+                        "Claude"
+                    ]
                 },
                 {
                     "title": "\"نجمة\" منصة ذكاء اصطناعي متعددة الوكلاء",
@@ -522,9 +587,166 @@
                         "href": "https://github.com/Yousif-A2/Emotion_detection_with_CNN-main",
                         "icon": "uil uil-arrow-right"
                     }
+                },
+                {
+                    "title": "RAG متعدد الوسائط: بحث في الصور وأسئلة عنها",
+                    "description": "ابحث في مجموعة صور بوصفها بكلمات عادية، بالعربي أو الإنجليزي، ثم اسأل عن الصورة اللي يلقاها. نموذج Cohere embed-v4.0 يحوّل الصور والأسئلة إلى متجهات للبحث، وGoogle Gemini يجاوب عن محتوى الصورة.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/multimodal-rag.svg",
+                            "alt": "معاينة نظام البحث في الصور"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Multimodal_RAG_Systems_Image_Search_and_Q-A_with_Cohere_and_Gemini",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Cohere",
+                        "Gemini",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "التقديم الآلي على الوظائف باستخدام n8n",
+                    "description": "سير عمل في n8n يقدّم على الوظائف من جدول Google Sheets: يقرأ كل طلب، يجيب السيرة الذاتية من Google Drive، يكتب Gemini رسالة مخصصة، يرسلها عبر Gmail ويحدّث الصف في الجدول.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/job-automation.svg",
+                            "alt": "معاينة سير عمل التقديم على الوظائف"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Automated-Job-Applications-n8n",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "n8n",
+                        "Gemini",
+                        "أتمتة"
+                    ]
+                },
+                {
+                    "title": "كشف المشاجرات في الملاعب",
+                    "description": "تطبيق ويب يحلل فيديو الملعب على مقاطع قصيرة وينبّه عند وجود مشاجرة. كل إطار يتحول إلى خصائص عبر ResNet152، ونموذج تسلسلي يقرر إذا المقطع فيه مشاجرة فوق حد معيّن.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/fight-detection.svg",
+                            "alt": "معاينة كشف المشاجرات"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/FightDetectionStadium",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "رؤية حاسوبية",
+                        "ResNet152",
+                        "Flask"
+                    ]
+                },
+                {
+                    "title": "توقع تأخير وإلغاء الرحلات",
+                    "description": "يتوقع تأخير الرحلات وإلغاءها على بيانات خمس سنوات من رحلات أمريكا (2019–2023). التدريب على GPU باستخدام NVIDIA RAPIDS cuML وXGBoost كان أسرع بحوالي 3 مرات من المعالج، وأفضل نموذج XGBoost وصل دقة 88.3%.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/flight-delay.svg",
+                            "alt": "معاينة توقع تأخير الرحلات"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Flight-Delay-Cancellation-Prediction",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "XGBoost",
+                        "cuML",
+                        "GPU",
+                        "Pandas"
+                    ]
+                },
+                {
+                    "title": "كشف المشاعر في النصوص",
+                    "description": "تطبيق Streamlit يقرأ الجملة ويحدد المشاعر اللي وراها مثل الفرح والحزن والغضب والخوف، مع نسبة ثقة لكل وحدة. مبني باستخدام scikit-learn وNLTK.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/emotion-text.svg",
+                            "alt": "معاينة كشف المشاعر في النصوص"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Emotion-Detection-in-Text",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "معالجة اللغة",
+                        "scikit-learn",
+                        "Streamlit"
+                    ]
+                },
+                {
+                    "title": "الترجمة الآلية العصبية مع الانتباه",
+                    "description": "مترجم تسلسل إلى تسلسل بمشفّر ومفكّك GRU وآلية انتباه Bahdanau، مدرّب بطريقة teacher forcing ومقيّم بمقياس BLEU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nmt-attention.svg",
+                            "alt": "معاينة الترجمة الآلية"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/NMT_Using_RNN_with_Attention",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "TensorFlow",
+                        "Seq2Seq",
+                        "Attention"
+                    ]
+                },
+                {
+                    "title": "ضغط الصور باستخدام Autoencoders",
+                    "description": "نماذج Autoencoder التفافية في PyTorch تضغط الصور في مساحة صغيرة ثم تعيد بناءها، مدرّبة على أرقام MNIST ووجوه CelebA في حوالي 8 دقائق على GPU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/autoencoder.svg",
+                            "alt": "معاينة نموذج Autoencoder"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/Conv_AutoEncoder_Pytorch",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "PyTorch",
+                        "Autoencoders",
+                        "GPU"
+                    ]
                 }
             ],
             "web": [
+                {
+                    "title": "موقع دورة Vibe Coding",
+                    "description": "موقع ورشة Vibe Coding اللي أقدّمها مع أكاديمية سدايا: خمسة أيام و30 ساعة تنقل المبتدئ التقني من الفكرة إلى تطبيق حقيقي مبني بالذكاء الاصطناعي. يعرض المسار التعليمي والمدرب ومعرض مشاريع الطلاب، بالعربي والإنجليزي.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/vibecoding-course.webp",
+                            "alt": "موقع دورة Vibe Coding"
+                        }
+                    ],
+                    "cta": {
+                        "label": "زيارة الموقع",
+                        "href": "https://vibecoding.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
                 {
                     "title": "امتداد تسجيل KFU",
                     "description": "امتداد للمتصفح يسهّل تسجيل المقررات عبر إدخال أرقام CRN وإتمام العملية تلقائياً خلال ثوانٍ.",
@@ -597,6 +819,36 @@
                     "cta": {
                         "label": "تجربة",
                         "href": "http://yousif-A2.github.io/SamVally-header-footer/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "موقع تقييم المطاعم يعمل بدون إنترنت",
+                    "description": "موقع لتقييم المطاعم أعيد بناؤه ليناسب كل أحجام الشاشات، ويقرأه قارئ الشاشة بسهولة، ويشتغل بدون إنترنت عبر Service Worker.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/restaurant-reviews.svg",
+                            "alt": "معاينة موقع تقييم المطاعم"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/mws-restaurant-stage-1-master",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "اختبارات قارئ الأخبار",
+                    "description": "قارئ أخبار مغطّى باختبارات Jasmine: تتأكد أن لكل مصدر اسم ورابط، وأن القائمة تفتح وتقفل، وأن المحتوى الجديد ينحمّل فعلاً.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/feed-reader.svg",
+                            "alt": "معاينة اختبارات قارئ الأخبار"
+                        }
+                    ],
+                    "cta": {
+                        "label": "عرض على GitHub",
+                        "href": "https://github.com/Yousif-A2/frontend-nanodegree-feedreader",
                         "icon": "uil uil-arrow-right"
                     }
                 }
@@ -730,6 +982,10 @@
     },
     "voiceAgent": {
         "fabLabel": "تحدّث مع ذكائي",
-        "ctaLabel": "تحدّث مع ذكائي"
+        "ctaLabel": "تحدّث مع ذكائي",
+        "cardTitle": "تحدّث مع ذكائي",
+        "cardMeta": "وكيل صوتي · متصل",
+        "cardHint": "اسأله عن مشاريعي وأدواتي وطريقة شغلي، بالعربي أو الإنجليزي",
+        "cardButton": "ابدأ المكالمة"
     }
 }

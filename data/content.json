@@ -92,7 +92,7 @@
         "description": "I'm Yousif Al-Nasser, an AI Engineer and Computer Engineering graduate from King Faisal University with 8+ years of hands-on experience building intelligent systems. I specialise in large language models, generative AI, multi-agent architectures, and full-stack development — turning cutting-edge research into production-ready solutions. From designing custom LLM pipelines and real-time voice AI agents to training deep learning models and deploying scalable APIs, I bring end-to-end AI engineering expertise to every project. Bilingual in Arabic and English, I'm passionate about building AI that understands culture, context, and real human needs.",
         "stats": [
             {
-                "value": "08+",
+                "value": "8+",
                 "label": "Years experience"
             },
             {
@@ -100,7 +100,7 @@
                 "label": "AI & software projects"
             },
             {
-                "value": "04+",
+                "value": "4+",
                 "label": "Companies worked"
             }
         ],
@@ -392,7 +392,72 @@
                         "href": "https://globeguard.yai.sa/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Computer Vision", "DINOv2", "Medical AI", "Python"]
+                    "tags": [
+                        "Computer Vision",
+                        "DINOv2",
+                        "Medical AI",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "Mizan: AI for Government Procurement",
+                    "description": "Built for SDAIA's Zaizoom challenge. Mizan writes the terms and specifications booklet from a short description of the need, then checks it before release: missing sections, weights that don't add up to 100, and brand names that shut out competition. It scores supplier proposals against the booklet's own criteria, backs every score with a quote from the proposal, and the code confirms that quote really appears in it. It also catches text that tries to steer the AI grader. The committee keeps the final decision.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/mizan.webp",
+                            "alt": "Mizan comparison matrix of supplier proposals"
+                        }
+                    ],
+                    "tags": [
+                        "Claude",
+                        "Python",
+                        "Structured Outputs"
+                    ]
+                },
+                {
+                    "title": "Nashr: Social Media on Autopilot",
+                    "description": "A self-hosted platform that finds trending topics from Google Trends, Google News, Reddit and Hacker News, writes posts with Claude in English and Arabic in each platform's style, adds images or video, and schedules and publishes them to X, LinkedIn and Instagram. Posts can wait in an approval queue, and likes, replies and impressions come back into the dashboard.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nashr.webp",
+                            "alt": "Nashr dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Claude",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "StockSignal: AI Stock Analysis",
+                    "description": "A personal platform for US stocks with live quotes, charts and technical indicators such as RSI, MACD and Bollinger Bands. Four AI specialists analyse a stock in parallel and a coordinator writes the final verdict. It also backtests the signal strategy over two years against buy-and-hold, keeps a trade journal with FIFO profit tracking, and sends a morning market brief to Telegram.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/stock-signal.webp",
+                            "alt": "StockSignal market dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Multi-Agent",
+                        "Telegram"
+                    ]
+                },
+                {
+                    "title": "Google Health MCP for Claude",
+                    "description": "An MCP server that connects Claude to Google Health (Fitbit) data. It exposes 26 read tools and adds two write tools for logging water and food. The same code runs locally with Claude Desktop or on a server as a Claude connector, protected by a secret URL and a rate limit.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/health-mcp.svg",
+                            "alt": "Google Health MCP server preview"
+                        }
+                    ],
+                    "tags": [
+                        "MCP",
+                        "Node.js",
+                        "Claude"
+                    ]
                 },
                 {
                     "title": "\"Najmah\" Multi-Agent AI Platform",
@@ -408,7 +473,12 @@
                         "href": "https://star.yousif.engineer/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "FastAPI", "LLMs", "LangChain"]
+                    "tags": [
+                        "Python",
+                        "FastAPI",
+                        "LLMs",
+                        "LangChain"
+                    ]
                 },
                 {
                     "title": "Email Auto-Reply System",
@@ -424,7 +494,11 @@
                         "href": "https://yousif22-email-auto-reply-system.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "Gradio", "SmolLM2-360M"]
+                    "tags": [
+                        "Python",
+                        "Gradio",
+                        "SmolLM2-360M"
+                    ]
                 },
                 {
                     "title": "Arabic LSTM Language Model",
@@ -440,7 +514,12 @@
                         "href": "https://yousif22-arabic-lstm-demo.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["PyTorch", "LSTM", "NLP", "Gradio"]
+                    "tags": [
+                        "PyTorch",
+                        "LSTM",
+                        "NLP",
+                        "Gradio"
+                    ]
                 },
                 {
                     "title": "Object Tracking Video Model",
@@ -494,12 +573,16 @@
                         {
                             "src": "Assets/projects-img/malicious_phish.png",
                             "alt": "Secure Link app mobile screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         },
                         {
                             "src": "Assets/projects-img/malicious_phish2.png",
                             "alt": "Secure Link app results screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         }
                     ],
                     "cta": {
@@ -522,9 +605,166 @@
                         "href": "https://github.com/Yousif-A2/Emotion_detection_with_CNN-main",
                         "icon": "uil uil-arrow-right"
                     }
+                },
+                {
+                    "title": "Multimodal RAG: Image Search and Q&A",
+                    "description": "Search a collection of images by describing them in plain words, in English or Arabic, then ask questions about the image it finds. Cohere embed-v4.0 turns images and queries into vectors for similarity search, and Google Gemini answers questions about the picture.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/multimodal-rag.svg",
+                            "alt": "Multimodal RAG image search preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Multimodal_RAG_Systems_Image_Search_and_Q-A_with_Cohere_and_Gemini",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Cohere",
+                        "Gemini",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "Automated Job Applications with n8n",
+                    "description": "An n8n workflow that applies for jobs from a Google Sheet. It reads each application, pulls the CV from Google Drive, has Gemini write a tailored message, sends it with Gmail and updates the sheet row.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/job-automation.svg",
+                            "alt": "n8n job application workflow preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Automated-Job-Applications-n8n",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "n8n",
+                        "Gemini",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "Stadium Fight Detection",
+                    "description": "A web app that watches stadium video in short clips and flags fights. Each frame is turned into ResNet152 features, and a sequence model decides whether the clip shows a fight above a set threshold.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/fight-detection.svg",
+                            "alt": "Stadium fight detection preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/FightDetectionStadium",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "Computer Vision",
+                        "ResNet152",
+                        "Flask"
+                    ]
+                },
+                {
+                    "title": "Flight Delay and Cancellation Prediction",
+                    "description": "Predicts delays and cancellations across five years of U.S. flight data (2019–2023). GPU training with NVIDIA RAPIDS cuML and XGBoost on a Tesla T4 was about 3× faster than CPU, and the best model, XGBoost, reached 88.3% accuracy.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/flight-delay.svg",
+                            "alt": "Flight delay prediction preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Flight-Delay-Cancellation-Prediction",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "XGBoost",
+                        "cuML",
+                        "GPU",
+                        "Pandas"
+                    ]
+                },
+                {
+                    "title": "Emotion Detection in Text",
+                    "description": "A Streamlit app that reads a sentence and names the emotion behind it, such as joy, sadness, anger or fear, with a confidence score for each. Built with scikit-learn and NLTK.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/emotion-text.svg",
+                            "alt": "Emotion detection in text preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Emotion-Detection-in-Text",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "NLP",
+                        "scikit-learn",
+                        "Streamlit"
+                    ]
+                },
+                {
+                    "title": "Neural Machine Translation with Attention",
+                    "description": "A sequence-to-sequence translator with a GRU encoder and decoder and Bahdanau attention, trained with teacher forcing and scored with BLEU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nmt-attention.svg",
+                            "alt": "Neural machine translation preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/NMT_Using_RNN_with_Attention",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "TensorFlow",
+                        "Seq2Seq",
+                        "Attention"
+                    ]
+                },
+                {
+                    "title": "Image Compression with Autoencoders",
+                    "description": "Convolutional autoencoders in PyTorch that squeeze images into a small latent space and rebuild them, trained on MNIST digits and CelebA faces in about 8 minutes on a GPU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/autoencoder.svg",
+                            "alt": "Convolutional autoencoder preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Conv_AutoEncoder_Pytorch",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "PyTorch",
+                        "Autoencoders",
+                        "GPU"
+                    ]
                 }
             ],
             "web": [
+                {
+                    "title": "Vibe Coding Course Website",
+                    "description": "The website for the Vibe Coding workshop I lead with SDAIA Academy: five days and 30 hours that take technical beginners from an idea to a working app built with AI. It shows the course path, the trainer, and a gallery of projects the students built. Available in Arabic and English.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/vibecoding-course.webp",
+                            "alt": "Vibe Coding course website"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Visit",
+                        "href": "https://vibecoding.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
                 {
                     "title": "KFU Registration Automation",
                     "description": "Chrome extension that automates KFU course registration — input your CRNs and let the extension enroll you in seconds, eliminating the manual registration race.",
@@ -571,6 +811,21 @@
                     }
                 },
                 {
+                    "title": "Arcade Games Platform",
+                    "description": "A set of browser games built with HTML, CSS and JavaScript, made for smooth and fun play.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/frontend-nanodegree-arcade-game.png",
+                            "alt": "Arcade games"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Play",
+                        "href": "https://yousif-A2.github.io/frontend-nanodegree-arcade-game/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
                     "title": "SamValley Shopping Frontend",
                     "description": "Modern e-commerce frontend built with Tailwind CSS — clean product displays, smooth navigation, and a seamless shopping experience.",
                     "images": [
@@ -582,6 +837,36 @@
                     "cta": {
                         "label": "Try It",
                         "href": "http://yousif-A2.github.io/SamVally-header-footer/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Restaurant Reviews, Offline Ready",
+                    "description": "A restaurant reviews site rebuilt to work on any screen size, read well with a screen reader and keep working offline with a service worker.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/restaurant-reviews.svg",
+                            "alt": "Restaurant reviews site preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/mws-restaurant-stage-1-master",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Feed Reader Test Suite",
+                    "description": "A news feed reader covered by a Jasmine test suite: it checks every feed has a name and a link, the menu opens and closes, and new content actually loads.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/feed-reader.svg",
+                            "alt": "Feed reader tests preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/frontend-nanodegree-feedreader",
                         "icon": "uil uil-arrow-right"
                     }
                 }
@@ -657,13 +942,34 @@
         "title": "Yousif Al-Nasser",
         "subtitle": "AI Engineer",
         "links": [
-            { "href": "#home", "label": "Home" },
-            { "href": "#about", "label": "About" },
-            { "href": "#skills", "label": "Skills" },
-            { "href": "#qualification", "label": "Qualification" },
-            { "href": "#service", "label": "Services" },
-            { "href": "#projects", "label": "Projects" },
-            { "href": "#contact", "label": "Contact" }
+            {
+                "href": "#home",
+                "label": "Home"
+            },
+            {
+                "href": "#about",
+                "label": "About"
+            },
+            {
+                "href": "#skills",
+                "label": "Skills"
+            },
+            {
+                "href": "#qualification",
+                "label": "Qualification"
+            },
+            {
+                "href": "#service",
+                "label": "Services"
+            },
+            {
+                "href": "#projects",
+                "label": "Projects"
+            },
+            {
+                "href": "#contact",
+                "label": "Contact"
+            }
         ],
         "socials": [
             {
@@ -694,6 +1000,10 @@
     },
     "voiceAgent": {
         "fabLabel": "Talk to My AI",
-        "ctaLabel": "Talk to My AI"
+        "ctaLabel": "Talk to My AI",
+        "cardTitle": "Talk to my AI",
+        "cardMeta": "Voice agent · online",
+        "cardHint": "Ask about my projects, my stack or how I work, in Arabic or English",
+        "cardButton": "Start a call"
     }
 }

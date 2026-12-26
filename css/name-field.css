@@ -1,0 +1,375 @@
+/* ===================================================================
+   The hero name as a dot matrix, in the ink and amber system.
+   js/glyphs.js draws the name as dots; dots the pointer disturbs turn
+   into code, then settle. Loaded after unslop.css and only overrides it.
+   =================================================================== */
+
+body.dark-theme,
+body {
+    --field-ink: #eef0f5;
+    --field-hot: #f0b45a;
+    --field-dim: #3a3f4c;
+    --grid-line: rgba(238, 240, 245, 0.04);
+    --live: #4cc38a;
+    --font-name: "Unbounded", "IBM Plex Sans", sans-serif;
+}
+
+body:not(.dark-theme) {
+    --field-ink: #111827;
+    --field-hot: #9a5f0c;
+    --field-dim: #c3c8d2;
+    --grid-line: rgba(17, 24, 39, 0.05);
+    --live: #12a86b;
+}
+
+body {
+    --name-size: clamp(3.25rem, 8.5vw, 8rem);
+    --name-height: calc(var(--name-size) * 1.84);
+}
+
+body.rtl {
+    --font-name: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+    --name-size: clamp(4rem, 11vw, 10.5rem);
+    --name-height: calc(var(--name-size) * 1.3);
+}
+
+/* ── HERO ────────────────────────────────────────────────────────── */
+.home.section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: calc(var(--header-height) + 48px) 72px;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+}
+
+.home__container {
+    width: 100%;
+    position: static;
+}
+
+.field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+}
+
+.home__content,
+.home__content.container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 0 64px;
+    align-items: end;
+    padding-top: 0;
+    max-width: 1280px;
+    padding-inline: 0;
+}
+
+.home__data {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    text-align: start;
+}
+
+.home__title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 0 40px;
+    font-family: var(--font-name);
+    font-weight: 800;
+    font-size: var(--name-size);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--field-ink);
+    max-width: none;
+}
+
+body.rtl .home__title {
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.home__line {
+    display: block;
+    width: fit-content;
+}
+
+/* the portrait stands beside the name: no frame, it fades into the page.
+   It runs a little past its column, so it fills the space beside the name
+   without reaching the letters */
+.home__photo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    align-self: end;
+    width: clamp(280px, calc(var(--name-height) * 1.9), 424px);
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    margin-bottom: -24px;
+    object-fit: cover;
+    object-position: 50% 14%;
+    filter: saturate(0.8) contrast(1.06);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+    mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
+}
+
+/* on a light page the dark studio can't fade into white, so the photo keeps
+   its backdrop as a print, rounded at the top and fading out at the waist */
+body:not(.dark-theme) .home__photo {
+    width: clamp(260px, calc(var(--name-height) * 1.55), 360px);
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0;
+    object-position: 50% 12%;
+    filter: none;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
+}
+
+/* once the dots draw the name, the heading stays for readers and selection */
+.field-ready .home__title {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background: none;
+}
+
+.field-ready .home__title ::selection {
+    color: var(--field-ink);
+}
+
+.home__subtitle {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--accent-ink);
+}
+
+.home__description {
+    margin: 0 0 32px;
+    max-width: 36rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.home__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.home__social {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+}
+
+.home__social-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+}
+
+.home__social-icon:hover {
+    color: var(--text-primary);
+    background: var(--surface-raised);
+}
+
+.home__visual {
+    grid-column: 2;
+    align-self: end;
+    display: block;
+}
+
+/* ── the call card: a console for the voice agent ────────────────── */
+.call-card,
+.home__visual .call-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--hairline-strong);
+    background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.call-card:hover,
+.call-card:focus-visible {
+    border-color: var(--accent);
+}
+
+/* the portrait already stands by the name, so the card drops its avatar */
+.call-card__avatar {
+    display: none;
+}
+
+.call-card__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.call-card__title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.call-card__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.call-card__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 18%, transparent);
+}
+
+.call-card__wave rect {
+    fill: var(--field-dim);
+}
+
+.call-card__wave rect:nth-child(n+21) {
+    fill: var(--accent);
+}
+
+.call-card__hint {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.call-card__button {
+    align-self: stretch;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.field__hint {
+    position: absolute;
+    inset-inline-end: 24px;
+    top: calc(var(--header-height) + 24px);
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: opacity 600ms var(--ease-out);
+}
+
+.field-touched .field__hint {
+    opacity: 0;
+}
+
+.home__scroll {
+    display: none;
+}
+
+/* ── Small screens ──────────────────────────────────────────────── */
+@media screen and (max-width: 860px) {
+    .home.section {
+        padding-block: calc(var(--header-height) + 32px) 40px;
+    }
+
+    .home__content,
+    .home__content.container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home__title {
+        grid-column: 1;
+        grid-row: auto;
+        margin-bottom: 28px;
+        font-size: clamp(3rem, 13vw, 5rem);
+        letter-spacing: -0.05em;
+    }
+
+    .home__photo {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        align-self: start;
+        width: 220px;
+        margin: 0 0 0 -24px;
+    }
+
+    body:not(.dark-theme) .home__photo {
+        width: 180px;
+        margin: 0 0 16px;
+    }
+
+    .field__hint {
+        display: none;
+    }
+
+    .home__visual {
+        grid-column: 1;
+        margin-top: 32px;
+    }
+
+    .call-card__hint {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .call-card,
+    .field__hint {
+        transition: none;
+    }
+}
+
+/* Arabic has no mono face here, so its small labels use the body face */
+body.rtl .home__subtitle,
+body.rtl .call-card__meta,
+body.rtl .call-card__button,
+body.rtl .field__hint {
+    font-family: var(--font-body);
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.035"/></pattern></defs>
+<rect width="1200" height="800" fill="#0f1220"/><rect width="1200" height="800" fill="url(#g)"/>
+<rect x="250" y="210" width="70" height="380" rx="30" fill="#161a2b"/>
+<rect x="170" y="270" width="230" height="260" rx="56" fill="#161a2b" stroke="#343a4c" stroke-width="3"/>
+<rect x="196" y="296" width="178" height="208" rx="38" fill="#0f1220"/>
+<path d="M212,410 L248,410 L264,370 L284,452 L304,390 L318,410 L358,410" fill="none" stroke="#f0b45a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400,400 C520,400 520,400 640,400" fill="none" stroke="#f0b45a" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+<circle cx="400" cy="400" r="8" fill="#f0b45a"/><circle cx="640" cy="400" r="8" fill="#f0b45a"/>
+<rect x="640" y="250" width="200" height="300" rx="24" fill="#161a2b" stroke="#f0b45a" stroke-width="3"/>
+<rect x="668" y="290" width="144" height="40" rx="10" fill="#0f1220"/><circle cx="690" cy="310" r="6" fill="#f0b45a"/><rect x="708" y="305" width="80" height="10" rx="5" fill="#e9ecf3" fill-opacity="0.6"/>
+<rect x="668" y="352" width="144" height="40" rx="10" fill="#0f1220"/><circle cx="690" cy="372" r="6" fill="#f0b45a"/><rect x="708" y="367" width="72" height="10" rx="5" fill="#e9ecf3" fill-opacity="0.6"/>
+<rect x="668" y="414" width="144" height="40" rx="10" fill="#0f1220"/><circle cx="690" cy="434" r="6" fill="#6b7287"/><rect x="708" y="429" width="64" height="10" rx="5" fill="#e9ecf3" fill-opacity="0.6"/>
+<rect x="668" y="476" width="144" height="40" rx="10" fill="#0f1220"/><circle cx="690" cy="496" r="6" fill="#6b7287"/><rect x="708" y="491" width="56" height="10" rx="5" fill="#e9ecf3" fill-opacity="0.6"/>
+<path d="M840,400 C930,400 930,400 1010,400" fill="none" stroke="#6b7287" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+<circle cx="1040" cy="400" r="34" fill="#161a2b" stroke="#343a4c" stroke-width="3"/><path d="M1040,378 L1046,394 L1062,400 L1046,406 L1040,422 L1034,406 L1018,400 L1034,394 Z" fill="#e9ecf3" fill-opacity="0.8"/>
+</svg>

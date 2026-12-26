@@ -1,0 +1,596 @@
+/* ===================================================================
+   Wellspring: the second direction for yousif.yai.sa
+   An AI engineer at a water company who built a voice agent. The first
+   screen is water; the name sits under it and the voice card makes
+   ripples. Everything after the hero stays quiet and reads like a
+   depth chart. Loaded after unslop.css and only overrides it.
+   =================================================================== */
+
+body.dark-theme,
+body {
+    /* water */
+    --water-shallow: #14424c;
+    --water-deep: #061d23;
+    --water-foam: #d6f1ec;
+    --water-ink: #efe7d6;
+
+    /* page */
+    --bg-primary: #082228;
+    --bg-secondary: #061a1f;
+    --bg-tertiary: #0c2c33;
+    --bg-card: #0c2c33;
+    --bg-glass: #0c2c33;
+    --bg-glass-hover: #113740;
+    --surface-raised: #113740;
+
+    --text-primary: #efe7d6;
+    --text-secondary: #a8bfba;
+    --text-muted: #7d9893;
+
+    --hairline: rgba(239, 231, 214, 0.1);
+    --hairline-strong: rgba(239, 231, 214, 0.18);
+
+    /* saffron: the one warm thing, for actions and "live" */
+    --accent: #f2b632;
+    --accent-ink: #f2b632;
+    --on-accent: #1f1500;
+    --button-bg: #efe7d6;
+    --button-text: #082228;
+
+    --font-body: "Readex Pro", system-ui, sans-serif;
+    --font-heading: "Bricolage Grotesque", "Readex Pro", system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", "Readex Pro", sans-serif;
+    --font-mono: "Readex Pro", system-ui, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 26px;
+    --radius-full: 999px;
+}
+
+body:not(.dark-theme) {
+    --water-shallow: #dcefe9;
+    --water-deep: #9cc8be;
+    --water-foam: #ffffff;
+    --water-ink: #08262d;
+
+    --bg-primary: #eef2ee;
+    --bg-secondary: #e3eae6;
+    --bg-tertiary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-glass: #ffffff;
+    --bg-glass-hover: #e3eae6;
+    --surface-raised: #e3eae6;
+
+    --text-primary: #08262d;
+    --text-secondary: #3f5c5a;
+    --text-muted: #5d7774;
+
+    --hairline: rgba(8, 38, 45, 0.1);
+    --hairline-strong: rgba(8, 38, 45, 0.18);
+
+    --accent: #f2b632;
+    --accent-ink: #8a5d00;
+    --on-accent: #1f1500;
+    --button-bg: #08262d;
+    --button-text: #eef2ee;
+}
+
+body.rtl {
+    --font-body: "Readex Pro", system-ui, sans-serif;
+    --font-heading: "Reem Kufi", "Readex Pro", sans-serif;
+    --font-display: "Reem Kufi", "Readex Pro", sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    background: rgba(242, 182, 50, 0.32);
+}
+
+b, strong,
+.button,
+.nav__menu a {
+    font-weight: 500;
+}
+
+/* ── Header: floats on the water ─────────────────────────────────── */
+.header,
+.scroll-header {
+    background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
+    border-bottom-color: transparent;
+}
+
+.scroll-header {
+    border-bottom-color: var(--hairline);
+}
+
+body:not(.dark-theme) .header,
+body:not(.dark-theme) .scroll-header {
+    background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+}
+
+.nav__logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+}
+
+.button:hover,
+.button--flex:hover,
+.button--primary:hover {
+    background: #ffffff;
+}
+
+body:not(.dark-theme) .button:hover,
+body:not(.dark-theme) .button--flex:hover {
+    background: #12404a;
+}
+
+.button,
+.button--flex,
+.button--primary {
+    border-radius: var(--radius-full);
+    padding: 14px 24px;
+}
+
+/* ── HERO: the water ─────────────────────────────────────────────── */
+.home.section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: calc(var(--header-height) + 48px) 72px;
+    overflow: hidden;
+    background: var(--water-deep);
+}
+
+.home__container {
+    width: 100%;
+    position: static;
+}
+
+.water {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+}
+
+.no-water .water {
+    display: none;
+}
+
+.no-water .home.section {
+    background: linear-gradient(180deg, var(--water-shallow), var(--water-deep));
+}
+
+.voice-line {
+    display: none;
+}
+
+.home__content,
+.home__content.container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 0 64px;
+    align-items: end;
+    padding-top: 0;
+    max-width: 1280px;
+    padding-inline: 0;
+}
+
+.home__data {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    text-align: start;
+}
+
+.home__title {
+    grid-column: 1 / -1;
+    margin: 0 0 32px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(4.25rem, 12.5vw, 11.5rem);
+    font-variation-settings: "opsz" 96;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: var(--water-ink);
+    max-width: none;
+}
+
+body.rtl .home__title {
+    font-size: clamp(5rem, 17vw, 15rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.home__line {
+    display: block;
+    width: fit-content;
+}
+
+/* once the water draws the name, the heading stays for readers and selection */
+.water-ready .home__title {
+    color: transparent;
+}
+
+.water-ready .home__title ::selection {
+    color: var(--water-ink);
+}
+
+.home__subtitle {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-primary);
+}
+
+body.rtl .home__subtitle {
+    font-family: var(--font-display);
+}
+
+.home__description {
+    margin: 0 0 32px;
+    max-width: 36rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.home__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.home__social {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+}
+
+.home__social-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+}
+
+.home__social-icon:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--water-ink) 10%, transparent);
+}
+
+.home__visual {
+    grid-column: 2;
+    align-self: end;
+    display: block;
+}
+
+.home__portrait {
+    display: none;
+}
+
+/* ── the call card: a buoy on the surface ────────────────────────── */
+.call-card,
+.home__visual .call-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    border: 1px solid color-mix(in srgb, var(--water-ink) 16%, transparent);
+    background: color-mix(in srgb, var(--water-deep) 62%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+
+body:not(.dark-theme) .call-card {
+    background: color-mix(in srgb, #ffffff 70%, transparent);
+}
+
+.call-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    transform: translateY(-2px);
+}
+
+.call-card__head {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.call-card__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+}
+
+.call-card__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.call-card__meta {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.call-card__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.call-card__wave rect {
+    fill: color-mix(in srgb, var(--water-ink) 55%, transparent);
+}
+
+.call-card:hover .call-card__wave rect:nth-child(n+21),
+.call-card__wave rect:nth-child(n+21) {
+    fill: var(--accent);
+    opacity: 0.8;
+}
+
+.call-card__hint {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.call-card__button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 500;
+}
+
+.water__hint {
+    position: absolute;
+    inset-inline-end: 24px;
+    top: calc(var(--header-height) + 24px);
+    margin: 0;
+    font-size: 0.8125rem;
+    color: color-mix(in srgb, var(--water-ink) 55%, transparent);
+    pointer-events: none;
+    transition: opacity 600ms var(--ease-out);
+}
+
+.water-touched .water__hint,
+.no-water .water__hint {
+    opacity: 0;
+}
+
+.home__scroll {
+    display: none;
+}
+
+/* ── Sections: quiet, wide headings, no numbering ────────────────── */
+.section__title::before {
+    content: none !important;
+}
+
+.section {
+    padding-block: 128px 0;
+}
+
+.section__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-variation-settings: "opsz" 96;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+
+body.rtl .section__title {
+    letter-spacing: 0;
+    line-height: 1.15;
+}
+
+.section__subtitle {
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+    margin-bottom: 56px;
+}
+
+h3, h4,
+.skills__title,
+.services__title,
+.qualification__title,
+.contact__title,
+.about__info-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.about__info-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+}
+
+.skills__subtitle,
+.project-row__tags,
+.qualification__calendar,
+.call-card__meta {
+    font-family: var(--font-body);
+}
+
+/* cards: one radius family, depth from surface steps only */
+.services__content,
+.skills__content,
+.contact__card,
+.contact__information,
+.new-project-bg {
+    border-radius: var(--radius-lg);
+}
+
+.new-project-bg {
+    border-radius: var(--radius-xl);
+    background: var(--bg-tertiary);
+}
+
+/* ── Projects: a depth chart instead of graph paper ──────────────── */
+.project-map {
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-secondary);
+    background-image:
+        repeating-radial-gradient(ellipse 120% 90% at 78% 30%, transparent 0 38px, rgba(239, 231, 214, 0.05) 38px 39px),
+        repeating-radial-gradient(ellipse 90% 70% at 12% 88%, transparent 0 30px, rgba(239, 231, 214, 0.04) 30px 31px);
+    background-size: auto;
+    background-position: 0 0;
+}
+
+body:not(.dark-theme) .project-map {
+    background-color: #f6f9f6;
+    background-image:
+        repeating-radial-gradient(ellipse 120% 90% at 78% 30%, transparent 0 38px, rgba(8, 38, 45, 0.06) 38px 39px),
+        repeating-radial-gradient(ellipse 90% 70% at 12% 88%, transparent 0 30px, rgba(8, 38, 45, 0.05) 30px 31px);
+}
+
+.project-map__label {
+    font-family: var(--font-body);
+    font-weight: 400;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.footer__title,
+.footer__logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+/* ── Small screens ──────────────────────────────────────────────── */
+@media screen and (max-width: 860px) {
+    .home.section {
+        padding-block: calc(var(--header-height) + 32px) 40px;
+    }
+
+    .home__content,
+    .home__content.container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home__title {
+        margin-bottom: 24px;
+    }
+
+    .home__visual {
+        grid-column: 1;
+        margin-top: 32px;
+    }
+
+    .call-card__hint {
+        display: none;
+    }
+
+    .section {
+        padding-block: 96px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .call-card,
+    .water__hint {
+        transition: none;
+    }
+
+    .call-card:hover {
+        transform: none;
+    }
+}
+
+/* ── Line figures: drawn in the water palette ────────────────────── */
+body [data-hairline] {
+    --hl-plate: #061a1f;
+    --hl-hi: #efe7d6;
+    --hl-edge: #7d9893;
+    --hl-mid: #2c5960;
+    --hl-lo: #15383f;
+}
+
+body:not(.dark-theme) [data-hairline] {
+    --hl-plate: #f6f9f6;
+    --hl-hi: #08262d;
+    --hl-edge: #5d7774;
+    --hl-mid: #a9c4bf;
+    --hl-lo: #d6e4e0;
+}
+
+.services__figure,
+.new-project__figure {
+    --hairline-plate: #061a1f;
+    --hairline-hi: #efe7d6;
+    --hairline-edge: #7d9893;
+    --hairline-mid: #2c5960;
+    --hairline-lo: #15383f;
+}
+
+.services__figure {
+    background: var(--bg-secondary);
+}
+
+.project-row:hover {
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+.project-map__label {
+    background: var(--bg-secondary);
+}
+
+body:not(.dark-theme) .services__figure,
+body:not(.dark-theme) .new-project__figure {
+    --hairline-plate: #f6f9f6;
+    --hairline-hi: #08262d;
+    --hairline-edge: #5d7774;
+    --hairline-mid: #a9c4bf;
+    --hairline-lo: #d6e4e0;
+}
+
+body:not(.dark-theme) .project-map__label {
+    background: #ffffff;
+}
