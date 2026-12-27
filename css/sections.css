@@ -281,8 +281,7 @@ a.research__title:focus-visible { outline: 2px solid var(--accent); outline-offs
     min-width: 0;
     transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
-.post:hover { border-color: var(--hairline-strong); background: var(--surface-raised); }
-.post:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.post:hover { border-color: var(--hairline-strong); }
 .post__head {
     display: flex;
     align-items: center;
@@ -291,7 +290,6 @@ a.research__title:focus-visible { outline: 2px solid var(--accent); outline-offs
     color: var(--text-muted);
 }
 .post__icon { font-size: 1rem; color: var(--text-secondary); }
-.post__platform { color: var(--text-secondary); font-weight: 500; }
 .post__date {
     margin-inline-start: auto;
     font-family: var(--font-mono);
@@ -319,12 +317,26 @@ body.rtl .post__date { font-family: var(--font-body); }
     overflow: hidden;
     unicode-bidi: plaintext;
 }
-.post__read {
+.post__actions {
     margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.post__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
     font-size: 0.8125rem;
     color: var(--text-secondary);
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
-.post:hover .post__read { color: var(--text-primary); }
+.post__link:hover { color: var(--text-primary); border-color: var(--hairline-strong); background: var(--surface-raised); }
+.post__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .posts__follow {
     display: flex;
     flex-wrap: wrap;
@@ -340,3 +352,14 @@ body.rtl .post__date { font-family: var(--font-body); }
     .post__text { -webkit-line-clamp: 5; }
 }
 .post__image + .post__text { -webkit-line-clamp: 4; }
+
+/* ---------- X logo (the icon font only has the old bird) ---------- */
+.icon-x {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    vertical-align: -0.1em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

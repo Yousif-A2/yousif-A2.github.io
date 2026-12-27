@@ -59,8 +59,8 @@
             },
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             }
         ],
         "image": {
@@ -362,7 +362,7 @@
     },
     "services": {
         "title": "What I do",
-        "subtitle": "I build AI, lead its delivery, and teach it",
+        "subtitle": "I build AI, lead its delivery, and advise on where it pays off",
         "layout": "roles",
         "items": [
             {
@@ -386,33 +386,33 @@
             {
                 "title": "Lead",
                 "icon": "uil uil-compass",
-                "lead": "AI work from the first question to adoption.",
+                "lead": "AI projects from the first requirement to real use.",
                 "features": [
-                    "Use-case discovery, strategy and roadmaps",
-                    "Project oversight from requirements through testing and rollout",
-                    "Vendor evaluation, governance and responsible adoption"
+                    "Project and portfolio oversight from requirements through testing and rollout",
+                    "Managing vendors and keeping delivery on scope and on time",
+                    "Aligning business and technical teams so solutions get adopted"
                 ],
                 "proof": [
-                    "AI strategy",
-                    "Vendor evaluation",
-                    "Stakeholder alignment",
-                    "Governance"
+                    "Project oversight",
+                    "Delivery",
+                    "Vendor management",
+                    "Stakeholder alignment"
                 ]
             },
             {
-                "title": "Teach",
-                "icon": "uil uil-presentation",
-                "lead": "AI made practical for students, trainers and entrepreneurs.",
+                "title": "Consult",
+                "icon": "uil uil-lightbulb-alt",
+                "lead": "Advice on where AI creates real value, and how to adopt it safely.",
                 "features": [
-                    "Generative AI instructor at Tuwaiq Academy",
-                    "Vibe Coding with SDAIA Academy, including training other trainers",
-                    "KAUST Academy AI program and a 10-day AI for Entrepreneurs course at the MCIT innovation center"
+                    "Use-case discovery, AI strategy and roadmaps",
+                    "Evaluating vendor proposals and AI solutions before you commit",
+                    "AI governance, risk and responsible adoption"
                 ],
                 "proof": [
-                    "Generative AI",
-                    "Vibe coding",
-                    "Prompt engineering",
-                    "Workshops"
+                    "AI strategy",
+                    "Use-case discovery",
+                    "Vendor evaluation",
+                    "Governance"
                 ]
             }
         ]
@@ -1053,8 +1053,8 @@
             },
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             },
             {
                 "label": "Email",
@@ -1116,8 +1116,8 @@
         "socials": [
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             },
             {
                 "label": "GitHub",
@@ -1260,7 +1260,7 @@
             {
                 "label": "Follow on X",
                 "url": "https://x.com/yousif_022",
-                "icon": "uil uil-twitter-alt"
+                "icon": "icon-x"
             }
         ]
     }

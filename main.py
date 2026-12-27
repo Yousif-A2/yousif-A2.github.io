@@ -258,7 +258,8 @@ async def serve_data_file(filename: str):
 # call, with each post's link on LinkedIn or X. Without BUFFER_API_KEY, or if
 # Buffer fails, the site falls back to the snapshot in data/posts.json.
 BUFFER_API_URL   = "https://api.buffer.com"
-POSTS_PER_SITE   = 3
+POSTS_TOPICS     = 3            # cards on the page; each topic links to LinkedIn and X
+TOPIC_PAIR_SECS  = 30 * 60      # posts sent within 30 minutes are the same topic
 POSTS_CACHE_SECS = 12 * 60 * 60  # Buffer allows 2,000 calls a month across all keys
 POSTS_SAVED_FILE = BASE_DIR / "data" / "runtime" / "posts-latest.json"  # survives redeploys
 _posts_cache: dict = {"at": 0.0, "data": None, "fail_at": 0.0}
@@ -317,25 +318,40 @@ def _fetch_buffer_posts() -> list[dict]:
         raise RuntimeError(f"Buffer query failed: {last_error}")
 
     nodes.sort(key=lambda n: n.get("sentAt") or n.get("dueAt") or "", reverse=True)
-    picked = {"linkedin": [], "twitter": []}
-    for n in nodes:
-        service = n.get("channelService")
-        if service in picked and len(picked[service]) < POSTS_PER_SITE and n.get("text"):
-            picked[service].append(n)
+    return _group_topics(nodes)
+
+
+def _group_topics(nodes: list[dict]) -> list[dict]:
+    """One topic goes to LinkedIn and X within minutes of each other: pair them into one card."""
+    platforms = {"linkedin": "linkedin", "twitter": "x"}
+    topics: list[dict] = []
+    for n in nodes:  # newest first
+        platform = platforms.get(n.get("channelService"))
+        if not platform or not n.get("text"):
+            continue
+        sent = datetime.fromisoformat((n.get("sentAt") or n.get("dueAt")).replace("Z", "+00:00"))
+        topic = next((t for t in topics
+                      if platform not in t["posts"] and abs((t["sent"] - sent).total_seconds()) <= TOPIC_PAIR_SECS), None)
+        if topic is None:
+            if len(topics) >= POSTS_TOPICS:
+                continue
+            topic = {"sent": sent, "posts": {}}
+            topics.append(topic)
+        topic["posts"][platform] = n
 
     items = []
-    for service, platform in (("linkedin", "linkedin"), ("twitter", "x")):
-        for n in picked[service]:
-            when = (n.get("sentAt") or n.get("dueAt") or "")[:10]
-            thumb = next((a.get("thumbnail") for a in n.get("assets") or [] if a.get("thumbnail")), None)
-            items.append({
-                "platform": platform,
-                "date": when,
-                "url": n.get("externalLink") or "",
-                "text": _clean_buffer_text(n["text"]),
-                "image": thumb,
-            })
-    items.sort(key=lambda i: i["date"], reverse=True)
+    for t in topics:
+        posts = t["posts"]
+        # the X version is the short one, so it reads best on a card; LinkedIn when there is no X post
+        main_post = posts.get("x") or posts["linkedin"]
+        thumb = next((a.get("thumbnail") for p in (main_post, *posts.values())
+                      for a in p.get("assets") or [] if a.get("thumbnail")), None)
+        items.append({
+            "date": t["sent"].date().isoformat(),
+            "text": _clean_buffer_text(main_post["text"]),
+            "image": thumb,
+            "links": {k: p.get("externalLink") or "" for k, p in posts.items()},
+        })
     return items
 
 

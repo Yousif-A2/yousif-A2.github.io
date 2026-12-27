@@ -868,39 +868,31 @@
             year: "numeric"
         });
         const names = { linkedin: "LinkedIn", x: "X" };
-        const icons = { linkedin: "uil uil-linkedin-alt", x: "uil uil-twitter-alt" };
+        const icons = { linkedin: "uil uil-linkedin-alt", x: "icon-x" };
 
         grid.innerHTML = "";
-        (postsCache.items ?? []).forEach((item) => {
-            const card = document.createElement("a");
-            card.className = `post post--${item.platform}`;
-            const profile = (posts.follow ?? []).find((f) => f.url.includes(item.platform === "x" ? "x.com" : "linkedin"));
-            card.href = item.url || profile?.url || "#";
-            card.target = "_blank";
-            card.rel = "noopener";
+        (postsCache.items ?? []).slice(0, 3).forEach((item) => {
+            // older snapshots had one post per item; newer ones have one topic with a link per network
+            const links = item.links ?? (item.platform ? { [item.platform]: item.url } : {});
+            const networks = ["linkedin", "x"].filter((n) => n in links);
+
+            const card = document.createElement("article");
+            card.className = "post";
 
             const head = document.createElement("div");
             head.className = "post__head";
-            const icon = document.createElement("i");
-            icon.className = `${icons[item.platform] ?? ""} post__icon`;
-            icon.setAttribute("aria-hidden", "true");
-            const platform = document.createElement("span");
-            platform.className = "post__platform";
-            platform.textContent = names[item.platform] ?? item.platform;
+            networks.forEach((n) => {
+                const icon = document.createElement("i");
+                icon.className = `${icons[n]} post__icon`;
+                icon.setAttribute("aria-hidden", "true");
+                head.appendChild(icon);
+            });
             const date = document.createElement("time");
             date.className = "post__date";
             date.dateTime = item.date;
             date.textContent = dateFormat.format(new Date(`${item.date}T12:00:00`));
-            head.append(icon, platform, date);
-
-            const text = document.createElement("p");
-            text.className = "post__text";
-            text.dir = "auto";
-            text.textContent = item.text;
-
-            const read = document.createElement("span");
-            read.className = "post__read";
-            read.textContent = posts.read?.[item.platform] ?? "";
+            head.appendChild(date);
+            card.appendChild(head);
 
             if (item.image) {
                 const img = document.createElement("img");
@@ -910,10 +902,31 @@
                 img.loading = "lazy";
                 img.decoding = "async";
                 img.addEventListener("error", () => img.remove());
-                card.append(head, img, text, read);
-            } else {
-                card.append(head, text, read);
+                card.appendChild(img);
             }
+
+            const text = document.createElement("p");
+            text.className = "post__text";
+            text.dir = "auto";
+            text.textContent = item.text;
+            card.appendChild(text);
+
+            const actions = document.createElement("div");
+            actions.className = "post__actions";
+            networks.forEach((n) => {
+                const profile = (posts.follow ?? []).find((f) => f.url.includes(n === "x" ? "x.com" : "linkedin"));
+                const a = document.createElement("a");
+                a.className = "post__link";
+                a.href = links[n] || profile?.url || "#";
+                a.target = "_blank";
+                a.rel = "noopener";
+                const icon = document.createElement("i");
+                icon.className = icons[n];
+                icon.setAttribute("aria-hidden", "true");
+                a.append(icon, document.createTextNode(posts.read?.[n] ?? names[n]));
+                actions.appendChild(a);
+            });
+            card.appendChild(actions);
             grid.appendChild(card);
         });
     }
