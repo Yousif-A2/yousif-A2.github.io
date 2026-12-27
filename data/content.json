@@ -68,8 +68,8 @@
             "alt": "Yousif Al-Nasser — AI Engineer"
         },
         "title": "Hi, I'm Yousif",
-        "subtitle": "AI Engineer & Software Developer",
-        "description": "I build intelligent systems that matter — from large language models and generative AI agents to full-stack applications powered by real machine learning. Let's turn your idea into a working AI product.",
+        "subtitle": "AI Engineer & Consultant",
+        "description": "I lead AI work from strategy to delivery: finding where AI creates real value, building it, and getting it into production and use.",
         "cta": {
             "label": "Contact me",
             "href": "#contact",
@@ -80,7 +80,25 @@
             "href": "#about",
             "mouseIcon": "uil uil-mouse-alt",
             "arrowIcon": "uil uil-arrow-down"
-        }
+        },
+        "proof": [
+            {
+                "value": "1st place",
+                "label": "AgentX hackathon, 242 teams"
+            },
+            {
+                "value": "arXiv",
+                "label": "Co-author of the ARCADE dataset"
+            },
+            {
+                "value": "Instructor",
+                "label": "Tuwaiq Academy and SDAIA Academy"
+            },
+            {
+                "value": "0.97 AUC",
+                "label": "GlobeGuard, with KKESH"
+            }
+        ]
     },
     "about": {
         "title": "About me",
@@ -89,7 +107,7 @@
             "src": "Assets/img/about.png",
             "alt": "Yousif Al-Nasser"
         },
-        "description": "I'm Yousif Al-Nasser, an AI Engineer and Computer Engineering graduate from King Faisal University with 8+ years of hands-on experience building intelligent systems. I specialise in large language models, generative AI, multi-agent architectures, and full-stack development — turning cutting-edge research into production-ready solutions. From designing custom LLM pipelines and real-time voice AI agents to training deep learning models and deploying scalable APIs, I bring end-to-end AI engineering expertise to every project. Bilingual in Arabic and English, I'm passionate about building AI that understands culture, context, and real human needs.",
+        "description": "I'm an AI engineer and consultant who leads AI initiatives from strategy to delivery. I help organizations decide where AI creates real value, then make sure it gets delivered: defining use cases and roadmaps, overseeing AI projects and vendors, and aligning business and technical teams so solutions reach production and get adopted. I've built generative AI, LLM-agent and computer vision solutions myself, so I can evaluate vendor proposals, challenge designs and spot risks early. I've delivered AI work for government, healthcare and enterprise organizations, including a retinoblastoma AI research tool with King Khaled Eye Specialist Hospital.",
         "stats": [
             {
                 "value": "8+",
@@ -232,63 +250,99 @@
                 {
                     "title": "Tuwaiq Academy",
                     "subtitle": "Data Science & AI Diploma",
-                    "period": "October 2025",
+                    "period": "Dec 2024 - Oct 2025",
                     "alignment": "right"
                 },
                 {
                     "title": "Bachelor of Computer Engineering",
                     "subtitle": "King Faisal University",
-                    "period": "2019 - 2025",
+                    "period": "2019 - 2024",
                     "alignment": "left"
+                },
+                {
+                    "title": "Udacity",
+                    "subtitle": "Agentic AI",
+                    "period": "November 2025",
+                    "alignment": "right"
                 },
                 {
                     "title": "Udacity",
                     "subtitle": "Security Engineering",
                     "period": "January 2023",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Udacity",
                     "subtitle": "Front-End Web Developer",
                     "period": "March 2020",
-                    "alignment": "left"
+                    "alignment": "right"
                 }
             ],
             "work": [
                 {
+                    "title": "Artificial Intelligence Engineer",
+                    "subtitle": "National Water Company (NWC)",
+                    "period": "Mar 2026 - Present",
+                    "alignment": "right"
+                },
+                {
+                    "title": "Generative AI Instructor",
+                    "subtitle": "Tuwaiq Academy",
+                    "period": "Feb 2026 - Mar 2026",
+                    "alignment": "left"
+                },
+                {
+                    "title": "Vibe Coding Trainer",
+                    "subtitle": "SDAIA Academy",
+                    "period": "2026",
+                    "alignment": "right"
+                },
+                {
+                    "title": "Assistant Instructor, Data Science",
+                    "subtitle": "Tuwaiq Academy",
+                    "period": "Oct 2025 - Feb 2026",
+                    "alignment": "left"
+                },
+                {
                     "title": "Founder",
                     "subtitle": "Muqallam || مُقلّم",
                     "period": "Aug 2024 - Present",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
                     "title": "Technology Consulting New Associate",
                     "subtitle": "Accenture Middle East — Riyadh",
                     "period": "Apr 2025 - Jun 2025",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Site Manager & Teaching Assistant",
                     "subtitle": "KAUST Academy",
                     "period": "Feb 2025 - Mar 2025",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
-                    "title": "Information Technology",
+                    "title": "Information Technology Intern",
                     "subtitle": "Ministry of Health — Saudi Arabia",
                     "period": "Jul 2024 - Sep 2024",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Tech Team Leader",
                     "subtitle": "King Faisal University & Alber AlAhsa Charity",
                     "period": "Jul 2024 - Aug 2024",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
                     "title": "Artificial Intelligence Trainer",
                     "subtitle": "King Faisal University & Alber Charity",
                     "period": "Jul 2023 - Aug 2023",
+                    "alignment": "left"
+                },
+                {
+                    "title": "Customer Experience Specialist",
+                    "subtitle": "GGC",
+                    "period": "Aug 2022 - Sep 2022",
                     "alignment": "right"
                 },
                 {
@@ -307,40 +361,58 @@
         }
     },
     "services": {
-        "title": "Services",
-        "subtitle": "What I build",
+        "title": "What I do",
+        "subtitle": "I build AI, lead its delivery, and teach it",
+        "layout": "roles",
         "items": [
             {
-                "title": "AI Agent Development",
-                "icon": "uil uil-robot",
-                "modalTitle": "AI Agent Development",
+                "title": "Build",
+                "icon": "uil uil-brackets-curly",
+                "lead": "AI products that solve a real problem and run in production.",
                 "features": [
-                    "LLM-powered agents & chatbots",
-                    "Multi-agent orchestration",
-                    "Voice AI & real-time streaming",
-                    "RAG pipelines & knowledge bases"
+                    "Medical computer vision: GlobeGuard, a retinoblastoma research tool with KKESH",
+                    "Arabic language AI: the ARCADE dialect dataset and Arabic embedding models",
+                    "Agents and RAG: Mizan for procurement, Nashr for social media, Atlas for multimodal search"
+                ],
+                "proof": [
+                    "LLMs",
+                    "AI agents",
+                    "RAG",
+                    "Computer vision",
+                    "Python",
+                    "FastAPI"
                 ]
             },
             {
-                "title": "ML & Data Engineering",
-                "icon": "uil uil-brain",
-                "modalTitle": "ML & Data Engineering",
+                "title": "Lead",
+                "icon": "uil uil-compass",
+                "lead": "AI work from the first question to adoption.",
                 "features": [
-                    "Model training & fine-tuning",
-                    "Data pipelines & preprocessing",
-                    "Computer vision & NLP",
-                    "Model deployment & MLOps"
+                    "Use-case discovery, strategy and roadmaps",
+                    "Project oversight from requirements through testing and rollout",
+                    "Vendor evaluation, governance and responsible adoption"
+                ],
+                "proof": [
+                    "AI strategy",
+                    "Vendor evaluation",
+                    "Stakeholder alignment",
+                    "Governance"
                 ]
             },
             {
-                "title": "Full-Stack AI Apps",
-                "icon": "uil uil-browser",
-                "modalTitle": "Full-Stack AI Applications",
+                "title": "Teach",
+                "icon": "uil uil-presentation",
+                "lead": "AI made practical for students, trainers and entrepreneurs.",
                 "features": [
-                    "AI-powered web applications",
-                    "FastAPI & Python backends",
-                    "React & modern frontends",
-                    "Cloud deployment & Docker"
+                    "Generative AI instructor at Tuwaiq Academy",
+                    "Vibe Coding with SDAIA Academy, including training other trainers",
+                    "KAUST Academy AI program and a 10-day AI for Entrepreneurs course at the MCIT innovation center"
+                ],
+                "proof": [
+                    "Generative AI",
+                    "Vibe coding",
+                    "Prompt engineering",
+                    "Workshops"
                 ]
             }
         ]
@@ -427,6 +499,46 @@
                         "FastAPI",
                         "Claude",
                         "Automation"
+                    ]
+                },
+                {
+                    "title": "Atlas: Multimodal RAG Platform",
+                    "description": "A full-stack retrieval-augmented generation platform that answers questions over web pages, PDFs and images. It crawls and ingests sources, searches them by meaning, and answers in a grounded conversation tuned for Saudi dialect, with background processing on Docker worker queues.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/atlas.webp",
+                            "alt": "Atlas multimodal RAG console"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Visit",
+                        "href": "https://atlas.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Docker",
+                        "Saudi dialect"
+                    ]
+                },
+                {
+                    "title": "ARCADE: Arabic Dialect Speech Corpus",
+                    "description": "Co-authored the first Arabic speech dataset built for city-level dialect identification: 3,790 audio segments from 58 cities across 19 countries, taken from real radio, with a pipeline that serves as a benchmark for dialect tagging. Published on arXiv in January 2026.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/arcade.svg",
+                            "alt": "ARCADE dataset preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Read the paper",
+                        "href": "https://arxiv.org/abs/2601.02209",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "Arabic NLP",
+                        "Speech",
+                        "Dataset"
                     ]
                 },
                 {
@@ -747,6 +859,36 @@
                         "Autoencoders",
                         "GPU"
                     ]
+                },
+                {
+                    "title": "AI Drone for Date Palm Management",
+                    "description": "My graduation project: a drone with onboard AI models that checks date palm health, detects pests and flies on its own, to make palm farming more efficient. It combines computer vision with embedded hardware such as the Raspberry Pi.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/palm-drone.svg",
+                            "alt": "Date palm drone preview"
+                        }
+                    ],
+                    "tags": [
+                        "Computer Vision",
+                        "Drones",
+                        "Raspberry Pi"
+                    ]
+                },
+                {
+                    "title": "AI Padel Analytics",
+                    "description": "Analyses a recorded padel match: YOLO with ByteTrack follows the players, YOLO-Pose reads their body keypoints, TrackNetV3 follows the ball and a ResNet50 finds the court lines. A homography maps everyone onto a top-down court to measure position, speed, acceleration and distance covered.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/padel-analytics.svg",
+                            "alt": "Padel analytics preview"
+                        }
+                    ],
+                    "tags": [
+                        "Computer Vision",
+                        "YOLO",
+                        "Sports"
+                    ]
                 }
             ],
             "web": [
@@ -1005,5 +1147,121 @@
         "cardMeta": "Voice agent · online",
         "cardHint": "Ask about my projects, my stack or how I work, in Arabic or English",
         "cardButton": "Start a call"
+    },
+    "recognition": {
+        "title": "Recognition",
+        "subtitle": "Hackathon wins, published research and credentials",
+        "awardsTitle": "Awards",
+        "researchTitle": "Research",
+        "credsTitle": "Credentials",
+        "awards": [
+            {
+                "rank": "1st",
+                "title": "AgentX Hackathon",
+                "detail": "First place with team Najmah, from 242 teams, by QabasTech",
+                "date": "Nov 2025"
+            },
+            {
+                "rank": "4th",
+                "title": "Agenticthon",
+                "detail": "Fourth place at Prince Sattam bin Abdulaziz University",
+                "date": "May 2026"
+            },
+            {
+                "rank": "3rd",
+                "title": "Fourth Industrial Revolution Hackathon",
+                "detail": "Third place in the energy track, by MCIT",
+                "date": "Sep 2024"
+            },
+            {
+                "rank": "Honor",
+                "title": "Ambassadors of Excellence",
+                "detail": "Honored by King Faisal University for academic excellence",
+                "date": "May 2024"
+            },
+            {
+                "rank": "3rd",
+                "title": "Food Security Hackathon",
+                "detail": "Third place at King Faisal University",
+                "date": "Oct 2019"
+            }
+        ],
+        "research": [
+            {
+                "title": "ARCADE: A City-Scale Corpus for Fine-Grained Arabic Dialect Tagging",
+                "detail": "Co-author. 3,790 audio segments from 58 cities in 19 countries, built with the RIOTU Lab at Prince Sultan University",
+                "venue": "arXiv",
+                "date": "Jan 2026",
+                "url": "https://arxiv.org/abs/2601.02209"
+            },
+            {
+                "title": "AraGemma Embedding 300m",
+                "detail": "Open Arabic embedding model built on EmbeddingGemma, trained with Matryoshka representation learning, scoring 84 on STS17",
+                "venue": "Open model",
+                "date": "Sep 2025"
+            }
+        ],
+        "creds": [
+            {
+                "title": "Professional Accreditation, Computer Engineering",
+                "issuer": "Saudi Council of Engineers",
+                "date": "2026"
+            },
+            {
+                "title": "Generative AI Leader program",
+                "issuer": "CNTXT Academy",
+                "date": "2026"
+            },
+            {
+                "title": "Agentic AI Nanodegree",
+                "issuer": "Udacity",
+                "date": "2025"
+            },
+            {
+                "title": "Data Engineering with Microsoft Azure",
+                "issuer": "Udacity",
+                "date": "2025"
+            },
+            {
+                "title": "Natural Language Processing Specialization",
+                "issuer": "DeepLearning.AI",
+                "date": "2024"
+            },
+            {
+                "title": "Generative Adversarial Networks Specialization",
+                "issuer": "DeepLearning.AI",
+                "date": "2024"
+            },
+            {
+                "title": "Self-Driving Cars Specialization",
+                "issuer": "University of Toronto",
+                "date": "2024"
+            },
+            {
+                "title": "Security Engineer",
+                "issuer": "Udacity and MCIT",
+                "date": "2023"
+            }
+        ]
+    },
+    "posts": {
+        "title": "Latest posts",
+        "subtitle": "What I share about AI on LinkedIn and X",
+        "read": {
+            "linkedin": "Read on LinkedIn",
+            "x": "Read on X"
+        },
+        "follow": [
+            {
+                "label": "Follow on LinkedIn",
+                "url": "https://www.linkedin.com/in/yalnasser/",
+                "icon": "uil uil-linkedin-alt"
+            },
+            {
+                "label": "Follow on X",
+                "url": "https://x.com/yousif_022",
+                "icon": "uil uil-twitter-alt"
+            }
+        ]
     }
 }

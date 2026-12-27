@@ -93,6 +93,8 @@
         populateServices(data.services);
         populateCTA(data.cta);
         populateProjects(data.projects);
+        populateRecognition(data.recognition);
+        populatePosts(data.posts, lang);
         populateContact(data.contact);
         populateFooter(data.footer);
         populateScrollUp(data.scrollUp);
@@ -262,6 +264,26 @@
         const homeDescription = document.getElementById("home-description");
         if (homeDescription && home.description) {
             homeDescription.textContent = home.description;
+        }
+
+        // a short line of proof under the buttons: one figure, one plain label each
+        const proof = document.getElementById("home-proof");
+        if (proof) {
+            proof.innerHTML = "";
+            (home.proof ?? []).forEach((item) => {
+                if (!item?.value) return;
+                const li = document.createElement("li");
+                li.className = "home__proof-item";
+                const value = document.createElement("strong");
+                value.className = "home__proof-value";
+                value.textContent = item.value;
+                const label = document.createElement("span");
+                label.className = "home__proof-label";
+                label.textContent = item.label ?? "";
+                li.append(value, label);
+                proof.appendChild(li);
+            });
+            proof.hidden = !proof.children.length;
         }
 
         const cta = document.getElementById("home-cta");
@@ -586,6 +608,11 @@
 
         container.innerHTML = "";
 
+        if (services?.layout === "roles") {
+            renderRoles(container, items);
+            return;
+        }
+
         // one line figure per service, drawn by js/craft.js: agents route, data plots, apps stack in layers
         const figures = ["relay", "plot", "exploded"];
 
@@ -655,6 +682,222 @@
             content.appendChild(modal);
 
             container.appendChild(content);
+        });
+    }
+
+    // "Build, Lead, Teach": every role is open on the page, no modal to click into
+    function renderRoles(container, items) {
+        container.classList.add("roles");
+        items.forEach((role) => {
+            if (!role?.title) return;
+            const row = document.createElement("article");
+            row.className = "role";
+
+            const title = document.createElement("h3");
+            title.className = "role__title";
+            title.textContent = role.title;
+
+            const body = document.createElement("div");
+            body.className = "role__body";
+
+            const lead = document.createElement("p");
+            lead.className = "role__lead";
+            lead.textContent = role.lead ?? "";
+
+            const list = document.createElement("ul");
+            list.className = "role__points";
+            (role.features ?? []).forEach((point) => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                list.appendChild(li);
+            });
+
+            const tags = document.createElement("ul");
+            tags.className = "role__tags";
+            (role.proof ?? []).forEach((tag) => {
+                const li = document.createElement("li");
+                li.textContent = tag;
+                tags.appendChild(li);
+            });
+
+            body.append(lead, list, tags);
+            row.append(title, body);
+            container.appendChild(row);
+        });
+    }
+
+    function populateRecognition(recognition) {
+        const section = document.getElementById("recognition");
+        if (!section) return;
+        if (!recognition) {
+            section.hidden = true;
+            return;
+        }
+        section.hidden = false;
+
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text ?? "";
+        };
+        setText("recognition-title", recognition.title);
+        setText("recognition-subtitle", recognition.subtitle);
+        setText("recognition-awards-title", recognition.awardsTitle);
+        setText("recognition-research-title", recognition.researchTitle);
+        setText("recognition-creds-title", recognition.credsTitle);
+
+        const awards = document.getElementById("recognition-awards");
+        if (awards) {
+            awards.innerHTML = "";
+            (recognition.awards ?? []).forEach((award, i) => {
+                const li = document.createElement("li");
+                li.className = i === 0 ? "award award--lead" : "award";
+                const rank = document.createElement("span");
+                rank.className = "award__rank";
+                rank.textContent = award.rank ?? "";
+                const title = document.createElement("h4");
+                title.className = "award__title";
+                title.textContent = award.title ?? "";
+                const detail = document.createElement("p");
+                detail.className = "award__detail";
+                detail.textContent = award.detail ?? "";
+                const date = document.createElement("span");
+                date.className = "award__date";
+                date.textContent = award.date ?? "";
+                li.append(rank, title, detail, date);
+                awards.appendChild(li);
+            });
+        }
+
+        const research = document.getElementById("recognition-research");
+        if (research) {
+            research.innerHTML = "";
+            (recognition.research ?? []).forEach((paper) => {
+                const li = document.createElement("li");
+                li.className = "research__item";
+                const meta = document.createElement("span");
+                meta.className = "research__meta";
+                meta.textContent = [paper.venue, paper.date].filter(Boolean).join(", ");
+                const title = document.createElement(paper.url ? "a" : "h4");
+                title.className = "research__title";
+                title.textContent = paper.title ?? "";
+                if (paper.url) {
+                    title.href = paper.url;
+                    title.target = "_blank";
+                    title.rel = "noopener";
+                }
+                const detail = document.createElement("p");
+                detail.className = "research__detail";
+                detail.textContent = paper.detail ?? "";
+                li.append(meta, title, detail);
+                research.appendChild(li);
+            });
+        }
+
+        const creds = document.getElementById("recognition-creds");
+        if (creds) {
+            creds.innerHTML = "";
+            (recognition.creds ?? []).forEach((cred) => {
+                const li = document.createElement("li");
+                li.className = "cred";
+                const title = document.createElement("span");
+                title.className = "cred__title";
+                title.textContent = cred.title ?? "";
+                const issuer = document.createElement("span");
+                issuer.className = "cred__issuer";
+                issuer.textContent = cred.issuer ?? "";
+                const date = document.createElement("span");
+                date.className = "cred__date";
+                date.textContent = cred.date ?? "";
+                li.append(title, issuer, date);
+                creds.appendChild(li);
+            });
+        }
+    }
+
+    // latest posts come from data/posts.json, one file for both languages,
+    // so it can be refreshed on its own without touching the page content
+    let postsCache = null;
+    async function populatePosts(posts, lang) {
+        const section = document.getElementById("posts");
+        if (!section) return;
+        if (!posts) {
+            section.hidden = true;
+            return;
+        }
+        section.hidden = false;
+
+        const titleEl = document.getElementById("posts-title");
+        const subtitleEl = document.getElementById("posts-subtitle");
+        if (titleEl) titleEl.textContent = posts.title ?? "";
+        if (subtitleEl) subtitleEl.textContent = posts.subtitle ?? "";
+
+        const follow = document.getElementById("posts-follow");
+        if (follow) {
+            follow.innerHTML = "";
+            (posts.follow ?? []).forEach((link) => {
+                const a = document.createElement("a");
+                a.className = "button button--ghost posts__follow-link";
+                a.href = link.url;
+                a.target = "_blank";
+                a.rel = "noopener";
+                const icon = document.createElement("i");
+                icon.className = link.icon ?? "";
+                icon.setAttribute("aria-hidden", "true");
+                a.append(icon, document.createTextNode(link.label ?? ""));
+                follow.appendChild(a);
+            });
+        }
+
+        const grid = document.getElementById("posts-grid");
+        if (!grid) return;
+        try {
+            postsCache = postsCache ?? (await fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json()));
+        } catch {
+            grid.innerHTML = "";
+            return;
+        }
+
+        const dateFormat = new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+        const names = { linkedin: "LinkedIn", x: "X" };
+        const icons = { linkedin: "uil uil-linkedin-alt", x: "uil uil-twitter-alt" };
+
+        grid.innerHTML = "";
+        (postsCache.items ?? []).forEach((item) => {
+            const card = document.createElement("a");
+            card.className = `post post--${item.platform}`;
+            card.href = item.url;
+            card.target = "_blank";
+            card.rel = "noopener";
+
+            const head = document.createElement("div");
+            head.className = "post__head";
+            const icon = document.createElement("i");
+            icon.className = `${icons[item.platform] ?? ""} post__icon`;
+            icon.setAttribute("aria-hidden", "true");
+            const platform = document.createElement("span");
+            platform.className = "post__platform";
+            platform.textContent = names[item.platform] ?? item.platform;
+            const date = document.createElement("time");
+            date.className = "post__date";
+            date.dateTime = item.date;
+            date.textContent = dateFormat.format(new Date(`${item.date}T12:00:00`));
+            head.append(icon, platform, date);
+
+            const text = document.createElement("p");
+            text.className = "post__text";
+            text.dir = "auto";
+            text.textContent = item.text;
+
+            const read = document.createElement("span");
+            read.className = "post__read";
+            read.textContent = posts.read?.[item.platform] ?? "";
+
+            card.append(head, text, read);
+            grid.appendChild(card);
         });
     }
 
