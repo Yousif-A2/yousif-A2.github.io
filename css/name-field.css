@@ -42,12 +42,8 @@ body.rtl {
     align-items: flex-end;
     padding-block: calc(var(--header-height) + 48px) 72px;
     overflow: hidden;
-    background-color: var(--bg-primary);
-    background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-position: -1px -1px;
+    /* the grid now lives behind the whole page: js/backdrop.js */
+    background: transparent;
 }
 
 .home__container {
