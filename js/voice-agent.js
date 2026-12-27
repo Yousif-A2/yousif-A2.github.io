@@ -550,7 +550,7 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
             case "connecting":
                 el.statusText.textContent = "Connecting...";
                 el.orb.classList.add("va-orb--connecting");
-                el.orbLabel.textContent = "Connecting to Gemini...";
+                el.orbLabel.textContent = "Connecting to my AI...";
                 break;
             case "active":
                 el.statusDot.classList.add("va-status-dot--active");

@@ -401,7 +401,7 @@
                 },
                 {
                     "title": "Mizan: AI for Government Procurement",
-                    "description": "Built for SDAIA's Zaizoom challenge. Mizan writes the terms and specifications booklet from a short description of the need, then checks it before release: missing sections, weights that don't add up to 100, and brand names that shut out competition. It scores supplier proposals against the booklet's own criteria, backs every score with a quote from the proposal, and the code confirms that quote really appears in it. It also catches text that tries to steer the AI grader. The committee keeps the final decision.",
+                    "description": "Mizan writes the terms and specifications booklet from a short description of the need, then checks it before release: missing sections, weights that don't add up to 100, and brand names that shut out competition. It scores supplier proposals against the booklet's own criteria, backs every score with a quote from the proposal, and the code confirms that quote really appears in it. It also catches text that tries to steer the AI grader. The committee keeps the final decision.",
                     "images": [
                         {
                             "src": "Assets/projects-img/mizan.webp",
