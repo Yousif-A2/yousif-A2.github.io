@@ -259,7 +259,7 @@ async def serve_data_file(filename: str):
 # Buffer fails, the site falls back to the snapshot in data/posts.json.
 BUFFER_API_URL   = "https://api.buffer.com"
 POSTS_PER_SITE   = 3
-POSTS_CACHE_SECS = 2 * 60 * 60   # Buffer allows 2,000 calls a month across all keys
+POSTS_CACHE_SECS = 12 * 60 * 60  # Buffer allows 2,000 calls a month across all keys
 POSTS_SAVED_FILE = BASE_DIR / "data" / "runtime" / "posts-latest.json"  # survives redeploys
 _posts_cache: dict = {"at": 0.0, "data": None, "fail_at": 0.0}
 _posts_lock = asyncio.Lock()
@@ -340,7 +340,7 @@ async def latest_posts():
         fresh = time.time() - _posts_cache["at"] < POSTS_CACHE_SECS
         if _posts_cache["data"] and fresh:
             return _posts_cache["data"]
-        backing_off = time.time() - _posts_cache["fail_at"] < 5 * 60
+        backing_off = time.time() - _posts_cache["fail_at"] < 30 * 60
         if os.environ.get("BUFFER_API_KEY") and not backing_off:
             try:
                 items = await asyncio.to_thread(_fetch_buffer_posts)
