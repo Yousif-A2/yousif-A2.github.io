@@ -123,7 +123,6 @@ body.rtl .home__title {
     margin-bottom: -24px;
     object-fit: cover;
     object-position: 50% 14%;
-    filter: saturate(0.8) contrast(1.06);
     -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
     mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, transparent 100%);
 }
@@ -135,7 +134,6 @@ body:not(.dark-theme) .home__photo {
     aspect-ratio: 4 / 5;
     margin-bottom: 0;
     object-position: 50% 12%;
-    filter: none;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
     mask-image: linear-gradient(to bottom, #000 66%, transparent 96%);
