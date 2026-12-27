@@ -299,6 +299,14 @@ a.research__title:focus-visible { outline: 2px solid var(--accent); outline-offs
     font-variant-numeric: tabular-nums;
 }
 body.rtl .post__date { font-family: var(--font-body); }
+.post__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: calc(var(--radius-lg) - 8px);
+    background: var(--surface-raised);
+    border: 1px solid var(--hairline);
+}
 .post__text {
     margin: 0;
     font-size: 0.9375rem;
@@ -331,3 +339,4 @@ body.rtl .post__date { font-family: var(--font-body); }
     .posts__grid { grid-template-columns: 1fr; }
     .post__text { -webkit-line-clamp: 5; }
 }
+.post__image + .post__text { -webkit-line-clamp: 4; }

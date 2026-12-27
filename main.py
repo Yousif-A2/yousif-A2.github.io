@@ -253,6 +253,110 @@ async def serve_data_file(filename: str):
         raise HTTPException(status_code=404, detail="Not found")
     return FileResponse(str(file_path))
 
+# ─── Latest posts (LinkedIn + X, read from Buffer) ───────────────────────────
+# Every post goes out through Buffer, so Buffer's API gives both networks in one
+# call, with each post's link on LinkedIn or X. Without BUFFER_API_KEY, or if
+# Buffer fails, the site falls back to the snapshot in data/posts.json.
+BUFFER_API_URL   = "https://api.buffer.com"
+POSTS_PER_SITE   = 3
+POSTS_CACHE_SECS = 30 * 60
+_posts_cache: dict = {"at": 0.0, "data": None, "fail_at": 0.0}
+_posts_lock = asyncio.Lock()
+
+_BUFFER_QUERY = """
+query LatestSent($org: OrganizationId!) {
+  posts(first: 40, input: { organizationId: $org, filter: { status: [sent] }%s }) {
+    edges { node { id text sentAt dueAt channelService externalLink %s } }
+  }
+}"""
+
+
+def _buffer_call(query: str, variables: dict) -> dict:
+    import urllib.request
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    req = urllib.request.Request(BUFFER_API_URL, data=body, method="POST", headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}",
+    })
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read())
+
+
+def _buffer_org_id() -> str:
+    org = os.environ.get("BUFFER_ORG_ID", "").strip()
+    if org:
+        return org
+    data = _buffer_call("query { account { organizations { id } } }", {})
+    return data["data"]["account"]["organizations"][0]["id"]
+
+
+def _fetch_buffer_posts() -> list[dict]:
+    org = _buffer_org_id()
+    # Try the richest query first; if Buffer rejects a field, fall back to a plainer one.
+    attempts = [
+        (', sort: [{ field: dueAt, direction: desc }]', "assets { thumbnail }"),
+        (', sort: [{ field: dueAt, direction: desc }]', ""),
+        ("", ""),
+    ]
+    last_error = None
+    for sort, assets in attempts:
+        data = _buffer_call(_BUFFER_QUERY % (sort, assets), {"org": org})
+        if data.get("errors"):
+            last_error = data["errors"][0].get("message")
+            continue
+        nodes = [e["node"] for e in data["data"]["posts"]["edges"]]
+        break
+    else:
+        raise RuntimeError(f"Buffer query failed: {last_error}")
+
+    nodes.sort(key=lambda n: n.get("sentAt") or n.get("dueAt") or "", reverse=True)
+    picked = {"linkedin": [], "twitter": []}
+    for n in nodes:
+        service = n.get("channelService")
+        if service in picked and len(picked[service]) < POSTS_PER_SITE and n.get("text"):
+            picked[service].append(n)
+
+    items = []
+    for service, platform in (("linkedin", "linkedin"), ("twitter", "x")):
+        for n in picked[service]:
+            when = (n.get("sentAt") or n.get("dueAt") or "")[:10]
+            thumb = next((a.get("thumbnail") for a in n.get("assets") or [] if a.get("thumbnail")), None)
+            items.append({
+                "platform": platform,
+                "date": when,
+                "url": n.get("externalLink") or "",
+                "text": n["text"],
+                "image": thumb,
+            })
+    items.sort(key=lambda i: i["date"], reverse=True)
+    return items
+
+
+@app.get("/api/posts")
+async def latest_posts():
+    """Newest LinkedIn and X posts, refreshed from Buffer at most every 30 minutes."""
+    async with _posts_lock:
+        fresh = time.time() - _posts_cache["at"] < POSTS_CACHE_SECS
+        if _posts_cache["data"] and fresh:
+            return _posts_cache["data"]
+        backing_off = time.time() - _posts_cache["fail_at"] < 5 * 60
+        if os.environ.get("BUFFER_API_KEY") and not backing_off:
+            try:
+                items = await asyncio.to_thread(_fetch_buffer_posts)
+                if items:
+                    _posts_cache["data"] = {"source": "buffer", "updated": datetime.now(timezone.utc).isoformat(), "items": items}
+                    _posts_cache["at"] = time.time()
+                    return _posts_cache["data"]
+            except Exception as exc:  # keep the site working if Buffer is down
+                _posts_cache["fail_at"] = time.time()
+                print(f"[posts] Buffer fetch failed: {exc}")
+        if _posts_cache["data"]:  # stale Buffer data beats the old snapshot
+            return _posts_cache["data"]
+        snapshot = json.loads((BASE_DIR / "data" / "posts.json").read_text(encoding="utf-8"))
+        snapshot["source"] = "snapshot"
+        return snapshot
+
+
 # ─── Pages ───────────────────────────────────────────────────────────────────
 @app.get("/")
 async def read_index():

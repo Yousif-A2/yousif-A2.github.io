@@ -851,7 +851,12 @@
         const grid = document.getElementById("posts-grid");
         if (!grid) return;
         try {
-            postsCache = postsCache ?? (await fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json()));
+            // live posts from the server (Buffer), or the saved snapshot when the server can't reach it
+            postsCache =
+                postsCache ??
+                (await fetch("/api/posts")
+                    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                    .catch(() => fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json())));
         } catch {
             grid.innerHTML = "";
             return;
@@ -869,7 +874,8 @@
         (postsCache.items ?? []).forEach((item) => {
             const card = document.createElement("a");
             card.className = `post post--${item.platform}`;
-            card.href = item.url;
+            const profile = (posts.follow ?? []).find((f) => f.url.includes(item.platform === "x" ? "x.com" : "linkedin"));
+            card.href = item.url || profile?.url || "#";
             card.target = "_blank";
             card.rel = "noopener";
 
@@ -896,7 +902,18 @@
             read.className = "post__read";
             read.textContent = posts.read?.[item.platform] ?? "";
 
-            card.append(head, text, read);
+            if (item.image) {
+                const img = document.createElement("img");
+                img.className = "post__image";
+                img.src = item.image;
+                img.alt = "";
+                img.loading = "lazy";
+                img.decoding = "async";
+                img.addEventListener("error", () => img.remove());
+                card.append(head, img, text, read);
+            } else {
+                card.append(head, text, read);
+            }
             grid.appendChild(card);
         });
     }
