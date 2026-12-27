@@ -95,7 +95,7 @@ SQLite database at `data/runtime/analytics.db`. Only `data/runtime/` is a persis
 
 ## Latest Posts
 
-`/api/posts` in `main.py` reads the newest sent posts from the Buffer GraphQL API (3 LinkedIn + 3 X, with each post's link and thumbnail), caches them for 30 minutes and backs off 5 minutes after a failure. Without `BUFFER_API_KEY`, or when Buffer fails, it returns the snapshot in `data/posts.json`. The page (`populatePosts` in `js/content-loader.js`) calls `/api/posts` and falls back to `data/posts.json` on static hosting.
+`/api/posts` in `main.py` reads the newest sent posts from the Buffer GraphQL API (3 LinkedIn + 3 X, with each post's link and thumbnail), caches them for 2 hours (Buffer's limit is 2,000 calls a month shared by all keys) and backs off 5 minutes after a failure. Each good result is saved to `data/runtime/posts-latest.json` (persistent volume). When Buffer can't be reached it serves, in order: the in-memory result, that saved file, then the snapshot in `data/posts.json`. The page (`populatePosts` in `js/content-loader.js`) calls `/api/posts` and falls back to `data/posts.json` on static hosting.
 
 ## Key Files
 

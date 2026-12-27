@@ -259,7 +259,8 @@ async def serve_data_file(filename: str):
 # Buffer fails, the site falls back to the snapshot in data/posts.json.
 BUFFER_API_URL   = "https://api.buffer.com"
 POSTS_PER_SITE   = 3
-POSTS_CACHE_SECS = 30 * 60
+POSTS_CACHE_SECS = 2 * 60 * 60   # Buffer allows 2,000 calls a month across all keys
+POSTS_SAVED_FILE = BASE_DIR / "data" / "runtime" / "posts-latest.json"  # survives redeploys
 _posts_cache: dict = {"at": 0.0, "data": None, "fail_at": 0.0}
 _posts_lock = asyncio.Lock()
 
@@ -346,12 +347,22 @@ async def latest_posts():
                 if items:
                     _posts_cache["data"] = {"source": "buffer", "updated": datetime.now(timezone.utc).isoformat(), "items": items}
                     _posts_cache["at"] = time.time()
+                    try:  # keep the newest posts on the persistent volume
+                        POSTS_SAVED_FILE.parent.mkdir(parents=True, exist_ok=True)
+                        POSTS_SAVED_FILE.write_text(json.dumps(_posts_cache["data"], ensure_ascii=False), encoding="utf-8")
+                    except OSError as exc:
+                        print(f"[posts] could not save latest posts: {exc}")
                     return _posts_cache["data"]
             except Exception as exc:  # keep the site working if Buffer is down
                 _posts_cache["fail_at"] = time.time()
                 print(f"[posts] Buffer fetch failed: {exc}")
         if _posts_cache["data"]:  # stale Buffer data beats the old snapshot
             return _posts_cache["data"]
+        if POSTS_SAVED_FILE.exists():  # last good Buffer result, e.g. right after a redeploy
+            try:
+                return json.loads(POSTS_SAVED_FILE.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
         snapshot = json.loads((BASE_DIR / "data" / "posts.json").read_text(encoding="utf-8"))
         snapshot["source"] = "snapshot"
         return snapshot
