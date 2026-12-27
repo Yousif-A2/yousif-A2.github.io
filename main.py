@@ -291,6 +291,12 @@ def _buffer_org_id() -> str:
     return data["data"]["account"]["organizations"][0]["id"]
 
 
+def _clean_buffer_text(text: str) -> str:
+    """Buffer stores LinkedIn hashtags as {hashtag|#|word}; show them as #word."""
+    import re
+    return re.sub(r"\{hashtag\|#\|([^}]+)\}", r"#\1", text)
+
+
 def _fetch_buffer_posts() -> list[dict]:
     org = _buffer_org_id()
     # Try the richest query first; if Buffer rejects a field, fall back to a plainer one.
@@ -326,7 +332,7 @@ def _fetch_buffer_posts() -> list[dict]:
                 "platform": platform,
                 "date": when,
                 "url": n.get("externalLink") or "",
-                "text": n["text"],
+                "text": _clean_buffer_text(n["text"]),
                 "image": thumb,
             })
     items.sort(key=lambda i: i["date"], reverse=True)
