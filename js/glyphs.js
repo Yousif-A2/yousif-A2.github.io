@@ -285,6 +285,9 @@ function init() {
         requestAnimationFrame(() => layout(true));
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+    // the opening intro covers the name while it first assembles, so it asks for a replay when it leaves
+    document.addEventListener("intro:done", () => requestAnimationFrame(() => layout(true)));
+
     let fontsReady = false;
     document.addEventListener("content:rendered", () => {
         if (fontsReady) requestAnimationFrame(() => layout(!entered));

@@ -374,3 +374,110 @@ body.rtl .post__date { font-family: var(--font-body); }
     pointer-events: none;
     display: block;
 }
+
+/* ---------- Opening intro (js/intro.js) ---------- */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: var(--bg-primary);
+    cursor: pointer;
+    transition: background-color 0.7s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+html.intro-skip .intro { display: none; }
+.intro--leaving { background-color: transparent; }
+.intro--gone { opacity: 0; pointer-events: none; }
+
+.intro__word {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(2.75rem, 9vw, 7rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+.intro__word--ar {
+    font-family: var(--font-name, var(--font-heading));
+    letter-spacing: 0;
+}
+.intro__glyph { color: var(--accent); }
+body:not(.dark-theme) .intro__glyph { color: var(--accent-ink); }
+
+.intro__count,
+.intro__skip {
+    position: absolute;
+    bottom: 32px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+.intro__count { inset-inline-start: 32px; color: var(--text-secondary); }
+.intro__skip { inset-inline-end: 32px; }
+.intro--leaving .intro__skip { opacity: 0; transition: opacity 0.2s; }
+
+.intro__photo {
+    position: fixed;
+    margin: 0;
+    z-index: 1;
+    will-change: transform, clip-path;
+}
+.intro__ring {
+    position: fixed;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* the hero waits under the intro, then comes in piece by piece */
+html.intro-playing body { overflow: hidden; }
+html.intro-playing .home__photo,
+html.intro-playing .field { opacity: 0; transition: none; }
+html.intro-playing .header,
+html.intro-playing .home__subtitle,
+html.intro-playing .home__description,
+html.intro-playing .home__buttons,
+html.intro-playing .home__proof,
+html.intro-playing .call-card,
+html.intro-playing .field__hint {
+    opacity: 0;
+    transform: translateY(12px);
+}
+html.intro-reveal .home__photo,
+html.intro-reveal .field { transition: none; }
+html.intro-reveal .header,
+html.intro-reveal .home__subtitle,
+html.intro-reveal .home__description,
+html.intro-reveal .home__buttons,
+html.intro-reveal .home__proof,
+html.intro-reveal .call-card,
+html.intro-reveal .field__hint {
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+html.intro-reveal .home__subtitle { transition-delay: 0.35s; }
+html.intro-reveal .home__description { transition-delay: 0.45s; }
+html.intro-reveal .home__buttons { transition-delay: 0.55s; }
+html.intro-reveal .home__proof { transition-delay: 0.65s; }
+html.intro-reveal .call-card { transition-delay: 0.6s; }
+html.intro-reveal .header { transition-delay: 0.7s; }
+html.intro-reveal .field__hint { transition-delay: 0.9s; }
+@media (max-width: 600px) {
+    .intro__count { inset-inline-start: 20px; bottom: 24px; }
+    .intro__skip { inset-inline-end: 20px; bottom: 24px; }
+}
+
+/* light theme is known before the page's own theme script runs, so the intro starts light too */
+html.intro-light .intro { background-color: #f5f7fa; }
+html.intro-light .intro.intro--leaving { background-color: transparent; }
+html.intro-light .intro__word { color: #111827; }
+html.intro-light .intro__glyph { color: #9a5f0c; }
+html.intro-light .intro__count { color: #4b5565; }
+html.intro-light .intro__skip { color: #6b7487; }
