@@ -250,11 +250,68 @@ function wireMaps() {
     });
 }
 
-/* ── 4. The call card waveform speaks on hover ───────────────────── */
+/* ── 4. The call card waveform keeps talking ─────────────────────────
+   Like a voice note playing: a playhead walks across the bars and paints
+   them amber, every bar breathes at its own pace, and the bars around the
+   playhead jump the most, where the voice "is" right now. Hover speeds it up.
+   It rests when the card is off screen, the tab is hidden, or motion is reduced. */
+let callCardStarted = false;
 function callCard() {
     const card = document.getElementById("call-card");
-    if (!card) return;
-    card.querySelectorAll(".call-card__wave rect").forEach((r, i) => r.style.setProperty("--i", i));
+    const bars = [...(card?.querySelectorAll(".call-card__wave rect") ?? [])];
+    if (!card || !bars.length || callCardStarted) return;
+    callCardStarted = true;
+    card.classList.add("is-live");
+
+    const n = bars.length;
+    // each bar gets its own speed and phase so they never move in step
+    const voice = bars.map((_, i) => ({
+        speed: 3.2 + ((i * 7919) % 13) / 13 * 3.6,
+        phase: ((i * 104729) % 97) / 97 * Math.PI * 2
+    }));
+
+    if (reduceMotion) {
+        bars.forEach((r, i) => r.classList.toggle("is-played", i < n / 2));
+        return;
+    }
+
+    const PLAY_SECONDS = 5;      // one pass of the playhead
+    const REST_SECONDS = 0.8;    // a short pause before it plays again
+    let hover = 0, hoverTarget = 0;
+    let visible = true;
+    let raf = 0, last = performance.now(), t = 0, played = 0;
+
+    card.addEventListener("pointerenter", () => (hoverTarget = 1));
+    card.addEventListener("pointerleave", () => (hoverTarget = 0));
+    card.addEventListener("focus", () => (hoverTarget = 1));
+    card.addEventListener("blur", () => (hoverTarget = 0));
+
+    function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        hover += (hoverTarget - hover) * Math.min(1, dt * 6);
+        const pace = 1 + hover * 0.9;
+        t += dt * pace;
+        played = (played + dt * pace) % (PLAY_SECONDS + REST_SECONDS);
+        const head = Math.min(1, played / PLAY_SECONDS) * n;    // bar index of the playhead
+        const resting = played > PLAY_SECONDS;
+
+        for (let i = 0; i < n; i++) {
+            const v = voice[i];
+            const breathe = 0.5 + 0.5 * Math.sin(t * v.speed + v.phase);     // 0..1
+            const near = resting ? 0 : Math.exp(-((i - head) ** 2) / 6);     // 1 right at the playhead
+            const scale = 0.45 + 0.4 * breathe * (0.6 + hover * 0.4) + near * 0.35;
+            bars[i].style.transform = `scaleY(${scale.toFixed(3)})`;
+            bars[i].classList.toggle("is-played", i < head && !resting);
+        }
+        raf = requestAnimationFrame(frame);
+    }
+
+    const start = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(card);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    start();
 }
 
 function afterRender() {

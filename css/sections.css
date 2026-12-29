@@ -567,3 +567,15 @@ body:not(.dark-theme) .read-progress { background: var(--accent-ink); }
 @media (prefers-reduced-motion: reduce) {
     .has-play .qualification__rounder, .contact__content::after { transition: none; }
 }
+
+/* ---------- Call card waveform: always talking (js/craft.js) ---------- */
+#call-card.is-live .call-card__wave rect {
+    fill: var(--field-dim, var(--text-muted));
+    opacity: 1;
+    animation: none;           /* the old hover-only animation; the script moves the bars now */
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.25s var(--ease-out);
+}
+#call-card.is-live .call-card__wave rect.is-played { fill: var(--accent); }
+body:not(.dark-theme) #call-card.is-live .call-card__wave rect.is-played { fill: var(--accent-ink); }
