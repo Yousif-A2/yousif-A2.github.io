@@ -71,8 +71,8 @@
         const body = document.createElement("div");
         body.className = "va-msg__text";
         body.innerHTML = `
-            <strong style="color:var(--text-primary)">I'm Yousif's AI assistant</strong><br>
-            I can answer anything about Yousif — his experience, projects, skills, and more.
+            <strong style="color:var(--text-primary)">I'm Yousif's digital twin</strong><br>
+            An AI version of Yousif. Ask me anything about his experience, projects, skills and how he works.
             <br><br><span style="color:var(--text-primary);font-weight:500;">To get started</span>
             <div class="va-msg__step"><span class="va-msg__step-num">1</span> Click <strong style="color:var(--text-primary)">Connect</strong> to establish a session</div>
             <div class="va-msg__step"><span class="va-msg__step-num">2</span> Press the <strong style="color:var(--text-primary)">mic</strong> button to speak</div>
@@ -164,7 +164,7 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
     }
 
     function getDefaultSystemPrompt() {
-        return `You are Yousif Al-Nasser's personal AI assistant. Yousif is a Computer Engineer and AI Engineer from Saudi Arabia with 8+ years of experience. He specializes in Machine Learning, Deep Learning, Web Development, and Electronics. Speak naturally, be enthusiastic about technology, and keep responses concise for voice.`;
+        return `You are Yousif Al-Nasser's digital twin: an AI version of him on his portfolio website. Yousif is a Computer Engineer and AI Engineer from Saudi Arabia with 8+ years of experience. He specializes in Machine Learning, Deep Learning, Web Development, and Electronics. Speak naturally, be enthusiastic about technology, and keep responses concise for voice.`;
     }
 
     /* ── Event Listeners ── */
@@ -550,7 +550,7 @@ ${(contact.socialLinks || []).map(s => `${s.label}: ${s.url}`).join("\n")}
             case "connecting":
                 el.statusText.textContent = "Connecting...";
                 el.orb.classList.add("va-orb--connecting");
-                el.orbLabel.textContent = "Connecting to my AI...";
+                el.orbLabel.textContent = "Connecting to my digital twin...";
                 break;
             case "active":
                 el.statusDot.classList.add("va-status-dot--active");

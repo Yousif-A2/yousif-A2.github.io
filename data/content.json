@@ -1141,10 +1141,10 @@
         "icon": "uil uil-arrow-up"
     },
     "voiceAgent": {
-        "fabLabel": "Talk to My AI",
-        "ctaLabel": "Talk to My AI",
-        "cardTitle": "Talk to my AI",
-        "cardMeta": "Voice agent · online",
+        "fabLabel": "Talk to my digital twin",
+        "ctaLabel": "Talk to my digital twin",
+        "cardTitle": "Talk to my digital twin",
+        "cardMeta": "Digital twin · online",
         "cardHint": "Ask about my projects, my stack or how I work, in Arabic or English",
         "cardButton": "Start a call"
     },
