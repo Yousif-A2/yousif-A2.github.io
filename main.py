@@ -238,6 +238,21 @@ _dashboard_token = os.environ.get("DASHBOARD_TOKEN", "")
 if not _dashboard_token or len(_dashboard_token) < 16 or _dashboard_token.lower() in _WEAK_TOKENS:
     print("WARNING: DASHBOARD_TOKEN is weak or not set — use a strong random value in production.")
 
+# Browsers must check for a new version of the code and content on every visit,
+# otherwise they may keep running an old script for hours after a deploy.
+# The check is cheap: an unchanged file comes back as a tiny "304 Not Modified".
+# Images keep a normal one-day cache.
+@app.middleware("http")
+async def revalidate_code(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.endswith((".html", ".js", ".css", ".json")):
+        response.headers["Cache-Control"] = "no-cache"
+    elif path.startswith("/Assets/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400")
+    return response
+
+
 app.mount("/css",    StaticFiles(directory="css"),    name="css")
 app.mount("/js",     StaticFiles(directory="js"),     name="js")
 app.mount("/Assets", StaticFiles(directory="Assets"), name="Assets")
