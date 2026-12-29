@@ -1,4 +1,4 @@
-// Opening intro, once per visit:
+// Opening intro, on every page load:
 //   1. the name decodes out of code characters, switching between Latin and Arabic,
 //      while a counter follows the page actually loading
 //   2. the portrait appears as a small circle with an amber ring (like the voice agent)
@@ -150,7 +150,6 @@ function run() {
         if (finished) return;
         finished = true;
         clearInterval(counter);
-        try { sessionStorage.setItem("intro-seen", "1"); } catch {}
         root.classList.add("intro-reveal");
         root.classList.remove("intro-playing");   // the real portrait shows at once, under the clone
         requestAnimationFrame(() => {

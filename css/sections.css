@@ -481,3 +481,89 @@ html.intro-light .intro__word { color: #111827; }
 html.intro-light .intro__glyph { color: #9a5f0c; }
 html.intro-light .intro__count { color: #4b5565; }
 html.intro-light .intro__skip { color: #6b7487; }
+
+/* ---------- Interactions through the page (js/play.js) ---------- */
+.decode__glyph { color: var(--accent); }
+body:not(.dark-theme) .decode__glyph { color: var(--accent-ink); }
+
+/* timeline: the line fills in amber, points light up as they are passed */
+.has-play .qualification__line {
+    position: relative;
+    overflow: hidden;
+}
+.has-play .qualification__line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: top;
+    transform: scaleY(var(--fill, 0));
+}
+body:not(.dark-theme).has-play .qualification__line::after { background: var(--accent-ink); }
+.has-play .qualification__rounder {
+    transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.has-play .qualification__rounder.is-lit {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: scale(1.15);
+}
+body:not(.dark-theme).has-play .qualification__rounder.is-lit { border-color: var(--accent-ink); background: var(--accent-ink); }
+
+/* cards: a faint amber light follows the pointer along the edge */
+.skills__content, .award, .post, .services__container.roles .role, .research__item { position: relative; }
+.has-play :is(.skills__content, .award, .post)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 75%, transparent), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+    pointer-events: none;
+}
+.has-play :is(.skills__content, .award, .post):hover::after { opacity: 1; }
+/* open rows (roles, research) get a soft wash instead of an edge */
+.has-play :is(.services__container.roles .role, .research__item) {
+    background-image: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+}
+
+/* contact: an amber line draws under the field you are typing in */
+.contact__content { position: relative; }
+.contact__content::after {
+    content: "";
+    position: absolute;
+    inset-inline: 12px;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+    pointer-events: none;
+}
+body.rtl .contact__content::after { transform-origin: right; }
+.contact__content:focus-within::after { transform: scaleX(1); }
+
+/* reading progress */
+.read-progress {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    z-index: 1001;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+body.rtl .read-progress { transform-origin: right; }
+body:not(.dark-theme) .read-progress { background: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+    .has-play .qualification__rounder, .contact__content::after { transition: none; }
+}

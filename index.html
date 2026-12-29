@@ -42,12 +42,10 @@
             })();
         </script>
         <script>
-            // decide before the first paint whether the intro plays (once per visit, never with reduced motion)
+            // decide before the first paint whether the intro plays (every load, never with reduced motion)
             (function () {
                 try { if (localStorage.getItem("selected-theme") === "light") document.documentElement.classList.add("intro-light"); } catch (e) {}
-                var skip = false;
-                try { skip = sessionStorage.getItem("intro-seen") === "1"; } catch (e) {}
-                if (skip || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                     document.documentElement.classList.add("intro-skip");
                 } else {
                     document.documentElement.classList.add("intro-playing");
@@ -333,5 +331,6 @@
         <script type="module" src="js/glyphs.js"></script>
         <script type="module" src="js/backdrop.js"></script>
         <script type="module" src="js/intro.js"></script>
+        <script type="module" src="js/play.js"></script>
     </body>
 </html>
