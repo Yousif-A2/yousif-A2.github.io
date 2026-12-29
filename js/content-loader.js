@@ -93,6 +93,8 @@
         populateServices(data.services);
         populateCTA(data.cta);
         populateProjects(data.projects);
+        populateRecognition(data.recognition);
+        populatePosts(data.posts, lang);
         populateContact(data.contact);
         populateFooter(data.footer);
         populateScrollUp(data.scrollUp);
@@ -100,6 +102,9 @@
 
         applyLanguageAttributes(lang);
         updateLanguageToggle();
+
+        document.body.dataset.rendered = "true";
+        document.dispatchEvent(new CustomEvent("content:rendered"));
 
         if (typeof window.resetPortfolioUI === "function") {
             window.resetPortfolioUI();
@@ -121,7 +126,31 @@
         }
     }
 
+    function populateCallCard(voiceAgent) {
+        if (!voiceAgent) return;
+        [["call-card-title", "cardTitle"], ["call-card-meta", "cardMeta"], ["call-card-hint", "cardHint"], ["call-card-button", "cardButton"]].forEach(([id, key]) => {
+            const el = document.getElementById(id);
+            if (el && voiceAgent[key]) el.textContent = voiceAgent[key];
+        });
+        const wave = document.querySelector(".call-card__wave");
+        if (wave && !wave.childElementCount) {
+            // A recorded-looking voice line: fixed values so it reads the same on every visit
+            const levels = [3, 5, 9, 14, 10, 6, 12, 20, 26, 18, 9, 5, 8, 15, 22, 30, 24, 14, 8, 4, 6, 11, 17, 13, 7, 4, 3, 6, 10, 16, 21, 15, 9, 5, 3, 4, 8, 12, 7, 4];
+            const step = 240 / levels.length;
+            levels.forEach((h, i) => {
+                const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                r.setAttribute("x", (i * step + step * 0.25).toFixed(2));
+                r.setAttribute("y", (20 - h / 2 * 1.2).toFixed(2));
+                r.setAttribute("width", (step * 0.5).toFixed(2));
+                r.setAttribute("height", Math.max(2, h * 1.2).toFixed(2));
+                r.setAttribute("rx", "1");
+                wave.appendChild(r);
+            });
+        }
+    }
+
     function populateVoiceAgentFab(voiceAgent) {
+        populateCallCard(voiceAgent);
         const fabLabel = document.getElementById("voice-agent-fab-label");
         if (fabLabel && voiceAgent?.fabLabel) {
             fabLabel.textContent = voiceAgent.fabLabel;
@@ -216,6 +245,11 @@
         if (homeImage && home.image?.src) {
             homeImage.setAttributeNS(XLINK_NS, "href", home.image.src);
         }
+        const homePortrait = document.getElementById("home-portrait");
+        if (homePortrait && home.image?.src) {
+            homePortrait.src = home.image.src;
+            homePortrait.alt = home.image.alt ?? "";
+        }
 
         const homeTitle = document.getElementById("home-title");
         if (homeTitle && home.title) {
@@ -230,6 +264,26 @@
         const homeDescription = document.getElementById("home-description");
         if (homeDescription && home.description) {
             homeDescription.textContent = home.description;
+        }
+
+        // a short line of proof under the buttons: one figure, one plain label each
+        const proof = document.getElementById("home-proof");
+        if (proof) {
+            proof.innerHTML = "";
+            (home.proof ?? []).forEach((item) => {
+                if (!item?.value) return;
+                const li = document.createElement("li");
+                li.className = "home__proof-item";
+                const value = document.createElement("strong");
+                value.className = "home__proof-value";
+                value.textContent = item.value;
+                const label = document.createElement("span");
+                label.className = "home__proof-label";
+                label.textContent = item.label ?? "";
+                li.append(value, label);
+                proof.appendChild(li);
+            });
+            proof.hidden = !proof.children.length;
         }
 
         const cta = document.getElementById("home-cta");
@@ -455,22 +509,11 @@
             }
             tabButton.dataset.target = `#${tab.id}`;
 
+            // one quiet line icon per tab, from the same set as the rest of the site
             const iconWrapper = document.createElement("i");
-            iconWrapper.className = "qualification__icon";
-            const lord = document.createElement("lord-icon");
-            if (tab.icon?.src) {
-                lord.setAttribute("src", tab.icon.src);
-            }
-            if (tab.icon?.trigger) {
-                lord.setAttribute("trigger", tab.icon.trigger);
-            }
-            if (tab.icon?.state) {
-                lord.setAttribute("state", tab.icon.state);
-            }
-            if (tab.icon?.stroke) {
-                lord.setAttribute("stroke", tab.icon.stroke);
-            }
-            iconWrapper.appendChild(lord);
+            const lineIcon = tab.id === "work" ? "uil-briefcase-alt" : "uil-graduation-cap";
+            iconWrapper.className = `qualification__icon uil ${lineIcon}`;
+            iconWrapper.setAttribute("aria-hidden", "true");
             tabButton.appendChild(iconWrapper);
             tabButton.append(tab.label);
             tabsContainer.appendChild(tabButton);
@@ -565,11 +608,25 @@
 
         container.innerHTML = "";
 
-        items.forEach((service) => {
+        if (services?.layout === "roles") {
+            renderRoles(container, items);
+            return;
+        }
+
+        // one line figure per service, drawn by js/craft.js: agents route, data plots, apps stack in layers
+        const figures = ["relay", "plot", "exploded"];
+
+        items.forEach((service, index) => {
             if (!service?.title) return;
 
             const content = document.createElement("div");
             content.className = "services__content";
+
+            const figure = document.createElement("div");
+            figure.className = "services__figure";
+            figure.dataset.figure = figures[index % figures.length];
+            figure.setAttribute("aria-hidden", "true");
+            content.appendChild(figure);
 
             const header = document.createElement("div");
             const icon = document.createElement("i");
@@ -625,6 +682,252 @@
             content.appendChild(modal);
 
             container.appendChild(content);
+        });
+    }
+
+    // "Build, Lead, Teach": every role is open on the page, no modal to click into
+    function renderRoles(container, items) {
+        container.classList.add("roles");
+        items.forEach((role) => {
+            if (!role?.title) return;
+            const row = document.createElement("article");
+            row.className = "role";
+
+            const title = document.createElement("h3");
+            title.className = "role__title";
+            title.textContent = role.title;
+
+            const body = document.createElement("div");
+            body.className = "role__body";
+
+            const lead = document.createElement("p");
+            lead.className = "role__lead";
+            lead.textContent = role.lead ?? "";
+
+            const list = document.createElement("ul");
+            list.className = "role__points";
+            (role.features ?? []).forEach((point) => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                list.appendChild(li);
+            });
+
+            const tags = document.createElement("ul");
+            tags.className = "role__tags";
+            (role.proof ?? []).forEach((tag) => {
+                const li = document.createElement("li");
+                li.textContent = tag;
+                tags.appendChild(li);
+            });
+
+            body.append(lead, list, tags);
+            row.append(title, body);
+            container.appendChild(row);
+        });
+    }
+
+    function populateRecognition(recognition) {
+        const section = document.getElementById("recognition");
+        if (!section) return;
+        if (!recognition) {
+            section.hidden = true;
+            return;
+        }
+        section.hidden = false;
+
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text ?? "";
+        };
+        setText("recognition-title", recognition.title);
+        setText("recognition-subtitle", recognition.subtitle);
+        setText("recognition-awards-title", recognition.awardsTitle);
+        setText("recognition-research-title", recognition.researchTitle);
+        setText("recognition-creds-title", recognition.credsTitle);
+
+        const awards = document.getElementById("recognition-awards");
+        if (awards) {
+            awards.innerHTML = "";
+            (recognition.awards ?? []).forEach((award, i) => {
+                const li = document.createElement("li");
+                li.className = i === 0 ? "award award--lead" : "award";
+                const rank = document.createElement("span");
+                rank.className = "award__rank";
+                rank.textContent = award.rank ?? "";
+                const title = document.createElement("h4");
+                title.className = "award__title";
+                title.textContent = award.title ?? "";
+                const detail = document.createElement("p");
+                detail.className = "award__detail";
+                detail.textContent = award.detail ?? "";
+                const date = document.createElement("span");
+                date.className = "award__date";
+                date.textContent = award.date ?? "";
+                li.append(rank, title, detail, date);
+                awards.appendChild(li);
+            });
+        }
+
+        const research = document.getElementById("recognition-research");
+        if (research) {
+            research.innerHTML = "";
+            (recognition.research ?? []).forEach((paper) => {
+                const li = document.createElement("li");
+                li.className = "research__item";
+                const meta = document.createElement("span");
+                meta.className = "research__meta";
+                meta.textContent = [paper.venue, paper.date].filter(Boolean).join(", ");
+                const title = document.createElement(paper.url ? "a" : "h4");
+                title.className = "research__title";
+                title.textContent = paper.title ?? "";
+                if (paper.url) {
+                    title.href = paper.url;
+                    title.target = "_blank";
+                    title.rel = "noopener";
+                }
+                const detail = document.createElement("p");
+                detail.className = "research__detail";
+                detail.textContent = paper.detail ?? "";
+                li.append(meta, title, detail);
+                research.appendChild(li);
+            });
+        }
+
+        const creds = document.getElementById("recognition-creds");
+        if (creds) {
+            creds.innerHTML = "";
+            (recognition.creds ?? []).forEach((cred) => {
+                const li = document.createElement("li");
+                li.className = "cred";
+                const title = document.createElement("span");
+                title.className = "cred__title";
+                title.textContent = cred.title ?? "";
+                const issuer = document.createElement("span");
+                issuer.className = "cred__issuer";
+                issuer.textContent = cred.issuer ?? "";
+                const date = document.createElement("span");
+                date.className = "cred__date";
+                date.textContent = cred.date ?? "";
+                li.append(title, issuer, date);
+                creds.appendChild(li);
+            });
+        }
+    }
+
+    // latest posts come from data/posts.json, one file for both languages,
+    // so it can be refreshed on its own without touching the page content
+    let postsCache = null;
+    async function populatePosts(posts, lang) {
+        const section = document.getElementById("posts");
+        if (!section) return;
+        if (!posts) {
+            section.hidden = true;
+            return;
+        }
+        section.hidden = false;
+
+        const titleEl = document.getElementById("posts-title");
+        const subtitleEl = document.getElementById("posts-subtitle");
+        if (titleEl) titleEl.textContent = posts.title ?? "";
+        if (subtitleEl) subtitleEl.textContent = posts.subtitle ?? "";
+
+        const follow = document.getElementById("posts-follow");
+        if (follow) {
+            follow.innerHTML = "";
+            (posts.follow ?? []).forEach((link) => {
+                const a = document.createElement("a");
+                a.className = "button button--ghost posts__follow-link";
+                a.href = link.url;
+                a.target = "_blank";
+                a.rel = "noopener";
+                const icon = document.createElement("i");
+                icon.className = link.icon ?? "";
+                icon.setAttribute("aria-hidden", "true");
+                a.append(icon, document.createTextNode(link.label ?? ""));
+                follow.appendChild(a);
+            });
+        }
+
+        const grid = document.getElementById("posts-grid");
+        if (!grid) return;
+        try {
+            // live posts from the server (Buffer), or the saved snapshot when the server can't reach it
+            postsCache =
+                postsCache ??
+                (await fetch("/api/posts")
+                    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                    .catch(() => fetch("data/posts.json", { cache: "no-cache" }).then((r) => r.json())));
+        } catch {
+            grid.innerHTML = "";
+            return;
+        }
+
+        const dateFormat = new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+        const names = { linkedin: "LinkedIn", x: "X" };
+        const icons = { linkedin: "uil uil-linkedin-alt", x: "icon-x" };
+
+        grid.innerHTML = "";
+        (postsCache.items ?? []).slice(0, 3).forEach((item) => {
+            // older snapshots had one post per item; newer ones have one topic with a link per network
+            const links = item.links ?? (item.platform ? { [item.platform]: item.url } : {});
+            const networks = ["linkedin", "x"].filter((n) => n in links);
+
+            const card = document.createElement("article");
+            card.className = "post";
+
+            const head = document.createElement("div");
+            head.className = "post__head";
+            networks.forEach((n) => {
+                const icon = document.createElement("i");
+                icon.className = `${icons[n]} post__icon`;
+                icon.setAttribute("aria-hidden", "true");
+                head.appendChild(icon);
+            });
+            const date = document.createElement("time");
+            date.className = "post__date";
+            date.dateTime = item.date;
+            date.textContent = dateFormat.format(new Date(`${item.date}T12:00:00`));
+            head.appendChild(date);
+            card.appendChild(head);
+
+            if (item.image) {
+                const img = document.createElement("img");
+                img.className = "post__image";
+                img.src = item.image;
+                img.alt = "";
+                img.loading = "lazy";
+                img.decoding = "async";
+                img.addEventListener("error", () => img.remove());
+                card.appendChild(img);
+            }
+
+            const text = document.createElement("p");
+            text.className = "post__text";
+            text.dir = "auto";
+            text.textContent = item.text;
+            card.appendChild(text);
+
+            const actions = document.createElement("div");
+            actions.className = "post__actions";
+            networks.forEach((n) => {
+                const profile = (posts.follow ?? []).find((f) => f.url.includes(n === "x" ? "x.com" : "linkedin"));
+                const a = document.createElement("a");
+                a.className = "post__link";
+                a.href = links[n] || profile?.url || "#";
+                a.target = "_blank";
+                a.rel = "noopener";
+                const icon = document.createElement("i");
+                icon.className = icons[n];
+                icon.setAttribute("aria-hidden", "true");
+                a.append(icon, document.createTextNode(posts.read?.[n] ?? names[n]));
+                actions.appendChild(a);
+            });
+            card.appendChild(actions);
+            grid.appendChild(card);
         });
     }
 
@@ -691,57 +994,30 @@
         tabsContainer.innerHTML = "";
         sectionContainer.innerHTML = "";
 
-        (projects.tabs ?? []).forEach((tab, index) => {
-            if (!tab?.id || !tab?.label) return;
+        // all projects on one map: the work reads as one body, so there are no tabs
+        tabsContainer.hidden = true;
+        tabsContainer.style.display = "none";
 
-            const button = document.createElement("div");
-            button.className = "projects__button button-flex";
-            if (index === 0) {
-                button.classList.add("projects__active");
-            }
-            button.dataset.targetP = `#${tab.id}`;
-            const icon = document.createElement("i");
-            icon.className = `${tab.icon ?? ""} projects__icon`.trim();
-            button.appendChild(icon);
-            button.append(tab.label);
-            tabsContainer.appendChild(button);
+        const allProjects = (projects.tabs ?? [])
+            .flatMap((tab) => projects.groups?.[tab.id] ?? [])
+            .filter((p) => p?.title);
 
-            const content = document.createElement("div");
-            content.className = "projects__content";
-            if (index === 0) {
-                content.classList.add("projects__active");
-            }
-            content.dataset.contentP = "";
-            content.id = tab.id;
+        const content = document.createElement("div");
+        content.className = "projects__content projects__active";
+        content.dataset.contentP = "";
+        content.id = "all-projects";
 
-            // Neural Constellation (All Devices)
-            const desktopGalaxy = document.createElement("div");
-            desktopGalaxy.className = "neural-galaxy";
-            
-            const svgCanvas = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            svgCanvas.className = "neural-lines";
-            svgCanvas.setAttribute("width", "100%");
-            svgCanvas.setAttribute("height", "100%");
-            desktopGalaxy.appendChild(svgCanvas);
+        // wide screens: a fixed map of the work; small screens: the same projects as a list
+        content.appendChild(createProjectMap(allProjects));
 
-            const groupProjects = projects.groups?.[tab.id] ?? [];
-            const nodes = [];
-
-            groupProjects.forEach((project, idx) => {
-                // Neural Star Node
-                const starNode = createStarNode(project, idx, groupProjects.length);
-                if (starNode) {
-                    desktopGalaxy.appendChild(starNode);
-                    nodes.push(starNode);
-                }
-            });
-
-            // Draw SVG network lines based on percentage coordinates
-            drawNeuralLinesPercent(nodes, svgCanvas);
-
-            content.appendChild(desktopGalaxy);
-            sectionContainer.appendChild(content);
+        const list = document.createElement("div");
+        list.className = "project-list";
+        allProjects.forEach((project) => {
+            const row = createProjectRow(project);
+            if (row) list.appendChild(row);
         });
+        content.appendChild(list);
+        sectionContainer.appendChild(content);
 
         // Clean up Option 1 cursor tracker
         const previewCursor = document.getElementById("cursor-preview");
@@ -782,6 +1058,184 @@
     }
 
     // Removed createProjectBentoBox as the Neural Galaxy is now universally displayed.
+
+    // Fixed positions (percent of the board) so the map is the same on every visit and labels never collide
+    const MAP_LAYOUTS = {
+        1: [[50, 46]],
+        2: [[30, 40], [70, 56]],
+        3: [[20, 34], [52, 62], [82, 30]],
+        4: [[16, 30], [44, 66], [70, 26], [88, 70]],
+        5: [[14, 28], [38, 68], [56, 24], [76, 66], [90, 26]],
+        6: [[12, 26], [34, 66], [50, 22], [66, 64], [86, 24], [88, 78]],
+        7: [[12, 22], [30, 62], [48, 20], [62, 70], [80, 24], [90, 72], [12, 84]],
+        8: [[12, 20], [32, 54], [50, 18], [68, 52], [88, 20], [14, 84], [50, 86], [86, 84]],
+        9: [[12, 18], [44, 14], [80, 20], [26, 50], [60, 48], [88, 54], [12, 84], [44, 86], [76, 84]],
+        13: [[9, 14], [30, 20], [51, 13], [72, 19], [92, 14], [19, 50], [41, 54], [62, 47], [83, 52], [9, 84], [30, 80], [51, 86], [72, 81]],
+        14: [[9, 14], [30, 20], [51, 13], [72, 19], [92, 14], [19, 50], [41, 54], [62, 47], [83, 52], [9, 84], [30, 80], [51, 86], [72, 81], [92, 85]]
+    };
+
+    // Height of the board in viewBox units for three rows; more rows make the board taller
+    const MAP_ROW_HEIGHT = 560 / 3;
+
+    // Beyond the fixed layouts, keep the same hand-placed look: rows alternate between
+    // a long and a short row, offset by half a step, and every node sits a little high or low
+    function mapLayout(count) {
+        if (MAP_LAYOUTS[count]) return { points: MAP_LAYOUTS[count], rows: 3 };
+        const long = count > 20 ? 6 : 5;
+        const rowSizes = [];
+        for (let left = count, k = 0; left > 0; k++) {
+            const size = Math.min(left, k % 2 === 0 ? long : long - 1);
+            rowSizes.push(size);
+            left -= size;
+        }
+        const rows = rowSizes.length;
+        const step = 84 / (long - 1);
+        const wobble = [0, 5, -1, 4, 0, 5];
+        const points = [];
+        rowSizes.forEach((size, r) => {
+            const y = rows === 1 ? 50 : 12 + (r * 76) / (rows - 1);
+            const start = 50 - ((size - 1) * step) / 2;
+            for (let c = 0; c < size; c++) {
+                const lift = (wobble[c % wobble.length] - 2) * (3 / rows);
+                points.push([start + c * step, y + lift]);
+            }
+        });
+        return { points, rows };
+    }
+
+    // join each node to its two nearest neighbours, measured in board units
+    function mapEdges(points, w = 1000, h = 560) {
+        const seen = new Set();
+        const edges = [];
+        points.forEach((p, i) => {
+            points
+                .map((q, j) => ({ j, d: Math.hypot(((p[0] - q[0]) * w) / 100, ((p[1] - q[1]) * h) / 100) }))
+                .filter((o) => o.j !== i)
+                .sort((a, b) => a.d - b.d)
+                .slice(0, 2)
+                .forEach(({ j }) => {
+                    const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                    edges.push([Math.min(i, j), Math.max(i, j)]);
+                });
+        });
+        return edges;
+    }
+
+    function createProjectMap(groupProjects) {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const W = 1000;
+        const { points, rows } = mapLayout(groupProjects.length);
+        const H = Math.round(MAP_ROW_HEIGHT * Math.max(3, rows));
+
+        const board = document.createElement("div");
+        board.className = "project-map";
+        board.style.aspectRatio = `${W} / ${H}`;
+
+        const edges = mapEdges(points, W, H);
+
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("class", "project-map__lines");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.setAttribute("aria-hidden", "true");
+
+        edges.forEach(([a, b], k) => {
+            const [x1, y1] = [points[a][0] * W / 100, points[a][1] * H / 100];
+            const [x2, y2] = [points[b][0] * W / 100, points[b][1] * H / 100];
+            // a gentle bow, always to the same side, so the map reads as drawn by hand once
+            const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12;
+            const my = (y1 + y2) / 2 - (x2 - x1) * 0.12;
+            const path = document.createElementNS(SVG_NS, "path");
+            path.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+            path.setAttribute("pathLength", "1");
+            path.setAttribute("class", "project-map__edge");
+            path.dataset.a = a;
+            path.dataset.b = b;
+            path.style.setProperty("--i", k);
+            svg.appendChild(path);
+        });
+
+        const pulse = document.createElementNS(SVG_NS, "circle");
+        pulse.setAttribute("r", "4");
+        pulse.setAttribute("class", "project-map__pulse");
+        svg.appendChild(pulse);
+        board.appendChild(svg);
+
+        groupProjects.forEach((project, i) => {
+            const node = document.createElement("button");
+            node.type = "button";
+            node.className = "project-map__node";
+            node.style.left = `${points[i][0]}%`;
+            node.style.top = `${points[i][1]}%`;
+            node.style.setProperty("--i", i);
+            node.dataset.index = i;
+
+            const thumb = document.createElement("span");
+            thumb.className = "project-map__thumb";
+            const src = project.images?.[0]?.src;
+            if (src) {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "";
+                img.loading = "lazy";
+                thumb.appendChild(img);
+            }
+
+            const label = document.createElement("span");
+            label.className = "project-map__label";
+            label.textContent = project.title;
+
+            node.append(thumb, label);
+            node.addEventListener("click", () => openProjectPanel(project));
+            board.appendChild(node);
+        });
+
+        return board;
+    }
+
+    function createProjectRow(project) {
+        if (!project?.title) return null;
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "project-row";
+
+        const media = document.createElement("div");
+        media.className = "project-row__media";
+        const src = project.images?.[0]?.src;
+        if (src) {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = project.images[0].alt ?? "";
+            img.loading = "lazy";
+            media.appendChild(img);
+        }
+
+        const body = document.createElement("div");
+        body.className = "project-row__body";
+        const title = document.createElement("h3");
+        title.className = "project-row__title";
+        title.textContent = project.title;
+        const desc = document.createElement("p");
+        desc.className = "project-row__desc";
+        desc.textContent = project.description ?? "";
+        body.append(title, desc);
+
+        if (project.tags?.length) {
+            const tags = document.createElement("div");
+            tags.className = "project-row__tags";
+            tags.textContent = project.tags.join(" · ");
+            body.appendChild(tags);
+        }
+
+        const arrow = document.createElement("i");
+        arrow.className = "uil uil-arrow-right project-row__arrow";
+        arrow.setAttribute("aria-hidden", "true");
+
+        row.append(media, body, arrow);
+        row.addEventListener("click", () => openProjectPanel(project));
+        return row;
+    }
 
     function createStarNode(project, idx, totalNodes) {
         const node = document.createElement("div");

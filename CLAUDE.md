@@ -93,6 +93,10 @@ All portfolio content lives in `data/content.json` (English) and `data/content-a
 
 SQLite database at `data/runtime/analytics.db`. Only `data/runtime/` is a persistent volume in Docker/Coolify; `data/*.json` ships with the image, so content changes go live on redeploy. Tables: `sessions`, `messages`, `page_views`. Page views are posted to `/api/track` (unauthenticated, fire-and-forget). Session and message details are under `/api/analytics` and `/api/sessions`, which require `X-Dashboard-Token` header.
 
+## Latest Posts
+
+`/api/posts` in `main.py` reads the newest sent posts from the Buffer GraphQL API (3 LinkedIn + 3 X, with each post's link and thumbnail), caches them for 12 hours (Buffer's limit is 2,000 calls a month shared by all keys) and backs off 30 minutes after a failure. Each good result is saved to `data/runtime/posts-latest.json` (persistent volume). When Buffer can't be reached it serves, in order: the in-memory result, that saved file, then the snapshot in `data/posts.json`. The page (`populatePosts` in `js/content-loader.js`) calls `/api/posts` and falls back to `data/posts.json` on static hosting.
+
 ## Key Files
 
 | File | Role |
@@ -116,6 +120,8 @@ GOOGLE_APPLICATION_CREDENTIALS=service-account.json  # local dev
 GOOGLE_CREDENTIALS_JSON=<json string>                 # Docker/Coolify
 DASHBOARD_TOKEN=admin
 EMAILJS_PUBLIC_KEY=<key>                              # needed for contact form
+BUFFER_API_KEY=<personal key>                         # latest LinkedIn/X posts via /api/posts
+BUFFER_ORG_ID=<org id>                                # optional, saves one lookup
 ```
 
 `js/config.js` (gitignored) is generated from `.env` by:

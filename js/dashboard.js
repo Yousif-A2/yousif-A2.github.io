@@ -115,25 +115,27 @@
     }
 
     function renderCharts(d) {
+        // one accent per chart: the line that matters is amber, the rest sit in the ramp
         renderLineChart(
             "chart-sessions",
             d.sessions_per_day,
             "Sessions",
-            "rgba(0,212,255,0.8)",
-            "rgba(0,212,255,0.15)",
+            "rgba(240,180,90,1)",
+            "rgba(240,180,90,0.08)",
         );
         renderLineChart(
             "chart-pageviews",
             d.views_per_day,
-            "Page Views",
-            "rgba(245,158,11,0.8)",
-            "rgba(245,158,11,0.12)",
+            "Page views",
+            "rgba(161,161,166,0.9)",
+            "rgba(161,161,166,0.06)",
         );
         renderBarChart(
             "chart-hours",
             d.msgs_by_hour,
             "Messages",
-            "rgba(124,58,237,0.7)",
+            "rgba(161,161,166,0.45)",
+            "rgba(240,180,90,1)",
         );
     }
 
@@ -169,10 +171,11 @@
                     data: values,
                     borderColor: lineColor,
                     backgroundColor: fillColor,
-                    borderWidth: 2,
+                    borderWidth: 1.75,
                     fill: true,
-                    tension: 0.4,
-                    pointRadius: 3,
+                    tension: 0.35,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
                     pointBackgroundColor: lineColor,
                 }]
             },
@@ -180,7 +183,7 @@
         });
     }
 
-    function renderBarChart(canvasId, data, label, barColor) {
+    function renderBarChart(canvasId, data, label, barColor, peakColor) {
         const ctx = document.getElementById(canvasId);
         if (!ctx) return;
         if (charts[canvasId]) { charts[canvasId].destroy(); }
@@ -198,7 +201,8 @@
                 datasets: [{
                     label,
                     data: values,
-                    backgroundColor: barColor,
+                    // the busiest hour carries the accent
+                    backgroundColor: values.map(v => (peakColor && v > 0 && v === Math.max(...values)) ? peakColor : barColor),
                     borderRadius: 4,
                 }]
             },
@@ -213,11 +217,11 @@
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: "rgba(18,18,26,0.95)",
+                    backgroundColor: "rgba(25,25,27,0.96)",
                     borderColor: "rgba(255,255,255,0.08)",
                     borderWidth: 1,
-                    titleColor: "#f0f0f5",
-                    bodyColor: "#a0a0b8",
+                    titleColor: "#ededed",
+                    bodyColor: "#a1a1a6",
                     padding: 10,
                     cornerRadius: 8,
                 },
@@ -225,12 +229,12 @@
             scales: {
                 x: {
                     grid: { color: "rgba(255,255,255,0.04)", drawTicks: false },
-                    ticks: { color: "#6b6b80", font: { size: 10 }, maxRotation: 45 },
+                    ticks: { color: "#85858b", font: { size: 10, family: "IBM Plex Mono" }, maxRotation: 0, autoSkipPadding: 16 },
                     border: { display: false },
                 },
                 y: {
                     grid: { color: "rgba(255,255,255,0.04)", drawTicks: false },
-                    ticks: { color: "#6b6b80", font: { size: 10 }, precision: 0 },
+                    ticks: { color: "#85858b", font: { size: 10, family: "IBM Plex Mono" }, precision: 0 },
                     border: { display: false },
                 },
             },

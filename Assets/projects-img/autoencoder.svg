@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.035"/>
+</pattern></defs>
+<rect width="1200" height="800" fill="#0f1220"/>
+<rect width="1200" height="800" fill="url(#g)"/>
+<circle cx="220" cy="158" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="202" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="246" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="290" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="334" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="378" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="422" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="466" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="510" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="554" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="598" r="8" fill="#e9ecf3"/>
+<circle cx="220" cy="642" r="8" fill="#e9ecf3"/>
+<circle cx="347" cy="224" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="268" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="312" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="356" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="400" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="444" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="488" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="532" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="347" cy="576" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="290" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="334" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="378" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="422" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="466" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="474" cy="510" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="601" cy="356" r="11" fill="#f0b45a"/>
+<circle cx="601" cy="400" r="11" fill="#f0b45a"/>
+<circle cx="601" cy="444" r="11" fill="#f0b45a"/>
+<circle cx="728" cy="290" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="728" cy="334" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="728" cy="378" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="728" cy="422" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="728" cy="466" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="728" cy="510" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="224" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="268" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="312" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="356" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="400" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="444" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="488" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="532" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="855" cy="576" r="8" fill="#6b7287" fill-opacity="0.8"/>
+<circle cx="982" cy="158" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="202" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="246" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="290" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="334" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="378" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="422" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="466" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="510" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="554" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="598" r="8" fill="#e9ecf3"/>
+<circle cx="982" cy="642" r="8" fill="#e9ecf3"/>
+<path d="M238,158 L329,224 M238,642 L329,576" stroke="#343a4c" stroke-width="2"/>
+<path d="M365,224 L456,290 M365,576 L456,510" stroke="#343a4c" stroke-width="2"/>
+<path d="M492,290 L583,356 M492,510 L583,444" stroke="#343a4c" stroke-width="2"/>
+<path d="M619,356 L710,290 M619,444 L710,510" stroke="#343a4c" stroke-width="2"/>
+<path d="M746,290 L837,224 M746,510 L837,576" stroke="#343a4c" stroke-width="2"/>
+<path d="M873,224 L964,158 M873,576 L964,642" stroke="#343a4c" stroke-width="2"/>
+</svg>

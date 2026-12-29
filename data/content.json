@@ -59,8 +59,8 @@
             },
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             }
         ],
         "image": {
@@ -68,8 +68,8 @@
             "alt": "Yousif Al-Nasser — AI Engineer"
         },
         "title": "Hi, I'm Yousif",
-        "subtitle": "AI Engineer & Software Developer",
-        "description": "I build intelligent systems that matter — from large language models and generative AI agents to full-stack applications powered by real machine learning. Let's turn your idea into a working AI product.",
+        "subtitle": "AI Engineer & Consultant",
+        "description": "I lead AI work from strategy to delivery: finding where AI creates real value, building it, and getting it into production and use.",
         "cta": {
             "label": "Contact me",
             "href": "#contact",
@@ -80,7 +80,25 @@
             "href": "#about",
             "mouseIcon": "uil uil-mouse-alt",
             "arrowIcon": "uil uil-arrow-down"
-        }
+        },
+        "proof": [
+            {
+                "value": "1st place",
+                "label": "AgentX hackathon, 242 teams"
+            },
+            {
+                "value": "arXiv",
+                "label": "Co-author of the ARCADE dataset"
+            },
+            {
+                "value": "Instructor",
+                "label": "Tuwaiq Academy and SDAIA Academy"
+            },
+            {
+                "value": "0.97 AUC",
+                "label": "GlobeGuard, with KKESH"
+            }
+        ]
     },
     "about": {
         "title": "About me",
@@ -89,10 +107,10 @@
             "src": "Assets/img/about.png",
             "alt": "Yousif Al-Nasser"
         },
-        "description": "I'm Yousif Al-Nasser, an AI Engineer and Computer Engineering graduate from King Faisal University with 8+ years of hands-on experience building intelligent systems. I specialise in large language models, generative AI, multi-agent architectures, and full-stack development — turning cutting-edge research into production-ready solutions. From designing custom LLM pipelines and real-time voice AI agents to training deep learning models and deploying scalable APIs, I bring end-to-end AI engineering expertise to every project. Bilingual in Arabic and English, I'm passionate about building AI that understands culture, context, and real human needs.",
+        "description": "I'm an AI engineer and consultant who leads AI initiatives from strategy to delivery. I help organizations decide where AI creates real value, then make sure it gets delivered: defining use cases and roadmaps, overseeing AI projects and vendors, and aligning business and technical teams so solutions reach production and get adopted. I've built generative AI, LLM-agent and computer vision solutions myself, so I can evaluate vendor proposals, challenge designs and spot risks early. I've delivered AI work for government, healthcare and enterprise organizations, including a retinoblastoma AI research tool with King Khaled Eye Specialist Hospital.",
         "stats": [
             {
-                "value": "08+",
+                "value": "8+",
                 "label": "Years experience"
             },
             {
@@ -100,7 +118,7 @@
                 "label": "AI & software projects"
             },
             {
-                "value": "04+",
+                "value": "4+",
                 "label": "Companies worked"
             }
         ],
@@ -232,63 +250,99 @@
                 {
                     "title": "Tuwaiq Academy",
                     "subtitle": "Data Science & AI Diploma",
-                    "period": "October 2025",
+                    "period": "Dec 2024 - Oct 2025",
                     "alignment": "right"
                 },
                 {
                     "title": "Bachelor of Computer Engineering",
                     "subtitle": "King Faisal University",
-                    "period": "2019 - 2025",
+                    "period": "2019 - 2024",
                     "alignment": "left"
+                },
+                {
+                    "title": "Udacity",
+                    "subtitle": "Agentic AI",
+                    "period": "November 2025",
+                    "alignment": "right"
                 },
                 {
                     "title": "Udacity",
                     "subtitle": "Security Engineering",
                     "period": "January 2023",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Udacity",
                     "subtitle": "Front-End Web Developer",
                     "period": "March 2020",
-                    "alignment": "left"
+                    "alignment": "right"
                 }
             ],
             "work": [
                 {
+                    "title": "Artificial Intelligence Engineer",
+                    "subtitle": "National Water Company (NWC)",
+                    "period": "Mar 2026 - Present",
+                    "alignment": "right"
+                },
+                {
+                    "title": "Generative AI Instructor",
+                    "subtitle": "Tuwaiq Academy",
+                    "period": "Feb 2026 - Mar 2026",
+                    "alignment": "left"
+                },
+                {
+                    "title": "Vibe Coding Trainer",
+                    "subtitle": "SDAIA Academy",
+                    "period": "2026",
+                    "alignment": "right"
+                },
+                {
+                    "title": "Assistant Instructor, Data Science",
+                    "subtitle": "Tuwaiq Academy",
+                    "period": "Oct 2025 - Feb 2026",
+                    "alignment": "left"
+                },
+                {
                     "title": "Founder",
                     "subtitle": "Muqallam || مُقلّم",
                     "period": "Aug 2024 - Present",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
                     "title": "Technology Consulting New Associate",
                     "subtitle": "Accenture Middle East — Riyadh",
                     "period": "Apr 2025 - Jun 2025",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Site Manager & Teaching Assistant",
                     "subtitle": "KAUST Academy",
                     "period": "Feb 2025 - Mar 2025",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
-                    "title": "Information Technology",
+                    "title": "Information Technology Intern",
                     "subtitle": "Ministry of Health — Saudi Arabia",
                     "period": "Jul 2024 - Sep 2024",
-                    "alignment": "right"
+                    "alignment": "left"
                 },
                 {
                     "title": "Tech Team Leader",
                     "subtitle": "King Faisal University & Alber AlAhsa Charity",
                     "period": "Jul 2024 - Aug 2024",
-                    "alignment": "left"
+                    "alignment": "right"
                 },
                 {
                     "title": "Artificial Intelligence Trainer",
                     "subtitle": "King Faisal University & Alber Charity",
                     "period": "Jul 2023 - Aug 2023",
+                    "alignment": "left"
+                },
+                {
+                    "title": "Customer Experience Specialist",
+                    "subtitle": "GGC",
+                    "period": "Aug 2022 - Sep 2022",
                     "alignment": "right"
                 },
                 {
@@ -307,40 +361,58 @@
         }
     },
     "services": {
-        "title": "Services",
-        "subtitle": "What I build",
+        "title": "What I do",
+        "subtitle": "I build AI, lead its delivery, and advise on where it pays off",
+        "layout": "roles",
         "items": [
             {
-                "title": "AI Agent Development",
-                "icon": "uil uil-robot",
-                "modalTitle": "AI Agent Development",
+                "title": "Build",
+                "icon": "uil uil-brackets-curly",
+                "lead": "AI products that solve a real problem and run in production.",
                 "features": [
-                    "LLM-powered agents & chatbots",
-                    "Multi-agent orchestration",
-                    "Voice AI & real-time streaming",
-                    "RAG pipelines & knowledge bases"
+                    "Medical computer vision: GlobeGuard, a retinoblastoma research tool with KKESH",
+                    "Arabic language AI: the ARCADE dialect dataset and Arabic embedding models",
+                    "Agents and RAG: Mizan for procurement, Nashr for social media, Atlas for multimodal search"
+                ],
+                "proof": [
+                    "LLMs",
+                    "AI agents",
+                    "RAG",
+                    "Computer vision",
+                    "Python",
+                    "FastAPI"
                 ]
             },
             {
-                "title": "ML & Data Engineering",
-                "icon": "uil uil-brain",
-                "modalTitle": "ML & Data Engineering",
+                "title": "Lead",
+                "icon": "uil uil-compass",
+                "lead": "AI projects from the first requirement to real use.",
                 "features": [
-                    "Model training & fine-tuning",
-                    "Data pipelines & preprocessing",
-                    "Computer vision & NLP",
-                    "Model deployment & MLOps"
+                    "Project and portfolio oversight from requirements through testing and rollout",
+                    "Managing vendors and keeping delivery on scope and on time",
+                    "Aligning business and technical teams so solutions get adopted"
+                ],
+                "proof": [
+                    "Project oversight",
+                    "Delivery",
+                    "Vendor management",
+                    "Stakeholder alignment"
                 ]
             },
             {
-                "title": "Full-Stack AI Apps",
-                "icon": "uil uil-browser",
-                "modalTitle": "Full-Stack AI Applications",
+                "title": "Consult",
+                "icon": "uil uil-lightbulb-alt",
+                "lead": "Advice on where AI creates real value, and how to adopt it safely.",
                 "features": [
-                    "AI-powered web applications",
-                    "FastAPI & Python backends",
-                    "React & modern frontends",
-                    "Cloud deployment & Docker"
+                    "Use-case discovery, AI strategy and roadmaps",
+                    "Evaluating vendor proposals and AI solutions before you commit",
+                    "AI governance, risk and responsible adoption"
+                ],
+                "proof": [
+                    "AI strategy",
+                    "Use-case discovery",
+                    "Vendor evaluation",
+                    "Governance"
                 ]
             }
         ]
@@ -392,7 +464,112 @@
                         "href": "https://globeguard.yai.sa/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Computer Vision", "DINOv2", "Medical AI", "Python"]
+                    "tags": [
+                        "Computer Vision",
+                        "DINOv2",
+                        "Medical AI",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "Mizan: AI for Government Procurement",
+                    "description": "Mizan writes the terms and specifications booklet from a short description of the need, then checks it before release: missing sections, weights that don't add up to 100, and brand names that shut out competition. It scores supplier proposals against the booklet's own criteria, backs every score with a quote from the proposal, and the code confirms that quote really appears in it. It also catches text that tries to steer the AI grader. The committee keeps the final decision.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/mizan.webp",
+                            "alt": "Mizan comparison matrix of supplier proposals"
+                        }
+                    ],
+                    "tags": [
+                        "Claude",
+                        "Python",
+                        "Structured Outputs"
+                    ]
+                },
+                {
+                    "title": "Nashr: Social Media on Autopilot",
+                    "description": "A self-hosted platform that finds trending topics from Google Trends, Google News, Reddit and Hacker News, writes posts with Claude in English and Arabic in each platform's style, adds images or video, and schedules and publishes them to X, LinkedIn and Instagram. Posts can wait in an approval queue, and likes, replies and impressions come back into the dashboard.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nashr.webp",
+                            "alt": "Nashr dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Claude",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "Atlas: Multimodal RAG Platform",
+                    "description": "A full-stack retrieval-augmented generation platform that answers questions over web pages, PDFs and images. It crawls and ingests sources, searches them by meaning, and answers in a grounded conversation tuned for Saudi dialect, with background processing on Docker worker queues.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/atlas.webp",
+                            "alt": "Atlas multimodal RAG console"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Visit",
+                        "href": "https://atlas.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Docker",
+                        "Saudi dialect"
+                    ]
+                },
+                {
+                    "title": "ARCADE: Arabic Dialect Speech Corpus",
+                    "description": "Co-authored the first Arabic speech dataset built for city-level dialect identification: 3,790 audio segments from 58 cities across 19 countries, taken from real radio, with a pipeline that serves as a benchmark for dialect tagging. Published on arXiv in January 2026.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/arcade.svg",
+                            "alt": "ARCADE dataset preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Read the paper",
+                        "href": "https://arxiv.org/abs/2601.02209",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "Arabic NLP",
+                        "Speech",
+                        "Dataset"
+                    ]
+                },
+                {
+                    "title": "StockSignal: AI Stock Analysis",
+                    "description": "A personal platform for US stocks with live quotes, charts and technical indicators such as RSI, MACD and Bollinger Bands. Four AI specialists analyse a stock in parallel and a coordinator writes the final verdict. It also backtests the signal strategy over two years against buy-and-hold, keeps a trade journal with FIFO profit tracking, and sends a morning market brief to Telegram.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/stock-signal.webp",
+                            "alt": "StockSignal market dashboard"
+                        }
+                    ],
+                    "tags": [
+                        "FastAPI",
+                        "Multi-Agent",
+                        "Telegram"
+                    ]
+                },
+                {
+                    "title": "Google Health MCP for Claude",
+                    "description": "An MCP server that connects Claude to Google Health (Fitbit) data. It exposes 26 read tools and adds two write tools for logging water and food. The same code runs locally with Claude Desktop or on a server as a Claude connector, protected by a secret URL and a rate limit.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/health-mcp.svg",
+                            "alt": "Google Health MCP server preview"
+                        }
+                    ],
+                    "tags": [
+                        "MCP",
+                        "Node.js",
+                        "Claude"
+                    ]
                 },
                 {
                     "title": "\"Najmah\" Multi-Agent AI Platform",
@@ -408,7 +585,12 @@
                         "href": "https://star.yousif.engineer/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "FastAPI", "LLMs", "LangChain"]
+                    "tags": [
+                        "Python",
+                        "FastAPI",
+                        "LLMs",
+                        "LangChain"
+                    ]
                 },
                 {
                     "title": "Email Auto-Reply System",
@@ -424,7 +606,11 @@
                         "href": "https://yousif22-email-auto-reply-system.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["Python", "Gradio", "SmolLM2-360M"]
+                    "tags": [
+                        "Python",
+                        "Gradio",
+                        "SmolLM2-360M"
+                    ]
                 },
                 {
                     "title": "Arabic LSTM Language Model",
@@ -440,7 +626,12 @@
                         "href": "https://yousif22-arabic-lstm-demo.hf.space/",
                         "icon": "uil uil-arrow-right"
                     },
-                    "tags": ["PyTorch", "LSTM", "NLP", "Gradio"]
+                    "tags": [
+                        "PyTorch",
+                        "LSTM",
+                        "NLP",
+                        "Gradio"
+                    ]
                 },
                 {
                     "title": "Object Tracking Video Model",
@@ -494,12 +685,16 @@
                         {
                             "src": "Assets/projects-img/malicious_phish.png",
                             "alt": "Secure Link app mobile screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         },
                         {
                             "src": "Assets/projects-img/malicious_phish2.png",
                             "alt": "Secure Link app results screen",
-                            "style": { "width": "15%" }
+                            "style": {
+                                "width": "15%"
+                            }
                         }
                     ],
                     "cta": {
@@ -522,9 +717,196 @@
                         "href": "https://github.com/Yousif-A2/Emotion_detection_with_CNN-main",
                         "icon": "uil uil-arrow-right"
                     }
+                },
+                {
+                    "title": "Multimodal RAG: Image Search and Q&A",
+                    "description": "Search a collection of images by describing them in plain words, in English or Arabic, then ask questions about the image it finds. Cohere embed-v4.0 turns images and queries into vectors for similarity search, and Google Gemini answers questions about the picture.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/multimodal-rag.svg",
+                            "alt": "Multimodal RAG image search preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Multimodal_RAG_Systems_Image_Search_and_Q-A_with_Cohere_and_Gemini",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "RAG",
+                        "Cohere",
+                        "Gemini",
+                        "Python"
+                    ]
+                },
+                {
+                    "title": "Automated Job Applications with n8n",
+                    "description": "An n8n workflow that applies for jobs from a Google Sheet. It reads each application, pulls the CV from Google Drive, has Gemini write a tailored message, sends it with Gmail and updates the sheet row.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/job-automation.svg",
+                            "alt": "n8n job application workflow preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Automated-Job-Applications-n8n",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "n8n",
+                        "Gemini",
+                        "Automation"
+                    ]
+                },
+                {
+                    "title": "Stadium Fight Detection",
+                    "description": "A web app that watches stadium video in short clips and flags fights. Each frame is turned into ResNet152 features, and a sequence model decides whether the clip shows a fight above a set threshold.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/fight-detection.svg",
+                            "alt": "Stadium fight detection preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/FightDetectionStadium",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "Computer Vision",
+                        "ResNet152",
+                        "Flask"
+                    ]
+                },
+                {
+                    "title": "Flight Delay and Cancellation Prediction",
+                    "description": "Predicts delays and cancellations across five years of U.S. flight data (2019–2023). GPU training with NVIDIA RAPIDS cuML and XGBoost on a Tesla T4 was about 3× faster than CPU, and the best model, XGBoost, reached 88.3% accuracy.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/flight-delay.svg",
+                            "alt": "Flight delay prediction preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Flight-Delay-Cancellation-Prediction",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "XGBoost",
+                        "cuML",
+                        "GPU",
+                        "Pandas"
+                    ]
+                },
+                {
+                    "title": "Emotion Detection in Text",
+                    "description": "A Streamlit app that reads a sentence and names the emotion behind it, such as joy, sadness, anger or fear, with a confidence score for each. Built with scikit-learn and NLTK.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/emotion-text.svg",
+                            "alt": "Emotion detection in text preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Emotion-Detection-in-Text",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "NLP",
+                        "scikit-learn",
+                        "Streamlit"
+                    ]
+                },
+                {
+                    "title": "Neural Machine Translation with Attention",
+                    "description": "A sequence-to-sequence translator with a GRU encoder and decoder and Bahdanau attention, trained with teacher forcing and scored with BLEU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/nmt-attention.svg",
+                            "alt": "Neural machine translation preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/NMT_Using_RNN_with_Attention",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "TensorFlow",
+                        "Seq2Seq",
+                        "Attention"
+                    ]
+                },
+                {
+                    "title": "Image Compression with Autoencoders",
+                    "description": "Convolutional autoencoders in PyTorch that squeeze images into a small latent space and rebuild them, trained on MNIST digits and CelebA faces in about 8 minutes on a GPU.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/autoencoder.svg",
+                            "alt": "Convolutional autoencoder preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/Conv_AutoEncoder_Pytorch",
+                        "icon": "uil uil-arrow-right"
+                    },
+                    "tags": [
+                        "PyTorch",
+                        "Autoencoders",
+                        "GPU"
+                    ]
+                },
+                {
+                    "title": "AI Drone for Date Palm Management",
+                    "description": "My graduation project: a drone with onboard AI models that checks date palm health, detects pests and flies on its own, to make palm farming more efficient. It combines computer vision with embedded hardware such as the Raspberry Pi.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/palm-drone.svg",
+                            "alt": "Date palm drone preview"
+                        }
+                    ],
+                    "tags": [
+                        "Computer Vision",
+                        "Drones",
+                        "Raspberry Pi"
+                    ]
+                },
+                {
+                    "title": "AI Padel Analytics",
+                    "description": "Analyses a recorded padel match: YOLO with ByteTrack follows the players, YOLO-Pose reads their body keypoints, TrackNetV3 follows the ball and a ResNet50 finds the court lines. A homography maps everyone onto a top-down court to measure position, speed, acceleration and distance covered.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/padel-analytics.svg",
+                            "alt": "Padel analytics preview"
+                        }
+                    ],
+                    "tags": [
+                        "Computer Vision",
+                        "YOLO",
+                        "Sports"
+                    ]
                 }
             ],
             "web": [
+                {
+                    "title": "Vibe Coding Course Website",
+                    "description": "The website for the Vibe Coding workshop I lead with SDAIA Academy: five days and 30 hours that take technical beginners from an idea to a working app built with AI. It shows the course path, the trainer, and a gallery of projects the students built. Available in Arabic and English.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/vibecoding-course.webp",
+                            "alt": "Vibe Coding course website"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Visit",
+                        "href": "https://vibecoding.yai.sa/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
                 {
                     "title": "KFU Registration Automation",
                     "description": "Chrome extension that automates KFU course registration — input your CRNs and let the extension enroll you in seconds, eliminating the manual registration race.",
@@ -571,6 +953,21 @@
                     }
                 },
                 {
+                    "title": "Arcade Games Platform",
+                    "description": "A set of browser games built with HTML, CSS and JavaScript, made for smooth and fun play.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/frontend-nanodegree-arcade-game.png",
+                            "alt": "Arcade games"
+                        }
+                    ],
+                    "cta": {
+                        "label": "Play",
+                        "href": "https://yousif-A2.github.io/frontend-nanodegree-arcade-game/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
                     "title": "SamValley Shopping Frontend",
                     "description": "Modern e-commerce frontend built with Tailwind CSS — clean product displays, smooth navigation, and a seamless shopping experience.",
                     "images": [
@@ -582,6 +979,36 @@
                     "cta": {
                         "label": "Try It",
                         "href": "http://yousif-A2.github.io/SamVally-header-footer/",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Restaurant Reviews, Offline Ready",
+                    "description": "A restaurant reviews site rebuilt to work on any screen size, read well with a screen reader and keep working offline with a service worker.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/restaurant-reviews.svg",
+                            "alt": "Restaurant reviews site preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/mws-restaurant-stage-1-master",
+                        "icon": "uil uil-arrow-right"
+                    }
+                },
+                {
+                    "title": "Feed Reader Test Suite",
+                    "description": "A news feed reader covered by a Jasmine test suite: it checks every feed has a name and a link, the menu opens and closes, and new content actually loads.",
+                    "images": [
+                        {
+                            "src": "Assets/projects-img/feed-reader.svg",
+                            "alt": "Feed reader tests preview"
+                        }
+                    ],
+                    "cta": {
+                        "label": "View on GitHub",
+                        "href": "https://github.com/Yousif-A2/frontend-nanodegree-feedreader",
                         "icon": "uil uil-arrow-right"
                     }
                 }
@@ -626,8 +1053,8 @@
             },
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             },
             {
                 "label": "Email",
@@ -657,19 +1084,40 @@
         "title": "Yousif Al-Nasser",
         "subtitle": "AI Engineer",
         "links": [
-            { "href": "#home", "label": "Home" },
-            { "href": "#about", "label": "About" },
-            { "href": "#skills", "label": "Skills" },
-            { "href": "#qualification", "label": "Qualification" },
-            { "href": "#service", "label": "Services" },
-            { "href": "#projects", "label": "Projects" },
-            { "href": "#contact", "label": "Contact" }
+            {
+                "href": "#home",
+                "label": "Home"
+            },
+            {
+                "href": "#about",
+                "label": "About"
+            },
+            {
+                "href": "#skills",
+                "label": "Skills"
+            },
+            {
+                "href": "#qualification",
+                "label": "Qualification"
+            },
+            {
+                "href": "#service",
+                "label": "Services"
+            },
+            {
+                "href": "#projects",
+                "label": "Projects"
+            },
+            {
+                "href": "#contact",
+                "label": "Contact"
+            }
         ],
         "socials": [
             {
                 "label": "Twitter",
-                "icon": "uil uil-twitter-alt",
-                "url": "https://twitter.com/yousif_022"
+                "icon": "icon-x",
+                "url": "https://x.com/yousif_022"
             },
             {
                 "label": "GitHub",
@@ -693,7 +1141,127 @@
         "icon": "uil uil-arrow-up"
     },
     "voiceAgent": {
-        "fabLabel": "Talk to My AI",
-        "ctaLabel": "Talk to My AI"
+        "fabLabel": "Talk to my digital twin",
+        "ctaLabel": "Talk to my digital twin",
+        "cardTitle": "Talk to my digital twin",
+        "cardMeta": "Digital twin · online",
+        "cardHint": "Ask about my projects, my stack or how I work, in Arabic or English",
+        "cardButton": "Start a call"
+    },
+    "recognition": {
+        "title": "Recognition",
+        "subtitle": "Hackathon wins, published research and credentials",
+        "awardsTitle": "Awards",
+        "researchTitle": "Research",
+        "credsTitle": "Credentials",
+        "awards": [
+            {
+                "rank": "1st",
+                "title": "AgentX Hackathon",
+                "detail": "First place with team Najmah, from 242 teams, by QabasTech",
+                "date": "Nov 2025"
+            },
+            {
+                "rank": "4th",
+                "title": "Agenticthon",
+                "detail": "Fourth place at Prince Sattam bin Abdulaziz University",
+                "date": "May 2026"
+            },
+            {
+                "rank": "3rd",
+                "title": "Fourth Industrial Revolution Hackathon",
+                "detail": "Third place in the energy track, by MCIT",
+                "date": "Sep 2024"
+            },
+            {
+                "rank": "Honor",
+                "title": "Ambassadors of Excellence",
+                "detail": "Honored by King Faisal University for academic excellence",
+                "date": "May 2024"
+            },
+            {
+                "rank": "3rd",
+                "title": "Food Security Hackathon",
+                "detail": "Third place at King Faisal University",
+                "date": "Oct 2019"
+            }
+        ],
+        "research": [
+            {
+                "title": "ARCADE: A City-Scale Corpus for Fine-Grained Arabic Dialect Tagging",
+                "detail": "Co-author. 3,790 audio segments from 58 cities in 19 countries, built with the RIOTU Lab at Prince Sultan University",
+                "venue": "arXiv",
+                "date": "Jan 2026",
+                "url": "https://arxiv.org/abs/2601.02209"
+            },
+            {
+                "title": "AraGemma Embedding 300m",
+                "detail": "Open Arabic embedding model built on EmbeddingGemma, trained with Matryoshka representation learning, scoring 84 on STS17",
+                "venue": "Open model",
+                "date": "Sep 2025"
+            }
+        ],
+        "creds": [
+            {
+                "title": "Professional Accreditation, Computer Engineering",
+                "issuer": "Saudi Council of Engineers",
+                "date": "2026"
+            },
+            {
+                "title": "Generative AI Leader program",
+                "issuer": "CNTXT Academy",
+                "date": "2026"
+            },
+            {
+                "title": "Agentic AI Nanodegree",
+                "issuer": "Udacity",
+                "date": "2025"
+            },
+            {
+                "title": "Data Engineering with Microsoft Azure",
+                "issuer": "Udacity",
+                "date": "2025"
+            },
+            {
+                "title": "Natural Language Processing Specialization",
+                "issuer": "DeepLearning.AI",
+                "date": "2024"
+            },
+            {
+                "title": "Generative Adversarial Networks Specialization",
+                "issuer": "DeepLearning.AI",
+                "date": "2024"
+            },
+            {
+                "title": "Self-Driving Cars Specialization",
+                "issuer": "University of Toronto",
+                "date": "2024"
+            },
+            {
+                "title": "Security Engineer",
+                "issuer": "Udacity and MCIT",
+                "date": "2023"
+            }
+        ]
+    },
+    "posts": {
+        "title": "Latest posts",
+        "subtitle": "What I share about AI on LinkedIn and X",
+        "read": {
+            "linkedin": "Read on LinkedIn",
+            "x": "Read on X"
+        },
+        "follow": [
+            {
+                "label": "Follow on LinkedIn",
+                "url": "https://www.linkedin.com/in/yalnasser/",
+                "icon": "uil uil-linkedin-alt"
+            },
+            {
+                "label": "Follow on X",
+                "url": "https://x.com/yousif_022",
+                "icon": "icon-x"
+            }
+        ]
     }
 }
