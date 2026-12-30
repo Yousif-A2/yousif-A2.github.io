@@ -2,7 +2,7 @@
 // - The grid drifts slower than the page on scroll, so it reads as a layer behind.
 // - Near the pointer the grid crossings light up as dots, the same dots as the name.
 // - Now and then a short amber signal runs along the lines and turns at a crossing.
-// Drawing stops when the tab is hidden; with reduced motion only the still grid is drawn.
+// Drawing stops when the tab is hidden.
 
 const canvas = document.createElement("canvas");
 canvas.className = "backdrop";
@@ -10,7 +10,7 @@ canvas.setAttribute("aria-hidden", "true");
 document.body.prepend(canvas);
 
 const ctx = canvas.getContext("2d");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduceMotion = { matches: !!window.REDUCE_MOTION };   // set in index.html
 const finePointer = window.matchMedia("(pointer: fine)");
 
 const CELL = 48;           // same spacing as the old hero grid
@@ -193,7 +193,6 @@ function stop() {
 window.addEventListener("resize", resize);
 window.addEventListener("scroll", () => { if (!raf) draw(performance.now()); }, { passive: true });
 document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-reduceMotion.addEventListener?.("change", () => { stop(); signals = []; start(); draw(performance.now()); });
 
 if (finePointer.matches) {
     window.addEventListener("pointermove", (e) => {

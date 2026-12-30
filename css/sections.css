@@ -564,10 +564,6 @@ body.rtl .contact__content::after { transform-origin: right; }
 body.rtl .read-progress { transform-origin: right; }
 body:not(.dark-theme) .read-progress { background: var(--accent-ink); }
 
-@media (prefers-reduced-motion: reduce) {
-    .has-play .qualification__rounder, .contact__content::after { transition: none; }
-}
-
 /* ---------- Call card waveform: always talking (js/craft.js) ---------- */
 #call-card.is-live .call-card__wave rect {
     fill: var(--field-dim, var(--text-muted));

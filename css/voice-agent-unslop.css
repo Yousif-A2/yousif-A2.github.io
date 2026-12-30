@@ -334,9 +334,3 @@ body:not(.dark-theme) .va-msg__avatar--user {
     color: var(--text-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition-duration: 0ms !important;
-    }
-}

@@ -353,13 +353,6 @@ body:not(.dark-theme) .home__photo {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .call-card,
-    .field__hint {
-        transition: none;
-    }
-}
-
 /* Arabic has no mono face here, so its small labels use the body face */
 body.rtl .home__subtitle,
 body.rtl .call-card__meta,

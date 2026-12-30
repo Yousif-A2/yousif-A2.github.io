@@ -10,7 +10,7 @@ if (hero && canvas) init();
 
 function init() {
     const ctx = canvas.getContext("2d");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduceMotion = { matches: !!window.REDUCE_MOTION };   // set in index.html
     const CHARS = "01{}<>#$%&@=+LLMRAGAIPYTORCHGEMINIAGENTVECTORSQLNWC".split("");
 
     let w = 0;

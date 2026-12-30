@@ -7,7 +7,7 @@
 // Contact fields get an amber line that draws on focus (CSS only, in sections.css).
 // With reduced motion only the progress line and the static styles stay.
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = !!window.REDUCE_MOTION;   // set in index.html; false = always animate
 const GLYPHS = "01{}<>#$%&@=+/*";
 const isArabic = (t) => /[\u0600-\u06FF]/.test(t);
 

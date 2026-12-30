@@ -3,12 +3,12 @@
    1. A voice line under the hero that answers the pointer
    2. Line figures in the services cards (@lucasmarkes/hairline, MIT)
    3. The projects map: lines draw in, a pulse runs along a project's links
-   Everything rests under prefers-reduced-motion.
+   Everything rests only if window.REDUCE_MOTION is switched on in index.html.
    =================================================================== */
 
 import { relay, plot, exploded, dish } from "https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/dist/index.js";
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = !!window.REDUCE_MOTION;   // set in index.html; false = always animate
 const FIGURES = { relay, plot, exploded, dish };
 
 /* ── 1. Voice line ───────────────────────────────────────────────── */

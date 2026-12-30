@@ -1058,13 +1058,6 @@ body:not(.dark-theme) .call-card {
     box-shadow: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition-duration: 0ms !important;
-        animation: none !important;
-    }
-}
-
 /* ── Right to left ────────────────────────────────────────────────── */
 [dir="rtl"] body,
 body.rtl {
@@ -1545,17 +1538,6 @@ body:not(.dark-theme) .project-map {
 
     .home.section {
         padding-bottom: 112px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-map__edge {
-        stroke-dashoffset: 0;
-    }
-
-    .project-map__node {
-        opacity: 1;
-        translate: 0 0;
     }
 }
 

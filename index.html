@@ -20,17 +20,17 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@iconscout/unicons@4.0.8/css/line.css" />
 
         <!-- CSS -->
-        <link rel="stylesheet" href="css/swiper-bundle.min.css?v=20261229b" />
-        <link rel="stylesheet" href="css/style.css?v=20261229b" />
+        <link rel="stylesheet" href="css/swiper-bundle.min.css?v=20261231a" />
+        <link rel="stylesheet" href="css/style.css?v=20261231a" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Kufi+Arabic:wght@900&family=Unbounded:wght@800&display=swap" />
-        <link rel="stylesheet" href="css/unslop.css?v=20261229b" />
-        <link rel="stylesheet" href="css/name-field.css?v=20261229b" />
-        <link rel="stylesheet" href="css/sections.css?v=20261229b" />
+        <link rel="stylesheet" href="css/unslop.css?v=20261231a" />
+        <link rel="stylesheet" href="css/name-field.css?v=20261231a" />
+        <link rel="stylesheet" href="css/sections.css?v=20261231a" />
 
         <!-- EmailJS -->
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-        <script src="js/config.js?v=20261229b"></script>
+        <script src="js/config.js?v=20261231a"></script>
         <script type="text/javascript">
             (function () {
                 const publicKey = "EHbwHNOepI3FFk_7e";
@@ -42,10 +42,24 @@
             })();
         </script>
         <script>
-            // decide before the first paint whether the intro plays (every load, never with reduced motion)
+            // Motion is part of the design: it plays for everyone, whatever the device's
+            // "Reduce motion" setting says. Every script reads this one switch, so flipping it
+            // to true here would bring back the calm, still version of the site.
+            window.REDUCE_MOTION = false;
+            // Outside libraries (the line figures) ask the device directly, so answer them too:
+            // while the switch is off, "is reduce motion on?" always gets "no".
+            (function () {
+                var original = window.matchMedia;
+                if (!original || window.REDUCE_MOTION) return;
+                window.matchMedia = function (query) {
+                    if (/prefers-reduced-motion\s*:\s*reduce/i.test(String(query))) return original.call(window, "not all");
+                    return original.call(window, query);
+                };
+            })();
+            // decide before the first paint whether the intro plays
             (function () {
                 try { if (localStorage.getItem("selected-theme") === "light") document.documentElement.classList.add("intro-light"); } catch (e) {}
-                if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                if (window.REDUCE_MOTION) {
                     document.documentElement.classList.add("intro-skip");
                 } else {
                     document.documentElement.classList.add("intro-playing");
@@ -321,16 +335,16 @@
         </a>
 
         <!-- Scripts -->
-        <script src="js/swiper-bundle.min.js?v=20261229b"></script>
+        <script src="js/swiper-bundle.min.js?v=20261231a"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-        <script src="js/main.js?v=20261229b"></script>
-        <script src="js/content-loader.js?v=20261229b"></script>
-        <script src="js/emailjs.js?v=20261229b"></script>
-        <script type="module" src="js/craft.js?v=20261229b"></script>
-        <script src="js/hero-name.js?v=20261229b"></script>
-        <script type="module" src="js/glyphs.js?v=20261229b"></script>
-        <script type="module" src="js/backdrop.js?v=20261229b"></script>
-        <script type="module" src="js/intro.js?v=20261229b"></script>
-        <script type="module" src="js/play.js?v=20261229b"></script>
+        <script src="js/main.js?v=20261231a"></script>
+        <script src="js/content-loader.js?v=20261231a"></script>
+        <script src="js/emailjs.js?v=20261231a"></script>
+        <script type="module" src="js/craft.js?v=20261231a"></script>
+        <script src="js/hero-name.js?v=20261231a"></script>
+        <script type="module" src="js/glyphs.js?v=20261231a"></script>
+        <script type="module" src="js/backdrop.js?v=20261231a"></script>
+        <script type="module" src="js/intro.js?v=20261231a"></script>
+        <script type="module" src="js/play.js?v=20261231a"></script>
     </body>
 </html>
