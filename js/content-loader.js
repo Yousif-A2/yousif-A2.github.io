@@ -103,6 +103,7 @@
         applyLanguageAttributes(lang);
         updateLanguageToggle();
 
+        watchLogoFallbacks();
         document.body.dataset.rendered = "true";
         document.dispatchEvent(new CustomEvent("content:rendered"));
 
@@ -170,8 +171,11 @@
             document.title = data.site.title;
         }
 
-        if (logo && data.site?.logoText) {
-            logo.textContent = data.site.logoText;
+        if (logo) {
+            // the dot "Y" mark replaces the written name; the name stays for screen readers
+            const label = data.site?.logoText || "Yousif Alnasser";
+            logo.setAttribute("aria-label", label);
+            logo.setAttribute("title", label);
             logo.setAttribute("href", "#home");
         }
 
@@ -562,6 +566,39 @@
         });
     }
 
+    // organisation logos sit on a small light badge so every brand colour reads in both themes;
+    // the name stays as the image's alt text and tooltip, so screen readers and hover still get it
+    function orgLogoHtml(logo, name, extraClass = "", names = null) {
+        const list = (Array.isArray(logo) ? logo : [logo]).filter(Boolean);
+        if (!list.length) return "";
+        const label = escapeHtml(name ?? "");
+        if (list.length > 1) {
+            // several organisations: each logo carries its own name
+            const imgs = list
+                .map((src, i) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(names?.[i] ?? "")}" loading="lazy" decoding="async" />`)
+                .join("");
+            return `<span class="org-logo ${extraClass}" title="${label}" data-name="${label}">${imgs}</span>`;
+        }
+        // one organisation: the badge is a single named image
+        return `<span class="org-logo ${extraClass}" title="${label}" data-name="${label}" role="img" aria-label="${label}"><img src="${escapeHtml(list[0])}" alt="" loading="lazy" decoding="async" /></span>`;
+    }
+
+    // if a logo file ever fails to load, show the organisation's name instead of a broken image
+    function watchLogoFallbacks(root = document) {
+        root.querySelectorAll(".org-logo img:not([data-watched])").forEach((img) => {
+            img.dataset.watched = "1";
+            const fallback = () => {
+                const badge = img.closest(".org-logo");
+                if (!badge || badge.dataset.fellBack) return;
+                badge.dataset.fellBack = "1";
+                // award corners just drop the badge; elsewhere the organisation's name takes its place
+                if (badge.classList.contains("award__logo")) badge.remove();
+                else badge.replaceWith(document.createTextNode(badge.dataset.name || ""));
+            };
+            img.addEventListener("error", fallback, { once: true });   // load errors fire after this script finishes, so the listener is in time
+        });
+    }
+
     function createQualificationInfoHtml(entry) {
         const parts = [];
 
@@ -571,7 +608,10 @@
             );
         }
 
-        if (entry?.subtitle) {
+        if (entry?.subtitle && entry?.logo) {
+            const extra = entry.orgExtra ? `<span class="org-extra">${escapeHtml(entry.orgExtra)}</span>` : "";
+            parts.push(`<span class="qualification__subtitle qualification__org">${orgLogoHtml(entry.logo, entry.subtitle)}${extra}</span>`);
+        } else if (entry?.subtitle) {
             parts.push(
                 `<span class="qualification__subtitle">${escapeHtml(entry.subtitle)}</span>`
             );
@@ -764,6 +804,7 @@
                 date.className = "award__date";
                 date.textContent = award.date ?? "";
                 li.append(rank, title, detail, date);
+                if (award.logo) li.insertAdjacentHTML("beforeend", orgLogoHtml(award.logo, award.org ?? award.title, "org-logo--sm award__logo"));
                 awards.appendChild(li);
             });
         }
@@ -776,7 +817,11 @@
                 li.className = "research__item";
                 const meta = document.createElement("span");
                 meta.className = "research__meta";
-                meta.textContent = [paper.venue, paper.date].filter(Boolean).join(", ");
+                if (paper.logo) {
+                    meta.innerHTML = orgLogoHtml(paper.logo, paper.venue, "org-logo--sm") + `<span>${escapeHtml(paper.date ?? "")}</span>`;
+                } else {
+                    meta.textContent = [paper.venue, paper.date].filter(Boolean).join(", ");
+                }
                 const title = document.createElement(paper.url ? "a" : "h4");
                 title.className = "research__title";
                 title.textContent = paper.title ?? "";
@@ -804,7 +849,8 @@
                 title.textContent = cred.title ?? "";
                 const issuer = document.createElement("span");
                 issuer.className = "cred__issuer";
-                issuer.textContent = cred.issuer ?? "";
+                if (cred.logo) issuer.innerHTML = orgLogoHtml(cred.logo, cred.issuer, "org-logo--sm", cred.logoNames);
+                else issuer.textContent = cred.issuer ?? "";
                 const date = document.createElement("span");
                 date.className = "cred__date";
                 date.textContent = cred.date ?? "";

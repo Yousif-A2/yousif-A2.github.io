@@ -1,7 +1,7 @@
 {
     "site": {
         "title": "Yousif Al-Nasser — AI Engineer",
-        "logoText": "Yousif.AI"
+        "logoText": "Yousif Alnasser"
     },
     "navigation": [
         {
@@ -248,34 +248,39 @@
         "entries": {
             "education": [
                 {
-                    "title": "Tuwaiq Academy",
-                    "subtitle": "Data Science & AI Diploma",
+                    "title": "Data Science & AI Diploma",
+                    "subtitle": "Tuwaiq Academy",
                     "period": "Dec 2024 - Oct 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "Bachelor of Computer Engineering",
                     "subtitle": "King Faisal University",
                     "period": "2019 - 2024",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/kfu.webp"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "Agentic AI",
+                    "title": "Agentic AI",
+                    "subtitle": "Udacity",
                     "period": "November 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/udacity.svg"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "Security Engineering",
+                    "title": "Security Engineering",
+                    "subtitle": "Udacity",
                     "period": "January 2023",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/udacity.svg"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "Front-End Web Developer",
+                    "title": "Front-End Web Developer",
+                    "subtitle": "Udacity",
                     "period": "March 2020",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/udacity.svg"
                 }
             ],
             "work": [
@@ -283,25 +288,29 @@
                     "title": "Artificial Intelligence Engineer",
                     "subtitle": "National Water Company (NWC)",
                     "period": "Mar 2026 - Present",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/nwc.svg"
                 },
                 {
                     "title": "Generative AI Instructor",
                     "subtitle": "Tuwaiq Academy",
                     "period": "Feb 2026 - Mar 2026",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "Vibe Coding Trainer",
                     "subtitle": "SDAIA Academy",
                     "period": "2026",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/sdaia.webp"
                 },
                 {
                     "title": "Assistant Instructor, Data Science",
                     "subtitle": "Tuwaiq Academy",
                     "period": "Oct 2025 - Feb 2026",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "Founder",
@@ -313,31 +322,39 @@
                     "title": "Technology Consulting New Associate",
                     "subtitle": "Accenture Middle East — Riyadh",
                     "period": "Apr 2025 - Jun 2025",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/accenture.svg",
+                    "orgExtra": "Riyadh"
                 },
                 {
                     "title": "Site Manager & Teaching Assistant",
                     "subtitle": "KAUST Academy",
                     "period": "Feb 2025 - Mar 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/kaust.svg"
                 },
                 {
                     "title": "Information Technology Intern",
                     "subtitle": "Ministry of Health — Saudi Arabia",
                     "period": "Jul 2024 - Sep 2024",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/moh.svg"
                 },
                 {
                     "title": "Tech Team Leader",
                     "subtitle": "King Faisal University & Alber AlAhsa Charity",
                     "period": "Jul 2024 - Aug 2024",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/kfu.webp",
+                    "orgExtra": "& Alber AlAhsa Charity"
                 },
                 {
                     "title": "Artificial Intelligence Trainer",
                     "subtitle": "King Faisal University & Alber Charity",
                     "period": "Jul 2023 - Aug 2023",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/kfu.webp",
+                    "orgExtra": "& Alber AlAhsa Charity"
                 },
                 {
                     "title": "Customer Experience Specialist",
@@ -1171,19 +1188,25 @@
                 "rank": "3rd",
                 "title": "Fourth Industrial Revolution Hackathon",
                 "detail": "Third place in the energy track, by MCIT",
-                "date": "Sep 2024"
+                "date": "Sep 2024",
+                "logo": "Assets/logos/mcit.svg",
+                "org": "Ministry of Communications and Information Technology (MCIT)"
             },
             {
                 "rank": "Honor",
                 "title": "Ambassadors of Excellence",
                 "detail": "Honored by King Faisal University for academic excellence",
-                "date": "May 2024"
+                "date": "May 2024",
+                "logo": "Assets/logos/kfu.webp",
+                "org": "King Faisal University"
             },
             {
                 "rank": "3rd",
                 "title": "Food Security Hackathon",
                 "detail": "Third place at King Faisal University",
-                "date": "Oct 2019"
+                "date": "Oct 2019",
+                "logo": "Assets/logos/kfu.webp",
+                "org": "King Faisal University"
             }
         ],
         "research": [
@@ -1192,7 +1215,8 @@
                 "detail": "Co-author. 3,790 audio segments from 58 cities in 19 countries, built with the RIOTU Lab at Prince Sultan University",
                 "venue": "arXiv",
                 "date": "Jan 2026",
-                "url": "https://arxiv.org/abs/2601.02209"
+                "url": "https://arxiv.org/abs/2601.02209",
+                "logo": "Assets/logos/arxiv.svg"
             },
             {
                 "title": "AraGemma Embedding 300m",
@@ -1205,42 +1229,57 @@
             {
                 "title": "Professional Accreditation, Computer Engineering",
                 "issuer": "Saudi Council of Engineers",
-                "date": "2026"
+                "date": "2026",
+                "logo": "Assets/logos/sce.svg"
             },
             {
                 "title": "Generative AI Leader program",
                 "issuer": "CNTXT Academy",
-                "date": "2026"
+                "date": "2026",
+                "logo": "Assets/logos/cntxt.webp"
             },
             {
                 "title": "Agentic AI Nanodegree",
                 "issuer": "Udacity",
-                "date": "2025"
+                "date": "2025",
+                "logo": "Assets/logos/udacity.svg"
             },
             {
                 "title": "Data Engineering with Microsoft Azure",
                 "issuer": "Udacity",
-                "date": "2025"
+                "date": "2025",
+                "logo": "Assets/logos/udacity.svg"
             },
             {
                 "title": "Natural Language Processing Specialization",
                 "issuer": "DeepLearning.AI",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/deeplearningai.webp"
             },
             {
                 "title": "Generative Adversarial Networks Specialization",
                 "issuer": "DeepLearning.AI",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/deeplearningai.webp"
             },
             {
                 "title": "Self-Driving Cars Specialization",
                 "issuer": "University of Toronto",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/utoronto.webp"
             },
             {
                 "title": "Security Engineer",
                 "issuer": "Udacity and MCIT",
-                "date": "2023"
+                "date": "2023",
+                "logo": [
+                    "Assets/logos/udacity.svg",
+                    "Assets/logos/mcit.svg"
+                ],
+                "logoNames": [
+                    "Udacity",
+                    "MCIT"
+                ]
             }
         ]
     },

@@ -575,3 +575,66 @@ body:not(.dark-theme) .read-progress { background: var(--accent-ink); }
 }
 #call-card.is-live .call-card__wave rect.is-played { fill: var(--accent); }
 body:not(.dark-theme) #call-card.is-live .call-card__wave rect.is-played { fill: var(--accent-ink); }
+
+/* ---------- Screen-reader-only text ---------- */
+.sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+}
+
+/* ---------- Header mark: a dot "Y" (original design) ---------- */
+.nav__mark {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    margin-inline-start: -4px;
+    border-radius: var(--radius-sm);
+}
+.nav__mark .mark { width: 30px; height: 30px; display: block; overflow: visible; }
+.mark__grid circle { fill: var(--text-primary); opacity: 0.16; transition: opacity 0.3s var(--ease-out); }
+.mark__y circle {
+    fill: var(--text-primary);
+    transition: transform 0.35s var(--ease-out);
+}
+.mark__spark { fill: var(--accent); transform-box: fill-box; transform-origin: center; transition: transform 0.35s var(--ease-out); }
+body:not(.dark-theme) .mark__spark { fill: var(--accent-ink); }
+.nav__mark:hover .mark__grid circle { opacity: 0.3; }
+.nav__mark:hover .mark__y circle { transform: translate(var(--dx, 0), var(--dy, 0)); }
+.nav__mark:hover .mark__spark { transform: scale(1.35); }
+.nav__mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Organisation logos ---------- */
+.org-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 7px 12px;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hairline);
+    vertical-align: middle;
+}
+.org-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    display: block;
+}
+.org-logo--sm { height: 34px; padding: 5px 10px; gap: 8px; }
+.org-logo--sm img { max-width: 140px; }
+.qualification__org { display: block; margin: 6px 0 4px; }
+.cred { align-items: center; }
+.cred__issuer { margin-top: 4px; }
+.award { position: relative; }
+.award__logo { position: absolute; top: 16px; inset-inline-end: 16px; }
+.award--lead .award__logo { top: 24px; inset-inline-end: 24px; }
+.research__meta { display: inline-flex; align-items: center; gap: 10px; }
+
+.org-extra { margin-inline-start: 10px; font-size: 0.8125rem; color: var(--text-muted); vertical-align: middle; }
+/* keep a wide organiser logo clear of the award rank */
+.award:has(.award__logo) .award__rank { padding-inline-end: 140px; }

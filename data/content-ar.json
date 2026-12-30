@@ -1,7 +1,7 @@
 {
     "site": {
         "title": "الموقع الشخصي ليوسف",
-        "logoText": "الموقع الشخصي ليوسف"
+        "logoText": "يوسف"
     },
     "navigation": [
         {
@@ -244,34 +244,39 @@
         "entries": {
             "education": [
                 {
-                    "title": "أكاديمية طويق",
-                    "subtitle": "دبلوم علوم البيانات والذكاء الاصطناعي",
+                    "title": "دبلوم علوم البيانات والذكاء الاصطناعي",
+                    "subtitle": "أكاديمية طويق",
                     "period": "ديسمبر 2024 - أكتوبر 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "بكالوريوس هندسة الحاسب",
                     "subtitle": "جامعة الملك فيصل",
                     "period": "2019 - 2024",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/kfu.webp"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "الذكاء الاصطناعي الوكيلي (Agentic AI)",
+                    "title": "الذكاء الاصطناعي الوكيلي (Agentic AI)",
+                    "subtitle": "Udacity",
                     "period": "نوفمبر 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/udacity.svg"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "هندسة الأمن السيبراني",
+                    "title": "هندسة الأمن السيبراني",
+                    "subtitle": "Udacity",
                     "period": "يناير 2023",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/udacity.svg"
                 },
                 {
-                    "title": "Udacity",
-                    "subtitle": "تطوير واجهات الويب",
+                    "title": "تطوير واجهات الويب",
+                    "subtitle": "Udacity",
                     "period": "مارس 2020",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/udacity.svg"
                 }
             ],
             "work": [
@@ -279,25 +284,29 @@
                     "title": "مهندس ذكاء اصطناعي",
                     "subtitle": "شركة المياه الوطنية (NWC)",
                     "period": "مارس 2026 - حتى الآن",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/nwc.svg"
                 },
                 {
                     "title": "مدرّب الذكاء الاصطناعي التوليدي",
                     "subtitle": "أكاديمية طويق",
                     "period": "فبراير 2026 - مارس 2026",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "مدرّب Vibe Coding",
                     "subtitle": "أكاديمية سدايا",
                     "period": "2026",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/sdaia.webp"
                 },
                 {
                     "title": "مدرّب مساعد، علوم البيانات",
                     "subtitle": "أكاديمية طويق",
                     "period": "أكتوبر 2025 - فبراير 2026",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/tuwaiq.webp"
                 },
                 {
                     "title": "المؤسس",
@@ -309,31 +318,39 @@
                     "title": "زميل في الاستشارات التقنية",
                     "subtitle": "أكسنتشر الشرق الأوسط - الرياض",
                     "period": "أبريل 2025 - يونيو 2025",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/accenture.svg",
+                    "orgExtra": "الرياض"
                 },
                 {
                     "title": "مدير موقع ومساعد تعليمي",
                     "subtitle": "أكاديمية كاوست",
                     "period": "فبراير 2025 - مارس 2025",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/kaust.svg"
                 },
                 {
                     "title": "متدرب تقنية معلومات",
                     "subtitle": "وزارة الصحة السعودية",
                     "period": "يوليو 2024 - سبتمبر 2024",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/moh.svg"
                 },
                 {
                     "title": "قائد الفريق التقني",
                     "subtitle": "جامعة الملك فيصل وجمعية البر بالأحساء",
                     "period": "يوليو 2024 - أغسطس 2024",
-                    "alignment": "right"
+                    "alignment": "right",
+                    "logo": "Assets/logos/kfu.webp",
+                    "orgExtra": "وجمعية البر بالأحساء"
                 },
                 {
                     "title": "مدرب ذكاء اصطناعي",
                     "subtitle": "جامعة الملك فيصل وجمعية البر - الأحساء",
                     "period": "يوليو 2023 - أغسطس 2023",
-                    "alignment": "left"
+                    "alignment": "left",
+                    "logo": "Assets/logos/kfu.webp",
+                    "orgExtra": "وجمعية البر بالأحساء"
                 },
                 {
                     "title": "أخصائي تجربة عملاء",
@@ -1150,19 +1167,25 @@
                 "rank": "الثالث",
                 "title": "هاكاثون تطبيقات الثورة الصناعية الرابعة",
                 "detail": "المركز الثالث في مسار الطاقة، من وزارة الاتصالات وتقنية المعلومات",
-                "date": "سبتمبر 2024"
+                "date": "سبتمبر 2024",
+                "logo": "Assets/logos/mcit.svg",
+                "org": "وزارة الاتصالات وتقنية المعلومات"
             },
             {
                 "rank": "تكريم",
                 "title": "سفراء التميز",
                 "detail": "تكريم من جامعة الملك فيصل للتفوق الدراسي",
-                "date": "مايو 2024"
+                "date": "مايو 2024",
+                "logo": "Assets/logos/kfu.webp",
+                "org": "جامعة الملك فيصل"
             },
             {
                 "rank": "الثالث",
                 "title": "هاكاثون الأمن الغذائي",
                 "detail": "المركز الثالث في جامعة الملك فيصل",
-                "date": "أكتوبر 2019"
+                "date": "أكتوبر 2019",
+                "logo": "Assets/logos/kfu.webp",
+                "org": "جامعة الملك فيصل"
             }
         ],
         "research": [
@@ -1171,7 +1194,8 @@
                 "detail": "مشارك في التأليف. 3,790 مقطعًا صوتيًا من 58 مدينة في 19 دولة، بالتعاون مع معمل RIOTU في جامعة الأمير سلطان",
                 "venue": "arXiv",
                 "date": "يناير 2026",
-                "url": "https://arxiv.org/abs/2601.02209"
+                "url": "https://arxiv.org/abs/2601.02209",
+                "logo": "Assets/logos/arxiv.svg"
             },
             {
                 "title": "AraGemma Embedding 300m",
@@ -1184,42 +1208,57 @@
             {
                 "title": "الاعتماد المهني، هندسة الحاسب",
                 "issuer": "الهيئة السعودية للمهندسين",
-                "date": "2026"
+                "date": "2026",
+                "logo": "Assets/logos/sce.svg"
             },
             {
                 "title": "برنامج Generative AI Leader",
                 "issuer": "أكاديمية CNTXT",
-                "date": "2026"
+                "date": "2026",
+                "logo": "Assets/logos/cntxt.webp"
             },
             {
                 "title": "Agentic AI Nanodegree",
                 "issuer": "Udacity",
-                "date": "2025"
+                "date": "2025",
+                "logo": "Assets/logos/udacity.svg"
             },
             {
                 "title": "هندسة البيانات مع Microsoft Azure",
                 "issuer": "Udacity",
-                "date": "2025"
+                "date": "2025",
+                "logo": "Assets/logos/udacity.svg"
             },
             {
                 "title": "تخصص معالجة اللغات الطبيعية",
                 "issuer": "DeepLearning.AI",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/deeplearningai.webp"
             },
             {
                 "title": "تخصص الشبكات التوليدية التنافسية (GANs)",
                 "issuer": "DeepLearning.AI",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/deeplearningai.webp"
             },
             {
                 "title": "تخصص السيارات ذاتية القيادة",
                 "issuer": "جامعة تورنتو",
-                "date": "2024"
+                "date": "2024",
+                "logo": "Assets/logos/utoronto.webp"
             },
             {
                 "title": "مهندس أمن",
                 "issuer": "Udacity ووزارة الاتصالات",
-                "date": "2023"
+                "date": "2023",
+                "logo": [
+                    "Assets/logos/udacity.svg",
+                    "Assets/logos/mcit.svg"
+                ],
+                "logoNames": [
+                    "Udacity",
+                    "وزارة الاتصالات"
+                ]
             }
         ]
     },
